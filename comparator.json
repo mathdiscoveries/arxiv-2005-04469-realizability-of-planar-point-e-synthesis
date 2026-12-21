@@ -1,0 +1,30 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PlanarAngleClass.main_classification_4_to_6",
+    "PlanarAngleClass.theorem0_three_points",
+    "PlanarAngleClass.theorem1_single_chirotope",
+    "PlanarAngleClass.theorem1_prime_fixed_sign",
+    "PlanarAngleClass.prop2_edge_rotations",
+    "PlanarAngleClass.prop3_spatial_witness",
+    "PlanarAngleClass.theorem4_classification_N4",
+    "PlanarAngleClass.theorem5_classification_N5",
+    "PlanarAngleClass.lemmaX_extreme_vertex",
+    "PlanarAngleClass.theorem6_hull_ge_four",
+    "PlanarAngleClass.prop7_N6_triangular_single",
+    "PlanarAngleClass.prop8_insertion_all_N_ge_6",
+    "PlanarAngleClass.theorem9_one_edge_flip",
+    "PlanarAngleClass.prop10_parabola_chains",
+    "PlanarAngleClass.theorem12_classification_N6",
+    "PlanarAngleClass.theorem13_pinwheel_class",
+    "PlanarAngleClass.theorem14_length_form",
+    "PlanarAngleClass.corollary11_summary"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

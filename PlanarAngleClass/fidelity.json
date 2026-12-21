@@ -1,0 +1,1163 @@
+{
+  "schema_version": 2,
+  "target": "PlanarAngleClass",
+  "discipline": "pure-math",
+  "sources_sha256": "42565ed3031ac5b5a9c4cf5bd4614e879c257dc82aac9371011660e211e90253",
+  "scope": {
+    "axiom_reports": 375,
+    "specification_definitions": 83,
+    "compared_theorems": 18,
+    "supporting": 357,
+    "note": "axiom_reports counts the 375 standalone #print axioms queries in PlanarAngleClass/Verify.lean (all 18 compared theorems plus 357 supporting library theorems), rather than all public declarations or compiler-generated auxiliary theorems."
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "informal_statement": "For every integer `4 ≤ N ≤ 6` and every equivalency class `E`, the following are equivalent: (1) every vector in `Λ(E) ∩ Σ` is realizable in the plane; (2) `Λ(E) ∩ Σ = R(E)`; (3) for every ordered triple of distinct labels, its orientation is constant on `E` (`E` is a single-chirotope class).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "PlanarAngleClass.main_classification_4_to_6",
+      "lean_statement_sha256": "959dcf8acbf47d2a5ff0127ca3b5baac4546d03b2e5bcb6ae8008679d7936e40",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PlanarAngleClassSanity.main_classification_4_to_6_hyp_sat"
+    },
+    {
+      "claim_id": "C2",
+      "informal_statement": "Theorem 0 (`N = 3`): All configurations on `3` labels form one equivalency class `E₃` containing both chirotopes (a triangle and its mirror image); `Λ(E₃)` is the plane of the single relation `(T)`, `Σ = (0, π)³`, `Λ(E₃) ∩ Σ = R(E₃) = {θ ∈ (0, π)³ : θ₁(2,3) + θ₂(1,3) + θ₃(1,2) = π}`, and class-wide Conjectures 1 and 2 both hold at `N = 3`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "PlanarAngleClass.theorem0_three_points",
+      "lean_statement_sha256": "1e9b98b695c002c00f8a0c9c5cfd59ec08e9df306ef3bdd51e014dad231a112e",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C3",
+      "informal_statement": "Theorem 1 (all `N ≥ 4`): For a single-chirotope equivalency class `E` with chirotope `χ`, (a) `Λ(E) ∩ Σ = R(E)` so both class-wide conjectures hold; (b) if `θ ∈ (0, π)^M` satisfies every `(S_χ)`, `(T)` (in particular if `θ ∈ Λ(E)`), and the `C(N-2, 2)` hub sine constraints, then `θ = θ(P)` for some `P ∈ E` with `χ_P = χ`; (c) configurations `Q` with `θ(Q) = θ(P)` are exactly similarity images of `P`, and those in `E` are exactly orientation-preserving similarity images of `P`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "PlanarAngleClass.theorem1_single_chirotope",
+      "lean_statement_sha256": "2789a80a724816ca4c4e3a6ca44b2b9f7e871a7fc861e666761752135f9ee6fb",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PlanarAngleClassSanity.theorem1_single_chirotope_hyp_sat"
+    },
+    {
+      "claim_id": "C4",
+      "informal_statement": "Theorem 1' (all `N ≥ 4`): For any alternating sign function `χ` on `N` labels (not assumed realizable), (a) if `θ ∈ (0, π)^M` satisfies every `(S_χ)`, `(T)`, and hub sine constraint, then `θ = θ(P)` for a configuration `P` with `χ_P = χ` (so `χ` is realizable); (b) configurations with `θ(Q) = θ(P)` are exactly similarity images of `P`, with orientation-preserving ones having chirotope `χ` in `P`'s class and orientation-reversing ones having chirotope `-χ` in a different class; (c) in any multi-chirotope class `E`, if `χ` is a chirotope of `E` and `P' ∈ E` has `χ_{P'} ≠ χ`, then `θ(P')` violates at least one relation `(S_χ)`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "PlanarAngleClass.theorem1_prime_fixed_sign",
+      "lean_statement_sha256": "de1bc22956e8ff34ff9efb2fe226359d9be37ed7040433fb0c64e77bba0f50ab",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PlanarAngleClassSanity.theorem1_prime_fixed_sign_hyp_sat"
+    },
+    {
+      "claim_id": "C5",
+      "informal_statement": "Proposition 2 (all `N ≥ 4`): For any equivalency class `E`, `P ∈ E`, and `χ = χ_P`, (a) every edge-rotation vector `δ^{ab}(χ)` lies in `T(E)` so `θ(P) + t δ^{ab}(χ) ∈ Λ(E)` for all `t ∈ ℝ`; (b) for any hub pair `(j, k)` with `3 ≤ j < k ≤ N` (0-based `2 ≤ j < k`) and `0 < |t| < τ`, `θ' = θ(P) + t δ^{jk}(χ)` lies in `Λ(E) ∩ (0, π)^M`, satisfies all `(S_χ)`, `(T)`, and every hub sine constraint `H_{j'k'}` with `(j', k') ≠ (j, k)`, violates `H_{jk}`, and is not realizable; (c) hence none of the `C(N-2, 2)` hub sine constraints is redundant within the hub family.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "PlanarAngleClass.prop2_edge_rotations",
+      "lean_statement_sha256": "4ab0ed675f55a767d684b85302e772369f51b900ab5a7c629fdc77e885192a98",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PlanarAngleClassSanity.prop2_edge_rotations_hyp_sat"
+    },
+    {
+      "claim_id": "C6",
+      "informal_statement": "Proposition 3: For any equivalency class `E` and any spatial witness `X` in `ℝ³` (non-collinear and non-coplanar) with `θ(X) ∈ Λ(E)`, we have `θ(X) ∈ Λ(E) ∩ Σ`, `θ(X)` is not realizable, and class-wide Conjectures 1 and 2 both fail for `E`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "PlanarAngleClass.prop3_spatial_witness",
+      "lean_statement_sha256": "09e77055c3a9c2b35aa4ea88fbe7482e5c68e2b0dc77230e758f2ed3d9b38666",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PlanarAngleClassSanity.prop3_spatial_witness_hyp_sat"
+    },
+    {
+      "claim_id": "C7",
+      "informal_statement": "Theorem 4 (`N = 4`): There are exactly `14` realizable chirotopes and `8` equivalency classes (`6` convex single-chirotope classes satisfying both conjectures, and `2` triangular four-chirotope classes `C⁺` and its mirror `C⁻`), with (a) `Λ(C⁺) = Λ(C⁻)` equal to the 8-dimensional `(T)` flat and `T(C±)` spanned by the `24` edge-rotation vectors; (b) every 4-point spatial witness has `θ(X) ∈ Λ(C±) ∩ Σ` non-realizable, with the regular tetrahedron giving the constant `π/3` vector `θ*`; (c) `θ*` is the average of the angle vectors of four members of `C⁺` (and of four members of `C⁻`); so both conjectures fail for `C⁺` and `C⁻`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "PlanarAngleClass.theorem4_classification_N4",
+      "lean_statement_sha256": "a47c0b9e467500ca55c83b453514c0d88118035360cea18c3f74a544362359c7",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C8",
+      "informal_statement": "Theorem 5 (`N = 5`): (a) There are exactly `264` realizable chirotopes and `174` equivalency classes: `144` single-chirotope (`120` hull size `4`, `24` hull size `5`) and `30` triangular four-chirotope classes; (b) `E ↦ (m, χ_B)` bijects the `30` classes onto pairs of one excluded label `m` and a convex chirotope `χ_B` on `V \\ {m}`, forming one `S₅`-relabelling orbit of `E₀`; (c) for each such `E`, `Λ(E) = W_E` (the `10` `(T)` and `4` `(S_{χ_B})` equations of rank `13`, `dim Λ(E) = 17`) and `T(E)` is spanned by its `40` edge-rotation vectors; (d) the unit-edge square pyramid `X_E` is a spatial witness in `Λ(E) ∩ Σ` (not realizable) with exact angle multiplicities (`6` of `π/2`, `12` of `π/4`, `12` of `π/3`), while the all-`π/3` vector lies outside `Λ(E)`; (e) at `N = 5`, Conjecture 1 ⇔ Conjecture 2 ⇔ single-chirotope ⇔ hull size `≥ 4`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "PlanarAngleClass.theorem5_classification_N5",
+      "lean_statement_sha256": "cc849759e30721d07a0195a0008a63844badef21d9bd5a8ee1818d98f10175f7",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C9",
+      "informal_statement": "Lemma X: If configurations `P, Q` share the same radial system and `A, B, C` are distinct labels, then (a) `χ_Q(A, x, y) = χ_P(A, x, y)` for all distinct `x, y ≠ A` implies `χ_Q = χ_P`; (b) if every `p_x` (`x ∉ {A, B, C}`) lies in the open angular sector at `p_A` between the rays to `p_B` and `p_C` (opening `< π`) and `χ_Q(A, B, C) = χ_P(A, B, C)`, then `χ_Q = χ_P`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "PlanarAngleClass.lemmaX_extreme_vertex",
+      "lean_statement_sha256": "0603c6f269f97329356f7d7b53e3f95746ea6c713793266aa427eac3324a612d",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PlanarAngleClassSanity.lemmaX_extreme_vertex_hyp_sat"
+    },
+    {
+      "claim_id": "C10",
+      "informal_statement": "Theorem 6 (all `N ≥ 4`): Any equivalency class `E` containing a configuration of hull size `≥ 4` is a single-chirotope class (all members share that hull size) and satisfies both class-wide conjectures (with hub sine sufficiency as in Theorem 1(b)); consequently every class failing Conjecture 1 is triangular.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "PlanarAngleClass.theorem6_hull_ge_four",
+      "lean_statement_sha256": "2b0a8317d0207889833c9ee412754220281ad08b47a6b6c7121e4d30fc52e62a",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PlanarAngleClassSanity.theorem6_hull_ge_four_hyp_sat"
+    },
+    {
+      "claim_id": "C11",
+      "informal_statement": "Proposition 7 (`N = 6`): The explicit integer configuration `P₆ = ((-8,11), (-12,21), (10,-3), (24,-7), (3,-28), (7,6))` is triangular and its equivalency class is a single-chirotope class (hence both conjectures hold for it).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "PlanarAngleClass.prop7_N6_triangular_single",
+      "lean_statement_sha256": "d57b6882306fe754f883694f494d2637b10a8fd078348d9d545447d76fec4da4",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C12",
+      "informal_statement": "Proposition 8 (all `N ≥ 6`): Extending `P₆` by `N - 6` points strictly inside its hull triangle with no three points collinear produces a triangular single-chirotope class (satisfying both conjectures); such configurations exist for every `N ≥ 6`, with `P₆` plus `(5, -1)` witnessing `N = 7`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "PlanarAngleClass.prop8_insertion_all_N_ge_6",
+      "lean_statement_sha256": "650eefb496c907d378a7df5fedd738c394f11f7c0cbac242363ca10937f81e5a",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C13",
+      "informal_statement": "Theorem 9 (all `N ≥ 4`): If an equivalency class `E` contains `P, P'` whose chirotopes differ by a one-edge flip of `{u, v}`, then (a) `δ^{uw}(χ) - δ^{uw}(χ') = 2 χ(u,v,w)(e_{u;vw} - e_{w;uv})` and similarly for `v`, so `F_{uvw} ⊆ T(E)` for every `w ∉ {u, v}`; (b) for every `R ∈ E` and `|ε| < ε₀(R, u, v)`, perturbing `d_{uv}` by `ε` produces `θ^ε ∈ Λ(E) ∩ Σ` with `θ^ε → θ(R)` as `ε → 0`; (c) for `0 < |ε| < ε₀` (`ε ≠ ε* ≠ 0` when `N = 4`), `θ^ε` is not realizable, so both class-wide conjectures fail for `E` and every point of `R(E)` is a limit of non-realizable points of `Λ(E) ∩ Σ`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "PlanarAngleClass.theorem9_one_edge_flip",
+      "lean_statement_sha256": "b96646475d3fdda0f84fe63d40516f15861965faa021295f391efd79f373e5e1",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PlanarAngleClassSanity.theorem9_one_edge_flip_hyp_sat"
+    },
+    {
+      "claim_id": "C14",
+      "informal_statement": "Proposition 10 (all `N ≥ 4`): For `m = N - 1 ≥ 3`, the `m` parabola-chain configurations `Q^(0), ..., Q^(m-1)` are triangular, lie in one equivalency class `E_N`, have pairwise distinct chirotopes (so `E_N` has at least `m`), and satisfy consecutive one-edge flips along `{c+1, N}` (0-based `{c, N-1}`); hence both class-wide conjectures fail for the triangular class `E_N`, with `E_4 ∈ {C⁺, C⁻}` and `E_5` among the `30` classes of Theorem 5.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "PlanarAngleClass.prop10_parabola_chains",
+      "lean_statement_sha256": "704111ea96e8d8484f10a4a366e877fe5edfa51e69000fac0d830efab43f24a7",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C15",
+      "informal_statement": "Theorem 12 (`N = 6`): (a) There are exactly `11,904` realizable chirotopes and `9,048` equivalency classes: `7,344` of size `1`, `840` of size `2`, `720` of size `3`, and `144` of size `5`; (b) of the `1,704` multi-chirotope classes, `1,584` contain a one-edge-flip pair and the remaining `120` have size `2`, contain no one-edge-flip pair, and form a single orbit of `E_pin` under relabelling and reflection; (c) at `N = 6`, Conjecture 1 ⇔ Conjecture 2 ⇔ single-chirotope.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "PlanarAngleClass.theorem12_classification_N6",
+      "lean_statement_sha256": "012d916555f41c37a745256cb3472a3c39093edd6ab16e8d5386116903750eb9",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C16",
+      "informal_statement": "Theorem 13 (`E_pin` at `N = 6`): (o) `P₊, P₋` lie in one equivalency class `E_pin` whose chirotopes are exactly `χ₊, χ₋` with the exact printed signs, differing exactly on the `8` transversal triples (`+1` on `χ₊`, `-1` on `χ₋`), agreeing on all blocks, flip-free, and triangular (hulls `{3,4,6}` and `{1,2,5}`); (a) `Λ(E_pin)` is cut out by the `38` equations (`20` `(T)`, `12` block `(S_{χ_E})`, `6` Kawasaki) of rank `34` (`dim = 26`), while the `30` indexed rotations have `27` distinct vectors (matching at `{1,6},{2,3},{4,5}`), rank `25`, and are annihilated by `ℓ` with `ℓ(θ(P)) = -3π` on `χ₊` and `+π` on `χ₋`; (b) on `Δ`, there exist `a*, b*, c* > 0` with `15807105787/5000000000 ≤ a* ≤ 1264568463/400000000` yielding a length array `d` realizing each block with chirotope `χ_E`, `θ(d) ∈ Λ(E_pin) ∩ Σ`, `CM_{2346}(d) < 0`, `CM_{1234}(d) < 0`, and non-realizable `θ(d)`; (b') for all `t > 2`, `U(t)` with `d_{23}(t) = √(t² + 1)` yields a length array `d(t)` with `θ(d(t)) ∈ Λ(E_pin) ∩ Σ`, pairwise distinct as `t` varies, and no positive multiple Euclidean in any dimension; (c) `D'` gives a realizable vector `θ(D') ∈ (Λ(E_pin) ∩ Σ) \\ R(E_pin)` with `±χ_{D'} ∉ {χ₊, χ₋}`; (d) all `120` classes in the orbit of `E_pin` inherit these properties and fail both conjectures.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "PlanarAngleClass.theorem13_pinwheel_class",
+      "lean_statement_sha256": "33381a6a3a182099bcf29c26551949e9eb1c74af59864d041c6c8a9a5f87b0fb",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C17",
+      "informal_statement": "Theorem 14 (all `N ≥ 3`): (a) `θ ∈ (0, π)^M` satisfies `(T)` and all ordered sine tests iff `θ = θ(d)` for a length array `d`, unique up to positive scale, given explicitly by the sine-ratio formula; (b) `θ(d)` is realizable iff `d` is planar up to scale; (c) `Λ(E) ∩ Σ = {θ(d) : d length array, θ(d) ∈ Λ(E)}`, so Conjecture 1 holds iff every such `d` is planar up to scale; (d) if all chirotopes of `E` agree with `χ_S` on a subset `S` of size `≥ 4`, then every length array `d` with `θ(d) ∈ Λ(E)` restricts on `S` to the exact distance array of a configuration with chirotope `χ_S`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "PlanarAngleClass.theorem14_length_form",
+      "lean_statement_sha256": "bd00bb418b9c61a2226f7e29ccfec6af4d0121bdadef3375281c986aef89063c",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PlanarAngleClassSanity.theorem14_length_form_hyp_sat"
+    },
+    {
+      "claim_id": "C18",
+      "informal_statement": "Corollary 11: Unifies (a) `N = 3`, (b) `N = 4, 5` equivalence with hull `≥ 4` and universal existence of one-edge-flip pairs in multi-chirotope classes (unlike the `120` flip-free classes at `N = 6`), (c) general `N ≥ 4` sufficiency of hull `≥ 4` / single-chirotope and failure under flips / parabola chains, (d) triangular single-chirotope classes for all `N ≥ 6`, (e) `N = 6` classification, and (f) length-array characterizations of both Conjecture 1 and Conjecture 2 for all `N ≥ 3`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "PlanarAngleClass.corollary11_summary",
+      "lean_statement_sha256": "9454799125b8037fbb274b69ff3ef8efd2e60ab548a00ad6b0499c5b62d0cfbc",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": ""
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "PlanarAngleClass.IsOrientPresSim",
+      "kind": "nat_truncating_sub",
+      "justification": "Static hit on `-` between real-valued terms (type `ℝ`); no natural-number subtraction occurs, so truncation cannot fire. The terms c*(P i).1 - s*(P i).2 are reals; the definition is the standard rotation-scaling-translation map."
+    },
+    {
+      "declaration": "PlanarAngleClass.IsOrientRevSim",
+      "kind": "nat_truncating_sub",
+      "justification": "Static hit on `-` between real-valued terms (type `ℝ`); no natural-number subtraction occurs, so truncation cannot fire. The terms s*(P i).1 - c*(P i).2 are reals; the definition is the standard reflection-scaling-translation map."
+    },
+    {
+      "declaration": "PlanarAngleClass.IsSpatialWitness",
+      "kind": "nat_truncating_sub",
+      "justification": "Static hit on `-` between real-valued terms (type `ℝ`); no natural-number subtraction occurs, so truncation cannot fire. Coordinate differences (X j).1 - (X i).1 etc. are reals feeding the cross-product norm squared."
+    },
+    {
+      "declaration": "PlanarAngleClass.P4_plus",
+      "kind": "division_operator",
+      "justification": "Divisions are by the positive literal 2 (Real.sqrt 3 / 2, 1 / 2); no zero denominator, values equal the source coordinates."
+    },
+    {
+      "declaration": "PlanarAngleClass.P4_plus",
+      "kind": "junk_value_api",
+      "justification": "Real.sqrt is applied to the positive literal 3, so the negative-argument truncation never applies."
+    },
+    {
+      "declaration": "PlanarAngleClass.SatisfiesKawasaki",
+      "kind": "nat_truncating_sub",
+      "justification": "Static hit on `-` between real-valued terms (type `ℝ`); no natural-number subtraction occurs, so truncation cannot fire. slotVal returns ℝ. The definition is not used by any compared theorem (Kawasaki rows are inlined in eqMatrixPin)."
+    },
+    {
+      "declaration": "PlanarAngleClass.SatisfiesOrderedSine",
+      "kind": "division_operator",
+      "justification": "If the denominator product of sines is 0, Lean gives 0/0 = 0 and the test reads 0 - 1 = 0, which is false: a degenerate vector fails the test rather than passing vacuously. SineSet also requires InOpenCube, where every sine is positive, so the denominator is nonzero on Σ."
+    },
+    {
+      "declaration": "PlanarAngleClass.SatisfiesOrderedSine",
+      "kind": "nat_truncating_sub",
+      "justification": "Static hit on `-` between real-valued terms (type `ℝ`); no natural-number subtraction occurs, so truncation cannot fire. The `- 1` subtracts a real literal from a real quotient."
+    },
+    {
+      "declaration": "PlanarAngleClass.cayleyMenger4",
+      "kind": "nat_truncating_sub",
+      "justification": "r.val - 1 and c.val - 1 are Nat subtractions inside the else branches of `if hr : r.val = 0` / `if hc : c.val = 0`, so r.val, c.val >= 1 and the index lies in Fin 4 exactly (proof term Nat.sub_lt_left_of_lt_add); no truncation."
+    },
+    {
+      "declaration": "PlanarAngleClass.d_pin",
+      "kind": "junk_value_api",
+      "justification": "Real.sqrt (t^2 + 1) has argument >= 1 > 0; the other entries are dist2 values whose arguments are sums of squares."
+    },
+    {
+      "declaration": "PlanarAngleClass.dist2",
+      "kind": "junk_value_api",
+      "justification": "Real.sqrt of a sum of two squares, which is >= 0, so the negative-argument truncation never fires."
+    },
+    {
+      "declaration": "PlanarAngleClass.dist3",
+      "kind": "junk_value_api",
+      "justification": "Real.sqrt of a sum of three squares, which is >= 0, so the negative-argument truncation never fires."
+    },
+    {
+      "declaration": "PlanarAngleClass.distEuclid",
+      "kind": "junk_value_api",
+      "justification": "Real.sqrt of a finite sum of squares, which is >= 0, so the negative-argument truncation never fires."
+    },
+    {
+      "declaration": "PlanarAngleClass.distEuclid",
+      "kind": "nat_truncating_sub",
+      "justification": "Static hit on `-` between real-valued terms (type `ℝ`); no natural-number subtraction occurs, so truncation cannot fire. q c - p c are reals."
+    },
+    {
+      "declaration": "PlanarAngleClass.eqMatrix5",
+      "kind": "nat_truncating_sub",
+      "justification": "r.val - 10 lies in the else branch of `if hr : r.val < 10`, so r.val >= 10 and the index is in Fin 4 by the attached proof term; no truncation."
+    },
+    {
+      "declaration": "PlanarAngleClass.eqMatrixPin",
+      "kind": "nat_truncating_sub",
+      "justification": "r.val - 20 (under ¬ r.val < 20) and r.val - 32 (under ¬ r.val < 32) are guarded by the enclosing dite branches with proof terms, so the indices are exact."
+    },
+    {
+      "declaration": "PlanarAngleClass.eqRhsPin",
+      "kind": "nat_truncating_sub",
+      "justification": "r.val - 20 lies under ¬ r.val < 20 and r.val < 32 with a proof term, so the block index is exact; no truncation."
+    },
+    {
+      "declaration": "PlanarAngleClass.facePlane",
+      "kind": "junk_value_api",
+      "justification": "slotLin returns the zero functional when its labels are not distinct, and the iInf ranges over the finite type Slot N. Every use (C13) passes w with w ≠ u, w ≠ v and u ≠ v from DiffersByEdgeFlip, so the plane is the source F_{uvw}."
+    },
+    {
+      "declaration": "PlanarAngleClass.lawOfCosinesAngle",
+      "kind": "division_operator",
+      "justification": "Denominator 2ab is zero only when a side is 0; every use is through angle2/angle3 on configurations or spatial witnesses (injective, so distances > 0) or angleVecOfLengths on length arrays (positive off-diagonal). Under the strict triangle inequality the arccos argument lies in (-1, 1)."
+    },
+    {
+      "declaration": "PlanarAngleClass.parabolaChain",
+      "kind": "nat_truncating_sub",
+      "justification": "i.val - c.val is used only under c.val <= i.val; the other branch computes i.val + m - c.val with c.val < m, so it is >= i.val + 1 and no truncation occurs; s = (i - c) mod m as in the source."
+    },
+    {
+      "declaration": "PlanarAngleClass.prop10_parabola_chains",
+      "kind": "junk_value_api",
+      "justification": "ncard returns 0 on infinite sets; classChirotopes is a subset of the finite set of sign functions with values in {-1, 0, 1} on a finite domain image, and the asserted value 4 is nonzero, so a junk 0 cannot satisfy the statement."
+    },
+    {
+      "declaration": "PlanarAngleClass.prop10_parabola_chains",
+      "kind": "nat_truncating_sub",
+      "justification": "Static hit on `-` between real-valued terms (type `ℝ`); no natural-number subtraction occurs, so truncation cannot fire. The terms ((m : ℝ) - 1) are casts to ℝ before subtracting."
+    },
+    {
+      "declaration": "PlanarAngleClass.prop2_edge_rotations",
+      "kind": "nat_truncating_sub",
+      "justification": "Static hit on `-` between real-valued terms (type `ℝ`); no natural-number subtraction occurs, so truncation cannot fire. Real.pi - angleVec P s is real subtraction; the margin is the source τ."
+    },
+    {
+      "declaration": "PlanarAngleClass.reflectAcrossLine",
+      "kind": "division_operator",
+      "justification": "Division by |b - a|^2 is zero only when a = b; the only use (C13, N = 4) passes R x, R y with x ≠ y and R injective as a configuration, so the denominator is positive."
+    },
+    {
+      "declaration": "PlanarAngleClass.squarePyramid5",
+      "kind": "division_operator",
+      "justification": "Divisions by the positive literal 2 and by Real.sqrt 2 > 0; the apex equals the source (1/2, 1/2, 1/√2)."
+    },
+    {
+      "declaration": "PlanarAngleClass.squarePyramid5",
+      "kind": "junk_value_api",
+      "justification": "Real.sqrt is applied to the positive literal 2."
+    },
+    {
+      "declaration": "PlanarAngleClass.theorem0_three_points",
+      "kind": "junk_value_api",
+      "justification": "ncard of an infinite set is 0. EquivClasses 3 and classChirotopes E are finite (classes are determined by radial systems on a finite label set; chirotopes are finite-valued functions on a finite domain), and the asserted values 1 and 2 are nonzero, so no junk 0 can satisfy them."
+    },
+    {
+      "declaration": "PlanarAngleClass.theorem12_classification_N6",
+      "kind": "junk_value_api",
+      "justification": "All ncard targets (11904, 9048, 7344, 840, 720, 144, 1584, 120) are nonzero, and the counted sets are subsets of finite types, so the infinite-set junk value 0 cannot satisfy the statement."
+    },
+    {
+      "declaration": "PlanarAngleClass.theorem13_pinwheel_class",
+      "kind": "division_operator",
+      "justification": "Divisions are by the positive integer literals 5000000000 and 400000000 in the stated rational bounds on a*."
+    },
+    {
+      "declaration": "PlanarAngleClass.theorem13_pinwheel_class",
+      "kind": "junk_value_api",
+      "justification": "rotSet is the image of a finite index set (2 chirotopes × 15 pairs), hence finite; the asserted ncard 27 is nonzero."
+    },
+    {
+      "declaration": "PlanarAngleClass.theorem14_length_form",
+      "kind": "division_operator",
+      "justification": "The ratio r uses sin of slotVal on distinct labels of θ in the open cube (hypothesis InOpenCube θ), so every sine is positive and no denominator vanishes; matches the source r(i;j,k)."
+    },
+    {
+      "declaration": "PlanarAngleClass.theorem4_classification_N4",
+      "kind": "division_operator",
+      "justification": "Divisions by literals 3 and 4 (π/3, 1/4); nonzero."
+    },
+    {
+      "declaration": "PlanarAngleClass.theorem4_classification_N4",
+      "kind": "junk_value_api",
+      "justification": "RealizableChirotopes 4 and EquivClasses 4 are finite and the asserted counts 14, 8, 6, 4 are nonzero, so a junk 0 from ncard cannot satisfy them."
+    },
+    {
+      "declaration": "PlanarAngleClass.theorem5_classification_N5",
+      "kind": "division_operator",
+      "justification": "Divisions by literals 2, 4, 3 (π/2, π/4, π/3); nonzero."
+    },
+    {
+      "declaration": "PlanarAngleClass.theorem5_classification_N5",
+      "kind": "junk_value_api",
+      "justification": "All ncard targets (264, 174, 144, 120, 24, 30, 4) are nonzero on finite sets, so a junk 0 cannot satisfy them."
+    },
+    {
+      "declaration": "PlanarAngleClass.theorem9_one_edge_flip",
+      "kind": "nat_truncating_sub",
+      "justification": "Static hit on `-` between real-valued terms (type `ℝ`); no natural-number subtraction occurs, so truncation cannot fire. edgeRotVec values lie in AngleVec N = Slot N → ℝ, and the dist2 differences are reals."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "PlanarAngleClass.AngleVec",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, angle vector θ ∈ ℝ^M indexed by slots",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.ClassConj1",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, Conjecture 1 (§4.4), class-wide form",
+      "restrictions": [
+        "class-wide formulation only: Λ(E) = aff R(E) of the whole class intersected with all ordered sine tests (5); finite-sample training and fixed single-sector subsets are out of scope"
+      ],
+      "stated_in": [
+        "README.md",
+        "abstract",
+        "definition",
+        "project.description",
+        "scope",
+        "theorem"
+      ],
+      "fidelity": "qualified",
+      "notes": "Restricted to the class-wide test (full affine hull of R(E) with all ordered sine tests), not the paper's finite-training or fixed-sector constraint sets; stated as the claimed scope."
+    },
+    {
+      "decl": "PlanarAngleClass.ClassConj2",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, Conjecture 2 (§4.4), class-wide form",
+      "restrictions": [
+        "class-wide formulation only: Λ(E) = aff R(E) of the whole class intersected with all ordered sine tests (5); finite-sample training and fixed single-sector subsets are out of scope"
+      ],
+      "stated_in": [
+        "README.md",
+        "abstract",
+        "definition",
+        "project.description",
+        "scope",
+        "theorem"
+      ],
+      "fidelity": "qualified",
+      "notes": "Same class-wide restriction as ClassConj1."
+    },
+    {
+      "decl": "PlanarAngleClass.CycOrder",
+      "discipline": "pure-math",
+      "canonical_reference": "standard strict cyclic order of three reals",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.D'_pin",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, explicit witness / equation system in §4.4 analysis",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.Delta_pin",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, explicit witness / equation system in §4.4 analysis",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.DiffersByEdgeFlip",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.E_pin",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, explicit witness / equation system in §4.4 analysis",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.EquivClasses",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.HasOneEdgeFlip",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.InOpenCube",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.IsAltSign",
+      "discipline": "pure-math",
+      "canonical_reference": "standard chirotope / order-type theory (Goodman-Pollack), alternating sign function",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.IsConfig",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3.1 non-degenerate configurations",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.IsEquivClass",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.IsEuclideanUpToScale",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "No injectivity required; positivity of d forces distinct points, so this equals the source notion."
+    },
+    {
+      "decl": "PlanarAngleClass.IsHullVertex",
+      "discipline": "pure-math",
+      "canonical_reference": "standard convex geometry: extreme point of a finite set",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.IsLengthArray",
+      "discipline": "pure-math",
+      "canonical_reference": "standard distance geometry: positive symmetric array with strict triangle inequalities",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.IsOrientPresSim",
+      "discipline": "pure-math",
+      "canonical_reference": "standard Euclidean geometry, orientation-preserving similarity",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.IsOrientRevSim",
+      "discipline": "pure-math",
+      "canonical_reference": "standard Euclidean geometry, orientation-reversing similarity",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.IsPlanarUpToScale",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.IsRealizable",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, Definition 1",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.IsSimilar",
+      "discipline": "pure-math",
+      "canonical_reference": "standard Euclidean geometry, similarity",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.IsSingleChirotope",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.IsSpatialWitness",
+      "discipline": "pure-math",
+      "canonical_reference": "standard Euclidean geometry in ℝ³ (non-collinear, non-coplanar tuple)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.P4_plus",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, explicit witness / equation system in §4.4 analysis",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.P5_rep",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, explicit witness / equation system in §4.4 analysis",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.P6_witness",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, explicit witness / equation system in §4.4 analysis",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.P7_witness",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, explicit witness / equation system in §4.4 analysis",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.P_pin_minus",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, explicit witness / equation system in §4.4 analysis",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.P_pin_plus",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, explicit witness / equation system in §4.4 analysis",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.Pt2",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.Pt3",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.RealizableChirotopes",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.SameRadialSystem",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3.1 radial system / equivalency class",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Counterclockwise CycOrder of Complex.arg ray angles; equals clockwise-order agreement as a relation."
+    },
+    {
+      "decl": "PlanarAngleClass.SatisfiesHubSine",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, eq. (5) with hub (1, 2)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "0-based hub (0, 1) and 2 <= j < k encodes the source (1, 2) and 3 <= j < k <= N."
+    },
+    {
+      "decl": "PlanarAngleClass.SatisfiesKawasaki",
+      "discipline": "pure-math",
+      "canonical_reference": "Kawasaki angle relation (Kawasaki 1989) for three disjoint pairs",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Not used by any compared theorem; Kawasaki rows are inlined in eqMatrixPin."
+    },
+    {
+      "decl": "PlanarAngleClass.SatisfiesOrderedSine",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, eq. (5)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.SatisfiesS",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §4.1 signed sector relations",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.SatisfiesT",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §4.1 triangle angle-sum relations",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.SineSet",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, eq. (5) over all ordered quadruples",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.Slot",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.U_pin",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, explicit witness / equation system in §4.4 analysis",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.W_class5",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, explicit witness / equation system in §4.4 analysis",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Imposes (S_{χ_B}) on every ordered quadruple avoiding m; equal solution set by alternation of χ_B."
+    },
+    {
+      "decl": "PlanarAngleClass.angle2",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.angle3",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.angleImage",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.angleVec",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.angleVec3",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.angleVecOfLengths",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.cayleyMenger4",
+      "discipline": "pure-math",
+      "canonical_reference": "standard Cayley-Menger determinant (Blumenthal, Theory and Applications of Distance Geometry)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.chirotopeOf",
+      "discipline": "pure-math",
+      "canonical_reference": "standard chirotope / order-type theory (Goodman-Pollack), χ_P = sgn det(p_j - p_i, p_k - p_i)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.classAffineHull",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §4.4 Λ(E) = aff R(E)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.classChirotopes",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.classTransSpace",
+      "discipline": "pure-math",
+      "canonical_reference": "standard affine geometry: direction space of aff R(E)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.d_pin",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, explicit witness / equation system in §4.4 analysis",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Overrides 0-based entry {1, 2} (source d_{23})."
+    },
+    {
+      "decl": "PlanarAngleClass.dist2",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.dist3",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.distEuclid",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.edgeRotVec",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.ellPin",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, explicit witness / equation system in §4.4 analysis",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.eqMatrix5",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, explicit witness / equation system in §4.4 analysis",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.eqMatrixPin",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, explicit witness / equation system in §4.4 analysis",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.eqRhsPin",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, explicit witness / equation system in §4.4 analysis",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.equivClassOf",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.facePlane",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Degenerate on non-distinct labels; every use passes distinct labels."
+    },
+    {
+      "decl": "PlanarAngleClass.hullSize",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.lawOfCosinesAngle",
+      "discipline": "pure-math",
+      "canonical_reference": "standard Euclidean geometry, law of cosines",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Value π/2 at a zero side; never reached under IsConfig, IsSpatialWitness or IsLengthArray."
+    },
+    {
+      "decl": "PlanarAngleClass.orientDet",
+      "discipline": "pure-math",
+      "canonical_reference": "standard Euclidean geometry, signed area determinant",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.parabolaChain",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, explicit witness / equation system in §4.4 analysis",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Nat subtraction guarded; labels shifted to 0-based."
+    },
+    {
+      "decl": "PlanarAngleClass.perturbedLengths",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.rayAngle",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.reflectAcrossLine",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Junk when a = b; only use passes two distinct configuration points."
+    },
+    {
+      "decl": "PlanarAngleClass.reflectClass",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.reflectConfig",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.regTet",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, explicit witness / equation system in §4.4 analysis",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.relabelClass",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.relabelConfig",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.sRhs",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §4.1 signed sector right-hand side 2πε",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.signR",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.slotBasis",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Zero vector on non-distinct labels; every use passes distinct labels."
+    },
+    {
+      "decl": "PlanarAngleClass.slotVal",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.squarePyramid5",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, explicit witness / equation system in §4.4 analysis",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    },
+    {
+      "decl": "PlanarAngleClass.symmOrbitClass",
+      "discipline": "pure-math",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches the source definition under 0-based labels."
+    }
+  ],
+  "shipped_source_files": 13
+}

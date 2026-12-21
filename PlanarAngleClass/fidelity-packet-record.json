@@ -1,0 +1,258 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "cf11e0075cebd04e5b23b13e2b7f07c85e3f0659285702726ab03eb12301cba2",
+    "lake-manifest.json": "f38a658042250c82ff162a2b84296249f887e7425e430ef603f4dc80b90e9dbb",
+    "lakefile.toml": "e141dd85b411a6154615b00a7116458919172037607d9616cb71eb4fe5f75690",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "ffcf0381f1e15d17048760af7485b2015cd45ce2fa11f68f1d1a5f19b15250e5",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "PlanarAngleClass.P4_plus",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PlanarAngleClass.P4_plus",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PlanarAngleClass.SatisfiesOrderedSine",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PlanarAngleClass.cayleyMenger4",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "PlanarAngleClass.d_pin",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PlanarAngleClass.dist2",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PlanarAngleClass.dist3",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PlanarAngleClass.distEuclid",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PlanarAngleClass.eqMatrix5",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "PlanarAngleClass.eqMatrixPin",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "PlanarAngleClass.eqRhsPin",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "PlanarAngleClass.facePlane",
+        "details": [
+          "iInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PlanarAngleClass.lawOfCosinesAngle",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PlanarAngleClass.parabolaChain",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "PlanarAngleClass.prop10_parabola_chains",
+        "details": [
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PlanarAngleClass.reflectAcrossLine",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PlanarAngleClass.squarePyramid5",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PlanarAngleClass.squarePyramid5",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PlanarAngleClass.theorem0_three_points",
+        "details": [
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PlanarAngleClass.theorem12_classification_N6",
+        "details": [
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PlanarAngleClass.theorem13_pinwheel_class",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PlanarAngleClass.theorem13_pinwheel_class",
+        "details": [
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PlanarAngleClass.theorem14_length_form",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PlanarAngleClass.theorem4_classification_N4",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PlanarAngleClass.theorem4_classification_N4",
+        "details": [
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PlanarAngleClass.theorem5_classification_N5",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PlanarAngleClass.theorem5_classification_N5",
+        "details": [
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      }
+    ],
+    "nonvacuity": {
+      "PlanarAngleClass.corollary11_summary": "True",
+      "PlanarAngleClass.lemmaX_extreme_vertex": "∃ (N : ℕ) (P : Fin N → PlanarAngleClass.Pt2) (Q : Fin N → PlanarAngleClass.Pt2) (_ : PlanarAngleClass.IsConfig P) (_ : PlanarAngleClass.IsConfig Q) (_ : PlanarAngleClass.SameRadialSystem P Q) (A : Fin N) (B : Fin N) (C : Fin N) (_ : A ≠ B) (_ : A ≠ C) (_ : B ≠ C), True",
+      "PlanarAngleClass.main_classification_4_to_6": "∃ (N : ℕ) (_ : 4 ≤ N ∧ N ≤ 6) (E : Set (Fin N → PlanarAngleClass.Pt2)) (_ : PlanarAngleClass.IsEquivClass E), True",
+      "PlanarAngleClass.prop10_parabola_chains": "True",
+      "PlanarAngleClass.prop2_edge_rotations": "∃ (N : ℕ) (_ : 4 ≤ N) (E : Set (Fin N → PlanarAngleClass.Pt2)) (_ : PlanarAngleClass.IsEquivClass E) (P : Fin N → PlanarAngleClass.Pt2) (_ : P ∈ E), True",
+      "PlanarAngleClass.prop3_spatial_witness": "∃ (N : ℕ) (E : Set (Fin N → PlanarAngleClass.Pt2)) (_ : PlanarAngleClass.IsEquivClass E) (X : Fin N → PlanarAngleClass.Pt3) (_ : PlanarAngleClass.IsSpatialWitness X) (_ : PlanarAngleClass.angleVec3 X ∈ ↑(PlanarAngleClass.classAffineHull E)), True",
+      "PlanarAngleClass.prop7_N6_triangular_single": "True",
+      "PlanarAngleClass.prop8_insertion_all_N_ge_6": "True",
+      "PlanarAngleClass.theorem0_three_points": "True",
+      "PlanarAngleClass.theorem12_classification_N6": "True",
+      "PlanarAngleClass.theorem13_pinwheel_class": "True",
+      "PlanarAngleClass.theorem14_length_form": "∃ (N : ℕ) (_ : 3 ≤ N), True",
+      "PlanarAngleClass.theorem1_prime_fixed_sign": "∃ (N : ℕ) (_ : 4 ≤ N) (χ : Fin N → Fin N → Fin N → ℤ) (_ : PlanarAngleClass.IsAltSign χ), True",
+      "PlanarAngleClass.theorem1_single_chirotope": "∃ (N : ℕ) (_ : 4 ≤ N) (E : Set (Fin N → PlanarAngleClass.Pt2)) (_ : PlanarAngleClass.IsEquivClass E) (_ : PlanarAngleClass.IsSingleChirotope E) (χ : Fin N → Fin N → Fin N → ℤ) (_ : ∀ P ∈ E, PlanarAngleClass.chirotopeOf P = χ), True",
+      "PlanarAngleClass.theorem4_classification_N4": "True",
+      "PlanarAngleClass.theorem5_classification_N5": "True",
+      "PlanarAngleClass.theorem6_hull_ge_four": "∃ (N : ℕ) (_ : 4 ≤ N) (E : Set (Fin N → PlanarAngleClass.Pt2)) (_ : PlanarAngleClass.IsEquivClass E), True",
+      "PlanarAngleClass.theorem9_one_edge_flip": "∃ (N : ℕ) (_ : 4 ≤ N) (E : Set (Fin N → PlanarAngleClass.Pt2)) (_ : PlanarAngleClass.IsEquivClass E) (P : Fin N → PlanarAngleClass.Pt2) (P' : Fin N → PlanarAngleClass.Pt2) (_ : P ∈ E) (_ : P' ∈ E) (u : Fin N) (v : Fin N) (_ : PlanarAngleClass.DiffersByEdgeFlip (PlanarAngleClass.chirotopeOf P) (PlanarAngleClass.chirotopeOf P') u v), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "PlanarAngleClass.corollary11_summary": "9454799125b8037fbb274b69ff3ef8efd2e60ab548a00ad6b0499c5b62d0cfbc",
+      "PlanarAngleClass.lemmaX_extreme_vertex": "0603c6f269f97329356f7d7b53e3f95746ea6c713793266aa427eac3324a612d",
+      "PlanarAngleClass.main_classification_4_to_6": "959dcf8acbf47d2a5ff0127ca3b5baac4546d03b2e5bcb6ae8008679d7936e40",
+      "PlanarAngleClass.prop10_parabola_chains": "704111ea96e8d8484f10a4a366e877fe5edfa51e69000fac0d830efab43f24a7",
+      "PlanarAngleClass.prop2_edge_rotations": "4ab0ed675f55a767d684b85302e772369f51b900ab5a7c629fdc77e885192a98",
+      "PlanarAngleClass.prop3_spatial_witness": "09e77055c3a9c2b35aa4ea88fbe7482e5c68e2b0dc77230e758f2ed3d9b38666",
+      "PlanarAngleClass.prop7_N6_triangular_single": "d57b6882306fe754f883694f494d2637b10a8fd078348d9d545447d76fec4da4",
+      "PlanarAngleClass.prop8_insertion_all_N_ge_6": "650eefb496c907d378a7df5fedd738c394f11f7c0cbac242363ca10937f81e5a",
+      "PlanarAngleClass.theorem0_three_points": "1e9b98b695c002c00f8a0c9c5cfd59ec08e9df306ef3bdd51e014dad231a112e",
+      "PlanarAngleClass.theorem12_classification_N6": "012d916555f41c37a745256cb3472a3c39093edd6ab16e8d5386116903750eb9",
+      "PlanarAngleClass.theorem13_pinwheel_class": "33381a6a3a182099bcf29c26551949e9eb1c74af59864d041c6c8a9a5f87b0fb",
+      "PlanarAngleClass.theorem14_length_form": "bd00bb418b9c61a2226f7e29ccfec6af4d0121bdadef3375281c986aef89063c",
+      "PlanarAngleClass.theorem1_prime_fixed_sign": "de1bc22956e8ff34ff9efb2fe226359d9be37ed7040433fb0c64e77bba0f50ab",
+      "PlanarAngleClass.theorem1_single_chirotope": "2789a80a724816ca4c4e3a6ca44b2b9f7e871a7fc861e666761752135f9ee6fb",
+      "PlanarAngleClass.theorem4_classification_N4": "a47c0b9e467500ca55c83b453514c0d88118035360cea18c3f74a544362359c7",
+      "PlanarAngleClass.theorem5_classification_N5": "cc849759e30721d07a0195a0008a63844badef21d9bd5a8ee1818d98f10175f7",
+      "PlanarAngleClass.theorem6_hull_ge_four": "2b0a8317d0207889833c9ee412754220281ad08b47a6b6c7121e4d30fc52e62a",
+      "PlanarAngleClass.theorem9_one_edge_flip": "b96646475d3fdda0f84fe63d40516f15861965faa021295f391efd79f373e5e1"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "PlanarAngleClass"
+}

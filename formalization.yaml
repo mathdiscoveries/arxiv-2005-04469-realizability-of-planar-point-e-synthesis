@@ -1,0 +1,231 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "When Clockwise Orders Determine Planar Angle Realizability for 4 <= N <= 6"
+  description: "Unconditional pure-kernel Lean 4 formalization proving 18 compared theorems on the class-wide planar angle realizability conjectures of Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020). For every integer 4 <= N <= 6 and every clockwise-order equivalency class E, the formalization proves that all vectors in the full affine hull intersected with all ordered four-point sine tests are planarly realizable (and coincide with the class angle image) if and only if E has a single chirotope. It also proves the separate N = 3 theorem, unconditional single-chirotope sufficiency and hub-sine irredundancy for all N >= 4, hull-size >= 4 sufficiency, one-edge-flip failure and parabola-chain families for all N >= 4, triangular single-chirotope classes for all N >= 6, exact chirotope and class classifications at N = 4, 5, 6 (14/8, 264/174, 11904/9048), failure of both conjectures for all 120 flip-free pinwheel classes at N = 6, and the length-array reformulation for all N >= 3. Companion page: https://mathdiscoveries.org/results/arxiv-2005-04469-realizability-of-planar-point-e-synthesis"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52C10", "52C30", "52C25", "51M05"]
+
+sources:
+  - title: "When clockwise orders determine planar angle realizability for 4 <= N <= 6"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/arxiv-2005-04469-realizability-of-planar-point-e-synthesis"
+    type: paper
+    location: "https://mathdiscoveries.org/results/arxiv-2005-04469-realizability-of-planar-point-e-synthesis"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Companion research page formalizing all 18 unconditional compared theorems on class-wide planar angle realizability for 4 <= N <= 6 and related general-N results. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "Realizability of Planar Point Embeddings from Angle Measurements"
+    authors:
+      - "Frederike Dümbgen"
+      - "Majed El Helou"
+      - "Adam Scholefield"
+    id: "arXiv:2005.04469v1"
+    type: paper
+    location: "https://arxiv.org/abs/2005.04469; ICASSP 2020, doi:10.1109/ICASSP40776.2020.9053903"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Primary open-access source read directly: defines non-degenerate planar angle vectors, clockwise-order equivalency classes, linear and four-point sine constraints, and poses Conjectures 1 and 2 in Section 4.4."
+  - title: "Angles of Planar Triangular Graphs"
+    authors:
+      - "Giuseppe Di Battista"
+      - "Luca Vismara"
+    id: "doi:10.1137/S0895480194264010"
+    type: paper
+    location: "SIAM J. Discrete Math. 9(3), 1996, doi:10.1137/S0895480194264010; Zbl 0862.05033"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Related work characterizing realizable interior angles of planar triangulations via linear and sine equations; metadata and abstract checked during prior-work screening, full text not read."
+  - title: "Angle Rigidity and Its Usage to Stabilize Multiagent Formations in 2-D"
+    authors:
+      - "Liangming Chen"
+      - "Ming Cao"
+      - "Chuanjiang Li"
+    id: "doi:10.1109/TAC.2020.3025539"
+    type: paper
+    location: "IEEE Trans. Autom. Control 66 (2021), 3667–3681, doi:10.1109/TAC.2020.3025539"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Related work on 2-D infinitesimal angle rigidity and formation stabilization identified during prior-work screening; metadata and abstract checked, full text not read."
+  - title: "Angle-Based Sensor Network Localization"
+    authors:
+      - "Gangshan Jing"
+      - "Changhuang Wan"
+      - "Ran Dai"
+    id: "arXiv:1912.01665"
+    type: paper
+    location: "https://arxiv.org/abs/1912.01665"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Related work on angle fixability and SDP localization for sensor networks identified during prior-work screening; metadata and abstract checked, full text not read."
+  - title: "Equivalent Graphical Conditions for Angle Rigidity and Angle-Based Network Localization"
+    authors:
+      - "Huang"
+      - "Jing"
+      - "Zhao"
+      - "Song"
+    id: "arXiv:2611.02764"
+    type: paper
+    location: "https://arxiv.org/abs/2611.02764"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Related work establishing Laman-type graphical conditions for global angle rigidity identified during prior-work screening; metadata and abstract checked, full text not read."
+  - title: "Subtended Angles"
+    authors:
+      - "Paul Balister"
+      - "Béla Bollobás"
+      - "Zoltán Füredi"
+      - "Imre Leader"
+      - "Mark Walters"
+    id: "arXiv:1502.07869"
+    type: paper
+    location: "https://arxiv.org/abs/1502.07869"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Related work on extremal counts of points realizing prescribed subtended angles in R^d identified during prior-work screening; metadata and abstract checked, full text not read."
+  - title: "OEIS A006247: Number of simple arrangements of n pseudolines / abstract order types"
+    id: "OEIS:A006247"
+    type: paper
+    location: "https://oeis.org/A006247"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background enumeration reference for planar order types and abstract order types identified during prior-work screening."
+
+  - title: "Reconstructing Point Set Order Types from Radial Orderings"
+    authors: ["Oswin Aichholzer", "Jean Cardinal", "Vincent Kusters", "Stefan Langerman", "Pavel Valtr"]
+    id: "doi:10.1007/978-3-319-13075-0_2"
+    type: paper
+    location: "https://doi.org/10.1007/978-3-319-13075-0_2"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "For at least five labels, this work gives hull-size invariance, uniqueness for hull size at least four and the sharp bound for triangular hulls. We give a direct hull argument and exhibit consecutive flips in an extremal construction."
+  - title: "Reconstructing Point Set Order Types from Radial Orderings"
+    authors: ["Oswin Aichholzer", "Jean Cardinal", "Vincent Kusters", "Stefan Langerman", "Pavel Valtr"]
+    id: "doi:10.1142/S0218195916600037"
+    type: paper
+    location: "https://doi.org/10.1142/S0218195916600037"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Journal version on hull recovery and the sharp upper bound for the number of compatible order types."
+  - title: "An Optimal Algorithm for Reconstructing Point Set Order Types from Radial Orderings"
+    authors: ["Oswin Aichholzer", "Vincent Kusters", "Wolfgang Mulzer", "Alexander Pilz", "Manuel Wettstein"]
+    id: "arXiv:1507.08080"
+    type: paper
+    location: "https://arxiv.org/abs/1507.08080"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Algorithmic recovery of compatible order types from a radial system."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Unconditionally proved in Lean 4 + Mathlib with standard axioms only (zero
+    sorry in Solution.lean and the PlanarAngleClass library, zero native_decide;
+    Challenge.lean intentionally holds 18 Palomar Comparator sorry placeholders).
+    Coverage by this package's Palomar comparison: all 18 compared theorems
+    (C1-C18) in Challenge.lean are proved in Solution.lean and backed by
+    PlanarAngleClass/*.lean and PlanarAngleClass/Verify.lean across all 375
+    explicitly listed #print axioms queries, with zero external hypotheses.
+    The classification characterizes the class-wide test using the full affine
+    hull Lambda(E) = aff R(E) intersected with all ordered four-point sine
+    tests Sigma for 4 <= N <= 6 (with N = 3 handled separately in Theorem 0);
+    finite-sample linear estimation, fixed single-sector subsets, and the
+    classification of flip-free multi-chirotope classes for N >= 7 remain
+    outside the scope of this formalization.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine and cloud build VM"
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the repository; automated AI systems carried out mathematical discovery and Lean 4 specification and proof formalization. Independent Palomar Comparator verification of Solution.lean against Challenge.lean will take place as a future step in the Palomar submission pipeline after submission."
+    - method: agent
+      models: []
+      framework: "AI systems (statement-fidelity audit)"
+      tool_setup: "AI systems used separate sessions for Lean-to-English back-translation and a blind reading of the Lean statements. The archive omits raw session transcripts."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud API"
+      prompting_notes: "Automated statement-fidelity review mapped all 18 formal Lean 4 theorem statements and all 83 project-local definitions in Challenge.lean against their informal claims, paired with affirmative/negative definition checks and hypothesis-satisfiability witnesses in PlanarAngleClass/Sanity.lean."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None on the 18 compared declarations (C1-C18); zero external hypotheses."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: >-
+    Exposes 18 compared theorem specifications in Challenge.lean (which
+    intentionally holds Palomar Comparator sorry placeholders) proved
+    unconditionally in Solution.lean and the audited PlanarAngleClass library
+    modules listed in PlanarAngleClass/Verify.lean (zero sorry in Solution.lean
+    and the audited library, zero native_decide, standard axioms only);
+    comparator.json restricts all 18 compared theorems to the standard axioms.
+    An automated statement-fidelity assessment mapped all 18 formal Lean
+    theorem statements and all 83 project-local definitions against their
+    informal mathematical statements, backed by PlanarAngleClass/Sanity.lean.
+    No human mathematician has yet refereed the proof.
+
+alignment:
+  namespace: "PlanarAngleClass"
+  theorems:
+    - name: "main_classification_4_to_6"
+      informal: "For every integer 4 <= N <= 6 and every equivalency class E, class-wide Conjecture 1 holds iff class-wide Conjecture 2 holds iff E is a single-chirotope class."
+    - name: "theorem0_three_points"
+      informal: "At N = 3, all configurations form one equivalency class E_3 containing both chirotopes, Lambda(E_3) is the plane of (T), Sigma = (0, pi)^3, Lambda(E_3) cap Sigma = R(E_3), and both class-wide conjectures hold."
+    - name: "theorem1_single_chirotope"
+      informal: "For all N >= 4 and every single-chirotope class E with chirotope chi, Lambda(E) cap Sigma = R(E), every vector in (0, pi)^M satisfying (S_chi), (T), and the C(N-2, 2) hub sine constraints is realized in E with chirotope chi, and angle-equivalent configurations are similarities (orientation-preserving iff in E)."
+    - name: "theorem1_prime_fixed_sign"
+      informal: "For all N >= 4 and any alternating sign function chi, satisfying (S_chi), (T), and the hub sine constraints in (0, pi)^M implies realizability with chirotope chi (and similarity uniqueness), while in any multi-chirotope class any member with different chirotope violates some (S_chi)."
+    - name: "prop2_edge_rotations"
+      informal: "For all N >= 4, every edge-rotation vector delta^{ab}(chi) lies in T(E), perturbing along delta^{jk}(chi) for 3 <= j < k <= N violates only H_{jk} among hub sine constraints and is non-realizable, and no hub sine constraint is redundant within the hub family."
+    - name: "prop3_spatial_witness"
+      informal: "For any equivalency class E and spatial witness X in R^3 with theta(X) in Lambda(E), theta(X) lies in Lambda(E) cap Sigma and is non-realizable, so both class-wide conjectures fail for E."
+    - name: "theorem4_classification_N4"
+      informal: "At N = 4 there are 14 realizable chirotopes and 8 equivalency classes (6 convex single-chirotope passing both conjectures, and 2 triangular four-chirotope classes C+ and C- sharing the 8-dimensional (T) flat, witnessing spatial tetrahedra and the regular tetrahedron pi/3 average, and failing both conjectures)."
+    - name: "theorem5_classification_N5"
+      informal: "At N = 5 there are 264 realizable chirotopes and 174 equivalency classes (144 single-chirotope with hull size 4 or 5, and 30 triangular four-chirotope classes forming one S_5 orbit with rank-13 Lambda(E) = W_E and unit square pyramid spatial witness), so Conjecture 1 <=> Conjecture 2 <=> single-chirotope <=> hull size >= 4."
+    - name: "lemmaX_extreme_vertex"
+      informal: "For configurations P, Q sharing a radial system, agreeing on all triples containing A forces chi_Q = chi_P, and if all other points lie in the open angular sector at p_A between p_B and p_C then chi_Q(A,B,C) = chi_P(A,B,C) forces chi_Q = chi_P."
+    - name: "theorem6_hull_ge_four"
+      informal: "For all N >= 4, any equivalency class containing a configuration of hull size >= 4 is a single-chirotope class (all members share that hull size) and satisfies both class-wide conjectures already under the hub sine constraints."
+    - name: "prop7_N6_triangular_single"
+      informal: "At N = 6, the explicit integer configuration P6 is triangular and generates a single-chirotope equivalency class satisfying both conjectures."
+    - name: "prop8_insertion_all_N_ge_6"
+      informal: "For every N >= 6, inserting N - 6 points in general position strictly inside the hull triangle of P6 produces a triangular single-chirotope class satisfying both conjectures, with an explicit N = 7 witness."
+    - name: "theorem9_one_edge_flip"
+      informal: "For all N >= 4, if an equivalency class E contains a one-edge-flip pair on {u, v}, then F_{uvw} subset T(E) for every w not in {u, v}, small perturbations of d_{uv} produce non-realizable vectors in Lambda(E) cap Sigma converging to theta(R) (excluding one reflected value at N = 4), and both conjectures fail."
+    - name: "prop10_parabola_chains"
+      informal: "For every N >= 4, the m = N - 1 parabola-chain configurations are triangular and have pairwise distinct chirotopes in one equivalency class E_N. Thus E_N has at least m chirotopes. Consecutive configurations differ by one edge flip, so both conjectures fail for E_N."
+    - name: "theorem12_classification_N6"
+      informal: "At N = 6 there are 11904 realizable chirotopes and 9048 equivalency classes (7344 of size 1, 840 of size 2, 720 of size 3, 144 of size 5), with 1584 multi-chirotope classes having a one-edge flip and the remaining 120 forming the single symmetry orbit of E_pin, so Conjecture 1 <=> Conjecture 2 <=> single-chirotope."
+    - name: "theorem13_pinwheel_class"
+      informal: "Geometry of the flip-free two-chirotope class E_pin at N = 6, including exact chirotopes chi_+, chi_-, 38 equations of rank 34 defining the 26-dimensional affine hull Lambda(E_pin) and rank-25 edge-rotation span with separating functional ell, non-realizable length-array witness on Delta with negative Cayley-Menger minors, explicit non-Euclidean family U(t) (t > 2), globally realizable angle vector theta(D') outside R(E_pin), and witnesses refuting both conjectures in all 120 orbit classes."
+    - name: "theorem14_length_form"
+      informal: "For all N >= 3, (T) and all ordered sine tests in (0, pi)^M characterize angle vectors of length arrays unique up to positive scale via the explicit sine-ratio formula, realizability equals planarity up to scale, Lambda(E) cap Sigma consists of angle vectors of length arrays in Lambda(E), and common chirotope restrictions on subsets of size >= 4 force planar metric realization on those subsets."
+    - name: "corollary11_summary"
+      informal: "Unified summary of the classification for N = 3, N = 4, 5, general N >= 4, triangular single-chirotope insertion for N >= 6, N = 6 classification, and length-array characterizations of Conjectures 1 and 2 for all N >= 3."
+
+acknowledgements: "Built on Lean 4 and Mathlib."

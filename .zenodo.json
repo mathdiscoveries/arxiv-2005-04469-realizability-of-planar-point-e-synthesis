@@ -1,0 +1,74 @@
+{
+  "title": "When Clockwise Orders Determine Planar Angle Realizability for 4 <= N <= 6 (Lean 4 Formalization)",
+  "upload_type": "software",
+  "description": "Pure-kernel Lean 4 (v4.35.0, targeted Mathlib imports) formalization proving all 18 unconditional compared theorems on the class-wide planar angle realizability conjectures of Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1; ICASSP 2020, doi:10.1109/ICASSP40776.2020.9053903). For every 4 <= N <= 6 and every clockwise-order equivalency class E, the formalization proves that class-wide Conjecture 1 holds iff class-wide Conjecture 2 holds iff E is a single-chirotope class, together with the N = 3 theorem, single-chirotope and hull-size >= 4 sufficiency, hub-sine irredundancy, one-edge-flip failure and parabola-chain families for all N >= 4, triangular single-chirotope insertion for all N >= 6, exact censuses at N = 4, 5, 6 (14/8, 264/174, 11904/9048), full analysis of the 120 flip-free pinwheel classes at N = 6, and the length-array characterization for all N >= 3. Zero external hypotheses, zero sorry outside Challenge.lean stubs, zero native_decide, standard axioms only across all 375 explicitly listed #print axioms queries in PlanarAngleClass/Verify.lean. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/arxiv-2005-04469-realizability-of-planar-point-e-synthesis",
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "https://orcid.org/0000-0001-6221-9014"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "formalization",
+    "planar point embeddings",
+    "angle realizability",
+    "chirotopes",
+    "order types",
+    "clockwise radial system",
+    "Cayley-Menger determinant"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/arxiv-2005-04469-realizability-of-planar-point-e-synthesis",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2005.04469",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.1109/ICASSP40776.2020.9053903",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1137/S0895480194264010",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1912.01665",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2611.02764",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1502.07869",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://doi.org/10.1109/TAC.2020.3025539",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/978-3-319-13075-0_2",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1142/S0218195916600037",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ]
+}

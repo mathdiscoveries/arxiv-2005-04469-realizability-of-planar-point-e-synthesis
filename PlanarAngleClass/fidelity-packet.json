@@ -1,0 +1,999 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.AngleVec",
+      "type": "ℕ → Type",
+      "value": "fun (N : ℕ) => PlanarAngleClass.Slot N → ℝ"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.ClassConj1",
+      "type": "{N : ℕ} → Set (Fin N → PlanarAngleClass.Pt2) → Prop",
+      "value": "fun {N : ℕ} (E : Set (Fin N → PlanarAngleClass.Pt2)) =>\n  ∀ θ ∈ ↑(PlanarAngleClass.classAffineHull E), θ ∈ PlanarAngleClass.SineSet N → PlanarAngleClass.IsRealizable θ",
+      "value_typed": "fun {N : ℕ} (E : Set (Fin N → PlanarAngleClass.Pt2)) =>\n  ∀ θ ∈ (↑(PlanarAngleClass.classAffineHull E) : Set (PlanarAngleClass.AngleVec N)),\n    θ ∈ PlanarAngleClass.SineSet N → PlanarAngleClass.IsRealizable θ"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.ClassConj2",
+      "type": "{N : ℕ} → Set (Fin N → PlanarAngleClass.Pt2) → Prop",
+      "value": "fun {N : ℕ} (E : Set (Fin N → PlanarAngleClass.Pt2)) =>\n  ↑(PlanarAngleClass.classAffineHull E) ∩ PlanarAngleClass.SineSet N = PlanarAngleClass.angleImage E",
+      "value_typed": "fun {N : ℕ} (E : Set (Fin N → PlanarAngleClass.Pt2)) =>\n  (↑(PlanarAngleClass.classAffineHull E) : Set (PlanarAngleClass.AngleVec N)) ∩ PlanarAngleClass.SineSet N =\n    PlanarAngleClass.angleImage E"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.CycOrder",
+      "type": "ℝ → ℝ → ℝ → Prop",
+      "value": "fun (a b c : ℝ) => a < b ∧ b < c ∨ b < c ∧ c < a ∨ c < a ∧ a < b"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.D'_pin",
+      "type": "Fin 6 → PlanarAngleClass.Pt2",
+      "value": "![(3, 1), (-1, -2), (-4, -3), (1, -4), (4, -2), (-2, 1)]"
+    },
+    {
+      "equations": [
+        {
+          "name": "PlanarAngleClass.Delta_pin.eq_1",
+          "statement": "PlanarAngleClass.Delta_pin = ![(3, 1), (-5, 4), (-11, 5), (-14, -9), (-6, 2), (6, 0)]"
+        }
+      ],
+      "kind": "def",
+      "name": "PlanarAngleClass.Delta_pin",
+      "type": "Fin 6 → PlanarAngleClass.Pt2",
+      "value": "![(3, 1), (-5, 4), (-11, 5), (-14, -9), (-6, 2), (6, 0)]"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.DiffersByEdgeFlip",
+      "type": "{N : ℕ} → (Fin N → Fin N → Fin N → ℤ) → (Fin N → Fin N → Fin N → ℤ) → Fin N → Fin N → Prop",
+      "value": "fun {N : ℕ} (χ χ' : Fin N → Fin N → Fin N → ℤ) (u v : Fin N) =>\n  u ≠ v ∧\n    ∀ (x y z : Fin N),\n      x ≠ y →\n        x ≠ z →\n          y ≠ z → if (u = x ∨ u = y ∨ u = z) ∧ (v = x ∨ v = y ∨ v = z) then χ' x y z = -χ x y z else χ' x y z = χ x y z"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.E_pin",
+      "type": "Set (Fin 6 → PlanarAngleClass.Pt2)",
+      "value": "PlanarAngleClass.equivClassOf PlanarAngleClass.P_pin_plus"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.EquivClasses",
+      "type": "(N : ℕ) → Set (Set (Fin N → PlanarAngleClass.Pt2))",
+      "value": "fun (N : ℕ) => {E : Set (Fin N → PlanarAngleClass.Pt2) | PlanarAngleClass.IsEquivClass E}"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.HasOneEdgeFlip",
+      "type": "{N : ℕ} → Set (Fin N → PlanarAngleClass.Pt2) → Prop",
+      "value": "fun {N : ℕ} (E : Set (Fin N → PlanarAngleClass.Pt2)) =>\n  ∃ P ∈ E,\n    ∃ P' ∈ E,\n      ∃ (u : Fin N) (v : Fin N),\n        PlanarAngleClass.DiffersByEdgeFlip (PlanarAngleClass.chirotopeOf P) (PlanarAngleClass.chirotopeOf P') u v"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.InOpenCube",
+      "type": "{N : ℕ} → PlanarAngleClass.AngleVec N → Prop",
+      "value": "fun {N : ℕ} (θ : PlanarAngleClass.AngleVec N) => ∀ (s : PlanarAngleClass.Slot N), 0 < θ s ∧ θ s < Real.pi"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.IsAltSign",
+      "type": "{N : ℕ} → (Fin N → Fin N → Fin N → ℤ) → Prop",
+      "value": "fun {N : ℕ} (χ : Fin N → Fin N → Fin N → ℤ) =>\n  (∀ (i j k : Fin N), i ≠ j → i ≠ k → j ≠ k → χ i j k = 1 ∨ χ i j k = -1) ∧\n    (∀ (i j k : Fin N), χ j i k = -χ i j k) ∧ ∀ (i j k : Fin N), χ i k j = -χ i j k"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.IsConfig",
+      "type": "{N : ℕ} → (Fin N → PlanarAngleClass.Pt2) → Prop",
+      "value": "fun {N : ℕ} (P : Fin N → PlanarAngleClass.Pt2) =>\n  Function.Injective P ∧ ∀ (i j k : Fin N), i ≠ j → i ≠ k → j ≠ k → PlanarAngleClass.orientDet (P i) (P j) (P k) ≠ 0"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.IsEquivClass",
+      "type": "{N : ℕ} → Set (Fin N → PlanarAngleClass.Pt2) → Prop",
+      "value": "fun {N : ℕ} (E : Set (Fin N → PlanarAngleClass.Pt2)) =>\n  ∃ (P : Fin N → PlanarAngleClass.Pt2), PlanarAngleClass.IsConfig P ∧ E = PlanarAngleClass.equivClassOf P"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.IsEuclideanUpToScale",
+      "type": "{N : ℕ} → (Fin N → Fin N → ℝ) → Prop",
+      "value": "fun {N : ℕ} (d : Fin N → Fin N → ℝ) =>\n  ∃ (k : ℕ) (lam : ℝ) (X : Fin N → Fin k → ℝ),\n    0 < lam ∧ ∀ (x y : Fin N), x ≠ y → PlanarAngleClass.distEuclid (X x) (X y) = lam * d x y"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.IsHullVertex",
+      "type": "{N : ℕ} → (Fin N → PlanarAngleClass.Pt2) → Fin N → Prop",
+      "value": "fun {N : ℕ} (P : Fin N → PlanarAngleClass.Pt2) (i : Fin N) => P i ∉ (convexHull ℝ) (P '' {j : Fin N | j ≠ i})",
+      "value_typed": "fun {N : ℕ} (P : Fin N → PlanarAngleClass.Pt2) (i : Fin N) =>\n  P i ∉ (convexHull ℝ : Set PlanarAngleClass.Pt2 → Set PlanarAngleClass.Pt2) (P '' {j : Fin N | j ≠ i})"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.IsLengthArray",
+      "type": "{N : ℕ} → (Fin N → Fin N → ℝ) → Prop",
+      "value": "fun {N : ℕ} (d : Fin N → Fin N → ℝ) =>\n  (∀ (x : Fin N), d x x = 0) ∧\n    (∀ (x y : Fin N), d x y = d y x) ∧\n      (∀ (x y : Fin N), x ≠ y → 0 < d x y) ∧ ∀ (x y z : Fin N), x ≠ y → x ≠ z → y ≠ z → d x y < d x z + d y z"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.IsOrientPresSim",
+      "type": "{N : ℕ} → (Fin N → PlanarAngleClass.Pt2) → (Fin N → PlanarAngleClass.Pt2) → Prop",
+      "value": "fun {N : ℕ} (P Q : Fin N → PlanarAngleClass.Pt2) =>\n  ∃ (lam : ℝ) (c : ℝ) (s : ℝ) (tx : ℝ) (ty : ℝ),\n    0 < lam ∧\n      c ^ 2 + s ^ 2 = 1 ∧\n        ∀ (i : Fin N), Q i = (lam * (c * (P i).1 - s * (P i).2) + tx, lam * (s * (P i).1 + c * (P i).2) + ty)"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.IsOrientRevSim",
+      "type": "{N : ℕ} → (Fin N → PlanarAngleClass.Pt2) → (Fin N → PlanarAngleClass.Pt2) → Prop",
+      "value": "fun {N : ℕ} (P Q : Fin N → PlanarAngleClass.Pt2) =>\n  ∃ (lam : ℝ) (c : ℝ) (s : ℝ) (tx : ℝ) (ty : ℝ),\n    0 < lam ∧\n      c ^ 2 + s ^ 2 = 1 ∧\n        ∀ (i : Fin N), Q i = (lam * (c * (P i).1 + s * (P i).2) + tx, lam * (s * (P i).1 - c * (P i).2) + ty)"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.IsPlanarUpToScale",
+      "type": "{N : ℕ} → (Fin N → Fin N → ℝ) → Prop",
+      "value": "fun {N : ℕ} (d : Fin N → Fin N → ℝ) =>\n  ∃ (lam : ℝ) (Q : Fin N → PlanarAngleClass.Pt2),\n    0 < lam ∧ PlanarAngleClass.IsConfig Q ∧ ∀ (x y : Fin N), x ≠ y → PlanarAngleClass.dist2 (Q x) (Q y) = lam * d x y"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.IsRealizable",
+      "type": "{N : ℕ} → PlanarAngleClass.AngleVec N → Prop",
+      "value": "fun {N : ℕ} (θ : PlanarAngleClass.AngleVec N) =>\n  ∃ (Q : Fin N → PlanarAngleClass.Pt2), PlanarAngleClass.IsConfig Q ∧ PlanarAngleClass.angleVec Q = θ"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.IsSimilar",
+      "type": "{N : ℕ} → (Fin N → PlanarAngleClass.Pt2) → (Fin N → PlanarAngleClass.Pt2) → Prop",
+      "value": "fun {N : ℕ} (P Q : Fin N → PlanarAngleClass.Pt2) =>\n  PlanarAngleClass.IsOrientPresSim P Q ∨ PlanarAngleClass.IsOrientRevSim P Q"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.IsSingleChirotope",
+      "type": "{N : ℕ} → Set (Fin N → PlanarAngleClass.Pt2) → Prop",
+      "value": "fun {N : ℕ} (E : Set (Fin N → PlanarAngleClass.Pt2)) =>\n  ∀ P ∈ E, ∀ Q ∈ E, PlanarAngleClass.chirotopeOf P = PlanarAngleClass.chirotopeOf Q"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.IsSpatialWitness",
+      "type": "{N : ℕ} → (Fin N → PlanarAngleClass.Pt3) → Prop",
+      "value": "fun {N : ℕ} (X : Fin N → PlanarAngleClass.Pt3) =>\n  Function.Injective X ∧\n    (∀ (i j k : Fin N),\n        i ≠ j →\n          i ≠ k →\n            j ≠ k →\n              have ux := (X j).1 - (X i).1;\n              have uy := (X j).2.1 - (X i).2.1;\n              have uz := (X j).2.2 - (X i).2.2;\n              have vx := (X k).1 - (X i).1;\n              have vy := (X k).2.1 - (X i).2.1;\n              have vz := (X k).2.2 - (X i).2.2;\n              (uy * vz - uz * vy) ^ 2 + (uz * vx - ux * vz) ^ 2 + (ux * vy - uy * vx) ^ 2 ≠ 0) ∧\n      ¬∃ (a : ℝ) (b : ℝ) (c : ℝ) (d : ℝ),\n          (a ≠ 0 ∨ b ≠ 0 ∨ c ≠ 0) ∧ ∀ (i : Fin N), a * (X i).1 + b * (X i).2.1 + c * (X i).2.2 = d"
+    },
+    {
+      "equations": [
+        {
+          "name": "PlanarAngleClass.P4_plus.eq_1",
+          "statement": "PlanarAngleClass.P4_plus = ![(0, 0), (0, 1), (√3 / 2, -(1 / 2)), (-(√3 / 2), -(1 / 2))]"
+        }
+      ],
+      "kind": "def",
+      "name": "PlanarAngleClass.P4_plus",
+      "type": "Fin 4 → PlanarAngleClass.Pt2",
+      "value": "![(0, 0), (0, 1), (√3 / 2, -(1 / 2)), (-(√3 / 2), -(1 / 2))]"
+    },
+    {
+      "equations": [
+        {
+          "name": "PlanarAngleClass.P5_rep.eq_1",
+          "statement": "PlanarAngleClass.P5_rep = ![(0, 0), (4, 0), (3, 1), (1, 1), (2, 3)]"
+        }
+      ],
+      "kind": "def",
+      "name": "PlanarAngleClass.P5_rep",
+      "type": "Fin 5 → PlanarAngleClass.Pt2",
+      "value": "![(0, 0), (4, 0), (3, 1), (1, 1), (2, 3)]"
+    },
+    {
+      "equations": [
+        {
+          "name": "PlanarAngleClass.P6_witness.eq_1",
+          "statement": "PlanarAngleClass.P6_witness = ![(-8, 11), (-12, 21), (10, -3), (24, -7), (3, -28), (7, 6)]"
+        }
+      ],
+      "kind": "def",
+      "name": "PlanarAngleClass.P6_witness",
+      "type": "Fin 6 → PlanarAngleClass.Pt2",
+      "value": "![(-8, 11), (-12, 21), (10, -3), (24, -7), (3, -28), (7, 6)]"
+    },
+    {
+      "equations": [
+        {
+          "name": "PlanarAngleClass.P7_witness.eq_1",
+          "statement": "PlanarAngleClass.P7_witness = ![(-8, 11), (-12, 21), (10, -3), (24, -7), (3, -28), (7, 6), (5, -1)]"
+        }
+      ],
+      "kind": "def",
+      "name": "PlanarAngleClass.P7_witness",
+      "type": "Fin 7 → PlanarAngleClass.Pt2",
+      "value": "![(-8, 11), (-12, 21), (10, -3), (24, -7), (3, -28), (7, 6), (5, -1)]"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.P_pin_minus",
+      "type": "Fin 6 → PlanarAngleClass.Pt2",
+      "value": "![(-1, -5), (-6, 1), (-1, 0), (5, 4), (6, 5), (1, -1)]"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.P_pin_plus",
+      "type": "Fin 6 → PlanarAngleClass.Pt2",
+      "value": "![(3, 1), (-2, 4), (-3, 5), (-6, -5), (-4, -1), (6, 1)]"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.Pt2",
+      "type": "Type",
+      "value": "ℝ × ℝ"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.Pt3",
+      "type": "Type",
+      "value": "ℝ × ℝ × ℝ"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.RealizableChirotopes",
+      "type": "(N : ℕ) → Set (Fin N → Fin N → Fin N → ℤ)",
+      "value": "fun (N : ℕ) =>\n  {χ : Fin N → Fin N → Fin N → ℤ |\n    ∃ (P : Fin N → PlanarAngleClass.Pt2), PlanarAngleClass.IsConfig P ∧ PlanarAngleClass.chirotopeOf P = χ}"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.SameRadialSystem",
+      "type": "{N : ℕ} → (Fin N → PlanarAngleClass.Pt2) → (Fin N → PlanarAngleClass.Pt2) → Prop",
+      "value": "fun {N : ℕ} (P Q : Fin N → PlanarAngleClass.Pt2) =>\n  ∀ (i j k l : Fin N),\n    i ≠ j →\n      i ≠ k →\n        i ≠ l →\n          j ≠ k →\n            j ≠ l →\n              k ≠ l →\n                (PlanarAngleClass.CycOrder (PlanarAngleClass.rayAngle (P i) (P j))\n                    (PlanarAngleClass.rayAngle (P i) (P k)) (PlanarAngleClass.rayAngle (P i) (P l)) ↔\n                  PlanarAngleClass.CycOrder (PlanarAngleClass.rayAngle (Q i) (Q j))\n                    (PlanarAngleClass.rayAngle (Q i) (Q k)) (PlanarAngleClass.rayAngle (Q i) (Q l)))"
+    },
+    {
+      "equations": [
+        {
+          "name": "PlanarAngleClass.SatisfiesHubSine.eq_1",
+          "statement": "∀ {N : ℕ} (hN : 4 ≤ N) (θ : PlanarAngleClass.AngleVec N), PlanarAngleClass.SatisfiesHubSine hN θ = ∀ (j k : Fin N), 2 ≤ (↑j : ℕ) → j < k → PlanarAngleClass.SatisfiesOrderedSine θ ⟨0, ⋯⟩ ⟨1, ⋯⟩ j k"
+        }
+      ],
+      "kind": "def",
+      "name": "PlanarAngleClass.SatisfiesHubSine",
+      "type": "{N : ℕ} → 4 ≤ N → PlanarAngleClass.AngleVec N → Prop",
+      "value": "fun {N : ℕ} (hN : 4 ≤ N) (θ : PlanarAngleClass.AngleVec N) =>\n  ∀ (j k : Fin N), 2 ≤ ↑j → j < k → PlanarAngleClass.SatisfiesOrderedSine θ ⟨0, ⋯⟩ ⟨1, ⋯⟩ j k",
+      "value_typed": "fun {N : ℕ} (hN : 4 ≤ N) (θ : PlanarAngleClass.AngleVec N) =>\n  ∀ (j k : Fin N), 2 ≤ (↑j : ℕ) → j < k → PlanarAngleClass.SatisfiesOrderedSine θ ⟨0, ⋯⟩ ⟨1, ⋯⟩ j k"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.SatisfiesOrderedSine",
+      "type": "{N : ℕ} → PlanarAngleClass.AngleVec N → Fin N → Fin N → Fin N → Fin N → Prop",
+      "value": "fun {N : ℕ} (θ : PlanarAngleClass.AngleVec N) (a b c d : Fin N) =>\n  Real.sin (PlanarAngleClass.slotVal θ b a c) * Real.sin (PlanarAngleClass.slotVal θ c a d) *\n          Real.sin (PlanarAngleClass.slotVal θ d a b) /\n        (Real.sin (PlanarAngleClass.slotVal θ b a d) * Real.sin (PlanarAngleClass.slotVal θ c a b) *\n          Real.sin (PlanarAngleClass.slotVal θ d a c)) -\n      1 =\n    0"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ"
+      ],
+      "kind": "def",
+      "name": "PlanarAngleClass.SatisfiesS",
+      "type": "{N : ℕ} → (Fin N → Fin N → Fin N → ℤ) → PlanarAngleClass.AngleVec N → Prop",
+      "value": "fun {N : ℕ} (χ : Fin N → Fin N → Fin N → ℤ) (θ : PlanarAngleClass.AngleVec N) =>\n  ∀ (i j k l : Fin N),\n    i ≠ j →\n      i ≠ k →\n        i ≠ l →\n          j ≠ k →\n            j ≠ l →\n              k ≠ l →\n                ↑(χ i j k) * PlanarAngleClass.slotVal θ i j k + ↑(χ i k l) * PlanarAngleClass.slotVal θ i k l +\n                    ↑(χ i l j) * PlanarAngleClass.slotVal θ i l j =\n                  PlanarAngleClass.sRhs (χ i j k) (χ i k l) (χ i l j)",
+      "value_typed": "fun {N : ℕ} (χ : Fin N → Fin N → Fin N → ℤ) (θ : PlanarAngleClass.AngleVec N) =>\n  ∀ (i j k l : Fin N),\n    i ≠ j →\n      i ≠ k →\n        i ≠ l →\n          j ≠ k →\n            j ≠ l →\n              k ≠ l →\n                (↑(χ i j k) : ℝ) * PlanarAngleClass.slotVal θ i j k +\n                      (↑(χ i k l) : ℝ) * PlanarAngleClass.slotVal θ i k l +\n                    (↑(χ i l j) : ℝ) * PlanarAngleClass.slotVal θ i l j =\n                  PlanarAngleClass.sRhs (χ i j k) (χ i k l) (χ i l j)"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.SatisfiesT",
+      "type": "{N : ℕ} → PlanarAngleClass.AngleVec N → Prop",
+      "value": "fun {N : ℕ} (θ : PlanarAngleClass.AngleVec N) =>\n  ∀ (i j k : Fin N),\n    i ≠ j →\n      i ≠ k →\n        j ≠ k →\n          PlanarAngleClass.slotVal θ i j k + PlanarAngleClass.slotVal θ j i k + PlanarAngleClass.slotVal θ k i j =\n            Real.pi"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.SineSet",
+      "type": "(N : ℕ) → Set (PlanarAngleClass.AngleVec N)",
+      "value": "fun (N : ℕ) =>\n  {θ : PlanarAngleClass.AngleVec N |\n    PlanarAngleClass.InOpenCube θ ∧\n      ∀ (a b c d : Fin N),\n        a ≠ b → a ≠ c → a ≠ d → b ≠ c → b ≠ d → c ≠ d → PlanarAngleClass.SatisfiesOrderedSine θ a b c d}"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "node",
+              "type": "Fin N"
+            },
+            {
+              "binder": "explicit",
+              "name": "p1",
+              "type": "Fin N"
+            },
+            {
+              "binder": "explicit",
+              "name": "p2",
+              "type": "Fin N"
+            },
+            {
+              "binder": "explicit",
+              "name": "hp1_lt_p2",
+              "type": "p1 < p2"
+            },
+            {
+              "binder": "explicit",
+              "name": "hnode_ne_p1",
+              "type": "node ≠ p1"
+            },
+            {
+              "binder": "explicit",
+              "name": "hnode_ne_p2",
+              "type": "node ≠ p2"
+            }
+          ],
+          "name": "PlanarAngleClass.Slot.mk",
+          "type": "{N : ℕ} → (node p1 p2 : Fin N) → p1 < p2 → node ≠ p1 → node ≠ p2 → PlanarAngleClass.Slot N"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "node",
+          "projection": "PlanarAngleClass.Slot.node",
+          "type": "Fin N"
+        },
+        {
+          "binder": "explicit",
+          "name": "p1",
+          "projection": "PlanarAngleClass.Slot.p1",
+          "type": "Fin N"
+        },
+        {
+          "binder": "explicit",
+          "name": "p2",
+          "projection": "PlanarAngleClass.Slot.p2",
+          "type": "Fin N"
+        },
+        {
+          "binder": "explicit",
+          "name": "hp1_lt_p2",
+          "projection": "PlanarAngleClass.Slot.hp1_lt_p2",
+          "type": "p1 < p2"
+        },
+        {
+          "binder": "explicit",
+          "name": "hnode_ne_p1",
+          "projection": "PlanarAngleClass.Slot.hnode_ne_p1",
+          "type": "node ≠ p1"
+        },
+        {
+          "binder": "explicit",
+          "name": "hnode_ne_p2",
+          "projection": "PlanarAngleClass.Slot.hnode_ne_p2",
+          "type": "node ≠ p2"
+        }
+      ],
+      "kind": "structure",
+      "name": "PlanarAngleClass.Slot",
+      "type": "ℕ → Type"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.U_pin",
+      "type": "ℝ → Fin 6 → PlanarAngleClass.Pt2",
+      "value": "fun (t : ℝ) => ![(-3, -3), (0, t), (0, -1), (2, -2), (3, -3), (-2, -2)]"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ"
+      ],
+      "kind": "def",
+      "name": "PlanarAngleClass.W_class5",
+      "type": "Fin 5 → (Fin 5 → Fin 5 → Fin 5 → ℤ) → Set (PlanarAngleClass.AngleVec 5)",
+      "value": "fun (m : Fin 5) (χ_B : Fin 5 → Fin 5 → Fin 5 → ℤ) =>\n  {θ : PlanarAngleClass.AngleVec 5 |\n    PlanarAngleClass.SatisfiesT θ ∧\n      ∀ (a j k l : Fin 5),\n        a ≠ m →\n          j ≠ m →\n            k ≠ m →\n              l ≠ m →\n                a ≠ j →\n                  a ≠ k →\n                    a ≠ l →\n                      j ≠ k →\n                        j ≠ l →\n                          k ≠ l →\n                            ↑(χ_B a j k) * PlanarAngleClass.slotVal θ a j k +\n                                  ↑(χ_B a k l) * PlanarAngleClass.slotVal θ a k l +\n                                ↑(χ_B a l j) * PlanarAngleClass.slotVal θ a l j =\n                              PlanarAngleClass.sRhs (χ_B a j k) (χ_B a k l) (χ_B a l j)}",
+      "value_typed": "fun (m : Fin 5) (χ_B : Fin 5 → Fin 5 → Fin 5 → ℤ) =>\n  {θ : PlanarAngleClass.AngleVec 5 |\n    PlanarAngleClass.SatisfiesT θ ∧\n      ∀ (a j k l : Fin 5),\n        a ≠ m →\n          j ≠ m →\n            k ≠ m →\n              l ≠ m →\n                a ≠ j →\n                  a ≠ k →\n                    a ≠ l →\n                      j ≠ k →\n                        j ≠ l →\n                          k ≠ l →\n                            (↑(χ_B a j k) : ℝ) * PlanarAngleClass.slotVal θ a j k +\n                                  (↑(χ_B a k l) : ℝ) * PlanarAngleClass.slotVal θ a k l +\n                                (↑(χ_B a l j) : ℝ) * PlanarAngleClass.slotVal θ a l j =\n                              PlanarAngleClass.sRhs (χ_B a j k) (χ_B a k l) (χ_B a l j)}"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.angle2",
+      "type": "PlanarAngleClass.Pt2 → PlanarAngleClass.Pt2 → PlanarAngleClass.Pt2 → ℝ",
+      "value": "fun (p q r : PlanarAngleClass.Pt2) =>\n  PlanarAngleClass.lawOfCosinesAngle (PlanarAngleClass.dist2 p q) (PlanarAngleClass.dist2 p r)\n    (PlanarAngleClass.dist2 q r)"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.angle3",
+      "type": "PlanarAngleClass.Pt3 → PlanarAngleClass.Pt3 → PlanarAngleClass.Pt3 → ℝ",
+      "value": "fun (p q r : PlanarAngleClass.Pt3) =>\n  PlanarAngleClass.lawOfCosinesAngle (PlanarAngleClass.dist3 p q) (PlanarAngleClass.dist3 p r)\n    (PlanarAngleClass.dist3 q r)"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.angleImage",
+      "type": "{N : ℕ} → Set (Fin N → PlanarAngleClass.Pt2) → Set (PlanarAngleClass.AngleVec N)",
+      "value": "fun {N : ℕ} (E : Set (Fin N → PlanarAngleClass.Pt2)) => PlanarAngleClass.angleVec '' E"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.angleVec",
+      "type": "{N : ℕ} → (Fin N → PlanarAngleClass.Pt2) → PlanarAngleClass.AngleVec N",
+      "value": "fun {N : ℕ} (P : Fin N → PlanarAngleClass.Pt2) (s : PlanarAngleClass.Slot N) =>\n  PlanarAngleClass.angle2 (P s.node) (P s.p1) (P s.p2)"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.angleVec3",
+      "type": "{N : ℕ} → (Fin N → PlanarAngleClass.Pt3) → PlanarAngleClass.AngleVec N",
+      "value": "fun {N : ℕ} (X : Fin N → PlanarAngleClass.Pt3) (s : PlanarAngleClass.Slot N) =>\n  PlanarAngleClass.angle3 (X s.node) (X s.p1) (X s.p2)"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.angleVecOfLengths",
+      "type": "{N : ℕ} → (Fin N → Fin N → ℝ) → PlanarAngleClass.AngleVec N",
+      "value": "fun {N : ℕ} (d : Fin N → Fin N → ℝ) (s : PlanarAngleClass.Slot N) =>\n  PlanarAngleClass.lawOfCosinesAngle (d s.node s.p1) (d s.node s.p2) (d s.p1 s.p2)"
+    },
+    {
+      "equations": [
+        {
+          "name": "PlanarAngleClass.cayleyMenger4.eq_1",
+          "statement": "∀ {N : ℕ} (d : Fin N → Fin N → ℝ) (w x y z : Fin N), PlanarAngleClass.cayleyMenger4 d w x y z = ((Matrix.of : (Fin 5 → Fin 5 → ℝ) → Matrix (Fin 5) (Fin 5) ℝ) fun (r c : Fin 5) => if hr : (↑r : ℕ) = 0 then if (↑c : ℕ) = 0 then 0 else 1 else if hc : (↑c : ℕ) = 0 then 1 else d (![w, x, y, z] ⟨(↑r : ℕ) - 1, ⋯⟩) (![w, x, y, z] ⟨(↑c : ℕ) - 1, ⋯⟩) ^ 2).det"
+        }
+      ],
+      "kind": "def",
+      "name": "PlanarAngleClass.cayleyMenger4",
+      "type": "{N : ℕ} → (Fin N → Fin N → ℝ) → Fin N → Fin N → Fin N → Fin N → ℝ",
+      "value": "fun {N : ℕ} (d : Fin N → Fin N → ℝ) (w x y z : Fin N) =>\n  have pts := ![w, x, y, z];\n  (Matrix.of fun (r c : Fin 5) =>\n      if hr : ↑r = 0 then if ↑c = 0 then 0 else 1\n      else if hc : ↑c = 0 then 1 else d (pts ⟨↑r - 1, ⋯⟩) (pts ⟨↑c - 1, ⋯⟩) ^ 2).det",
+      "value_typed": "fun {N : ℕ} (d : Fin N → Fin N → ℝ) (w x y z : Fin N) =>\n  have pts := ![w, x, y, z];\n  ((Matrix.of : (Fin 5 → Fin 5 → ℝ) → Matrix (Fin 5) (Fin 5) ℝ) fun (r c : Fin 5) =>\n      if hr : (↑r : ℕ) = 0 then if (↑c : ℕ) = 0 then 0 else 1\n      else if hc : (↑c : ℕ) = 0 then 1 else d (pts ⟨(↑r : ℕ) - 1, ⋯⟩) (pts ⟨(↑c : ℕ) - 1, ⋯⟩) ^ 2).det"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.chirotopeOf",
+      "type": "{N : ℕ} → (Fin N → PlanarAngleClass.Pt2) → Fin N → Fin N → Fin N → ℤ",
+      "value": "fun {N : ℕ} (P : Fin N → PlanarAngleClass.Pt2) (i j k : Fin N) =>\n  PlanarAngleClass.signR (PlanarAngleClass.orientDet (P i) (P j) (P k))"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.classAffineHull",
+      "type": "{N : ℕ} → Set (Fin N → PlanarAngleClass.Pt2) → AffineSubspace ℝ (PlanarAngleClass.AngleVec N)",
+      "value": "fun {N : ℕ} (E : Set (Fin N → PlanarAngleClass.Pt2)) => affineSpan ℝ (PlanarAngleClass.angleImage E)"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.classChirotopes",
+      "type": "{N : ℕ} → Set (Fin N → PlanarAngleClass.Pt2) → Set (Fin N → Fin N → Fin N → ℤ)",
+      "value": "fun {N : ℕ} (E : Set (Fin N → PlanarAngleClass.Pt2)) => PlanarAngleClass.chirotopeOf '' E"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.classTransSpace",
+      "type": "{N : ℕ} → Set (Fin N → PlanarAngleClass.Pt2) → Submodule ℝ (PlanarAngleClass.AngleVec N)",
+      "value": "fun {N : ℕ} (E : Set (Fin N → PlanarAngleClass.Pt2)) => vectorSpan ℝ (PlanarAngleClass.angleImage E)"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.d_pin",
+      "type": "ℝ → Fin 6 → Fin 6 → ℝ",
+      "value": "fun (t : ℝ) (x y : Fin 6) =>\n  if x = 1 ∧ y = 2 ∨ x = 2 ∧ y = 1 then √(t ^ 2 + 1)\n  else PlanarAngleClass.dist2 (PlanarAngleClass.U_pin t x) (PlanarAngleClass.U_pin t y)"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.dist2",
+      "type": "PlanarAngleClass.Pt2 → PlanarAngleClass.Pt2 → ℝ",
+      "value": "fun (p q : PlanarAngleClass.Pt2) => √((q.1 - p.1) ^ 2 + (q.2 - p.2) ^ 2)"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.dist3",
+      "type": "PlanarAngleClass.Pt3 → PlanarAngleClass.Pt3 → ℝ",
+      "value": "fun (p q : PlanarAngleClass.Pt3) => √((q.1 - p.1) ^ 2 + (q.2.1 - p.2.1) ^ 2 + (q.2.2 - p.2.2) ^ 2)"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.distEuclid",
+      "type": "{d : ℕ} → (Fin d → ℝ) → (Fin d → ℝ) → ℝ",
+      "value": "fun {d : ℕ} (p q : Fin d → ℝ) => √(∑ c : Fin d, (q c - p c) ^ 2)"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ"
+      ],
+      "kind": "def",
+      "name": "PlanarAngleClass.edgeRotVec",
+      "type": "{N : ℕ} → (Fin N → Fin N → Fin N → ℤ) → Fin N → Fin N → PlanarAngleClass.AngleVec N",
+      "value": "fun {N : ℕ} (χ : Fin N → Fin N → Fin N → ℤ) (a b : Fin N) (s : PlanarAngleClass.Slot N) =>\n  if a = b then 0\n  else\n    if s.node = a ∧ s.p1 = b then ↑(χ a s.p2 b)\n    else\n      if s.node = a ∧ s.p2 = b then ↑(χ a s.p1 b)\n      else if s.node = b ∧ s.p1 = a then ↑(χ b s.p2 a) else if s.node = b ∧ s.p2 = a then ↑(χ b s.p1 a) else 0",
+      "value_typed": "fun {N : ℕ} (χ : Fin N → Fin N → Fin N → ℤ) (a b : Fin N) (s : PlanarAngleClass.Slot N) =>\n  if a = b then 0\n  else\n    if s.node = a ∧ s.p1 = b then (↑(χ a s.p2 b) : ℝ)\n    else\n      if s.node = a ∧ s.p2 = b then (↑(χ a s.p1 b) : ℝ)\n      else\n        if s.node = b ∧ s.p1 = a then (↑(χ b s.p2 a) : ℝ) else if s.node = b ∧ s.p2 = a then (↑(χ b s.p1 a) : ℝ) else 0"
+    },
+    {
+      "equations": [
+        {
+          "name": "PlanarAngleClass.ellPin.eq_1",
+          "statement": "∀ (θ : PlanarAngleClass.AngleVec 6), PlanarAngleClass.ellPin θ = PlanarAngleClass.slotVal θ 3 0 4 + PlanarAngleClass.slotVal θ 3 1 4 - PlanarAngleClass.slotVal θ 0 1 5 - PlanarAngleClass.slotVal θ 0 3 5 - PlanarAngleClass.slotVal θ 1 0 2 - PlanarAngleClass.slotVal θ 1 2 3"
+        }
+      ],
+      "kind": "def",
+      "name": "PlanarAngleClass.ellPin",
+      "type": "PlanarAngleClass.AngleVec 6 → ℝ",
+      "value": "fun (θ : PlanarAngleClass.AngleVec 6) =>\n  PlanarAngleClass.slotVal θ 3 0 4 + PlanarAngleClass.slotVal θ 3 1 4 - PlanarAngleClass.slotVal θ 0 1 5 -\n        PlanarAngleClass.slotVal θ 0 3 5 -\n      PlanarAngleClass.slotVal θ 1 0 2 -\n    PlanarAngleClass.slotVal θ 1 2 3"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Int.cast : ℤ → ℝ"
+          ],
+          "name": "PlanarAngleClass.eqMatrix5.eq_1",
+          "statement": "∀ (m : Fin 5) (χ_B : Fin 5 → Fin 5 → Fin 5 → ℤ),\n  PlanarAngleClass.eqMatrix5 m χ_B =\n    (Matrix.of : (Fin 14 → PlanarAngleClass.Slot 5 → ℝ) → Matrix (Fin 14) (PlanarAngleClass.Slot 5) ℝ) fun (r : Fin 14) (s : PlanarAngleClass.Slot 5) =>\n      if hr : (↑r : ℕ) < 10 then\n        match ![(0, 1, 2), (0, 1, 3), (0, 1, 4), (0, 2, 3), (0, 2, 4), (0, 3, 4), (1, 2, 3), (1, 2, 4), (1, 3, 4), (2, 3, 4)] ⟨(↑r : ℕ), hr⟩ with\n        | (i, j, k) => PlanarAngleClass.slotBasis i j k s + PlanarAngleClass.slotBasis j i k s + PlanarAngleClass.slotBasis k i j s\n      else\n        have idx := ⟨(↑r : ℕ) - 10, ⋯⟩;\n        have a := (fun (r : Fin 4) => if (↑r : ℕ) < (↑m : ℕ) then ⟨(↑r : ℕ), ⋯⟩ else ⟨(↑r : ℕ) + 1, ⋯⟩) idx;\n        have o0 := (fun (r : Fin 4) => if (↑r : ℕ) < (↑m : ℕ) then ⟨(↑r : ℕ), ⋯⟩ else ⟨(↑r : ℕ) + 1, ⋯⟩) (if 0 < (↑idx : ℕ) then 0 else 1);\n        have o1 := (fun (r : Fin 4) => if (↑r : ℕ) < (↑m : ℕ) then ⟨(↑r : ℕ), ⋯⟩ else ⟨(↑r : ℕ) + 1, ⋯⟩) (if 1 < (↑idx : ℕ) then 1 else 2);\n        have o2 := (fun (r : Fin 4) => if (↑r : ℕ) < (↑m : ℕ) then ⟨(↑r : ℕ), ⋯⟩ else ⟨(↑r : ℕ) + 1, ⋯⟩) (if 2 < (↑idx : ℕ) then 2 else 3);\n        (↑(χ_B a o0 o1) : ℝ) * PlanarAngleClass.slotBasis a o0 o1 s + (↑(χ_B a o1 o2) : ℝ) * PlanarAngleClass.slotBasis a o1 o2 s + (↑(χ_B a o2 o0) : ℝ) * PlanarAngleClass.slotBasis a o2 o0 s"
+        }
+      ],
+      "kind": "def",
+      "name": "PlanarAngleClass.eqMatrix5",
+      "type": "Fin 5 → (Fin 5 → Fin 5 → Fin 5 → ℤ) → Matrix (Fin 14) (PlanarAngleClass.Slot 5) ℝ",
+      "value": "fun (m : Fin 5) (χ_B : Fin 5 → Fin 5 → Fin 5 → ℤ) =>\n  have triples :=\n    ![(0, 1, 2), (0, 1, 3), (0, 1, 4), (0, 2, 3), (0, 2, 4), (0, 3, 4), (1, 2, 3), (1, 2, 4), (1, 3, 4), (2, 3, 4)];\n  have base := fun (r : Fin 4) => if ↑r < ↑m then ⟨↑r, ⋯⟩ else ⟨↑r + 1, ⋯⟩;\n  Matrix.of fun (r : Fin 14) (s : PlanarAngleClass.Slot 5) =>\n    if hr : ↑r < 10 then\n      match triples ⟨↑r, hr⟩ with\n      | (i, j, k) =>\n        PlanarAngleClass.slotBasis i j k s + PlanarAngleClass.slotBasis j i k s + PlanarAngleClass.slotBasis k i j s\n    else\n      have idx := ⟨↑r - 10, ⋯⟩;\n      have a := base idx;\n      have o0 := base (if 0 < ↑idx then 0 else 1);\n      have o1 := base (if 1 < ↑idx then 1 else 2);\n      have o2 := base (if 2 < ↑idx then 2 else 3);\n      ↑(χ_B a o0 o1) * PlanarAngleClass.slotBasis a o0 o1 s + ↑(χ_B a o1 o2) * PlanarAngleClass.slotBasis a o1 o2 s +\n        ↑(χ_B a o2 o0) * PlanarAngleClass.slotBasis a o2 o0 s",
+      "value_typed": "fun (m : Fin 5) (χ_B : Fin 5 → Fin 5 → Fin 5 → ℤ) =>\n  have triples :=\n    ![(0, 1, 2), (0, 1, 3), (0, 1, 4), (0, 2, 3), (0, 2, 4), (0, 3, 4), (1, 2, 3), (1, 2, 4), (1, 3, 4), (2, 3, 4)];\n  have base := fun (r : Fin 4) => if (↑r : ℕ) < (↑m : ℕ) then ⟨(↑r : ℕ), ⋯⟩ else ⟨(↑r : ℕ) + 1, ⋯⟩;\n  (Matrix.of : (Fin 14 → PlanarAngleClass.Slot 5 → ℝ) → Matrix (Fin 14) (PlanarAngleClass.Slot 5) ℝ)\n    fun (r : Fin 14) (s : PlanarAngleClass.Slot 5) =>\n    if hr : (↑r : ℕ) < 10 then\n      match triples ⟨(↑r : ℕ), hr⟩ with\n      | (i, j, k) =>\n        PlanarAngleClass.slotBasis i j k s + PlanarAngleClass.slotBasis j i k s + PlanarAngleClass.slotBasis k i j s\n    else\n      have idx := ⟨(↑r : ℕ) - 10, ⋯⟩;\n      have a := base idx;\n      have o0 := base (if 0 < (↑idx : ℕ) then 0 else 1);\n      have o1 := base (if 1 < (↑idx : ℕ) then 1 else 2);\n      have o2 := base (if 2 < (↑idx : ℕ) then 2 else 3);\n      (↑(χ_B a o0 o1) : ℝ) * PlanarAngleClass.slotBasis a o0 o1 s +\n          (↑(χ_B a o1 o2) : ℝ) * PlanarAngleClass.slotBasis a o1 o2 s +\n        (↑(χ_B a o2 o0) : ℝ) * PlanarAngleClass.slotBasis a o2 o0 s"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Int.cast : ℤ → ℝ"
+          ],
+          "name": "PlanarAngleClass.eqMatrixPin.eq_1",
+          "statement": "PlanarAngleClass.eqMatrixPin =\n  (Matrix.of : (Fin 38 → PlanarAngleClass.Slot 6 → ℝ) → Matrix (Fin 38) (PlanarAngleClass.Slot 6) ℝ) fun (r : Fin 38) (s : PlanarAngleClass.Slot 6) =>\n    if hr : (↑r : ℕ) < 20 then\n      match ![(0, 1, 2), (0, 1, 3), (0, 1, 4), (0, 1, 5), (0, 2, 3), (0, 2, 4), (0, 2, 5), (0, 3, 4), (0, 3, 5), (0, 4, 5), (1, 2, 3), (1, 2, 4), (1, 2, 5), (1, 3, 4), (1, 3, 5), (1, 4, 5), (2, 3, 4), (2, 3, 5), (2, 4, 5), (3, 4, 5)] ⟨(↑r : ℕ), hr⟩ with\n      | (i, j, k) => PlanarAngleClass.slotBasis i j k s + PlanarAngleClass.slotBasis j i k s + PlanarAngleClass.slotBasis k i j s\n    else\n      if hr2 : (↑r : ℕ) < 32 then\n        match ![(0, 1, 2, 5), (1, 0, 2, 5), (2, 0, 1, 5), (5, 0, 1, 2), (1, 2, 3, 4), (2, 1, 3, 4), (3, 1, 2, 4), (4, 1, 2, 3), (0, 3, 4, 5), (3, 0, 4, 5), (4, 0, 3, 5), (5, 0, 3, 4)] ⟨(↑r : ℕ) - 20, ⋯⟩ with\n        | (a, j, k, l) => (↑(PlanarAngleClass.chirotopeOf PlanarAngleClass.P_pin_plus a j k) : ℝ) * PlanarAngleClass.slotBasis a j k s + (↑(PlanarAngleClass.chirotopeOf PlanarAngleClass.P_pin_plus a k l) : ℝ) * PlanarAngleClass.slotBasis a k l s + (↑(PlanarAngleClass.chirotopeOf PlanarAngleClass.P_pin_plus a l j) : ℝ) * PlanarAngleClass.slotBasis a l j s\n      else\n        match ![(0, 1, 2, 3, 4), (1, 0, 5, 3, 4), (2, 0, 5, 3, 4), (3, 0, 5, 1, 2), (4, 0, 5, 1, 2), (5, 1, 2, 3, 4)] ⟨(↑r : ℕ) - 32, ⋯⟩ with\n        | (x, y0, y1, z0, z1) => PlanarAngleClass.slotBasis x y0 z0 s - PlanarAngleClass.slotBasis x y0 z1 s + PlanarAngleClass.slotBasis x y1 z1 s - PlanarAngleClass.slotBasis x y1 z0 s"
+        }
+      ],
+      "kind": "def",
+      "name": "PlanarAngleClass.eqMatrixPin",
+      "type": "Matrix (Fin 38) (PlanarAngleClass.Slot 6) ℝ",
+      "value": "have χE := PlanarAngleClass.chirotopeOf PlanarAngleClass.P_pin_plus;\nhave triples :=\n  ![(0, 1, 2), (0, 1, 3), (0, 1, 4), (0, 1, 5), (0, 2, 3), (0, 2, 4), (0, 2, 5), (0, 3, 4), (0, 3, 5), (0, 4, 5),\n    (1, 2, 3), (1, 2, 4), (1, 2, 5), (1, 3, 4), (1, 3, 5), (1, 4, 5), (2, 3, 4), (2, 3, 5), (2, 4, 5), (3, 4, 5)];\nhave blockNodes :=\n  ![(0, 1, 2, 5), (1, 0, 2, 5), (2, 0, 1, 5), (5, 0, 1, 2), (1, 2, 3, 4), (2, 1, 3, 4), (3, 1, 2, 4), (4, 1, 2, 3),\n    (0, 3, 4, 5), (3, 0, 4, 5), (4, 0, 3, 5), (5, 0, 3, 4)];\nhave kawNodes :=\n  ![(0, 1, 2, 3, 4), (1, 0, 5, 3, 4), (2, 0, 5, 3, 4), (3, 0, 5, 1, 2), (4, 0, 5, 1, 2), (5, 1, 2, 3, 4)];\nMatrix.of fun (r : Fin 38) (s : PlanarAngleClass.Slot 6) =>\n  if hr : ↑r < 20 then\n    match triples ⟨↑r, hr⟩ with\n    | (i, j, k) =>\n      PlanarAngleClass.slotBasis i j k s + PlanarAngleClass.slotBasis j i k s + PlanarAngleClass.slotBasis k i j s\n  else\n    if hr2 : ↑r < 32 then\n      match blockNodes ⟨↑r - 20, ⋯⟩ with\n      | (a, j, k, l) =>\n        ↑(χE a j k) * PlanarAngleClass.slotBasis a j k s + ↑(χE a k l) * PlanarAngleClass.slotBasis a k l s +\n          ↑(χE a l j) * PlanarAngleClass.slotBasis a l j s\n    else\n      match kawNodes ⟨↑r - 32, ⋯⟩ with\n      | (x, y0, y1, z0, z1) =>\n        PlanarAngleClass.slotBasis x y0 z0 s - PlanarAngleClass.slotBasis x y0 z1 s +\n            PlanarAngleClass.slotBasis x y1 z1 s -\n          PlanarAngleClass.slotBasis x y1 z0 s",
+      "value_typed": "have χE := PlanarAngleClass.chirotopeOf PlanarAngleClass.P_pin_plus;\nhave triples :=\n  ![(0, 1, 2), (0, 1, 3), (0, 1, 4), (0, 1, 5), (0, 2, 3), (0, 2, 4), (0, 2, 5), (0, 3, 4), (0, 3, 5), (0, 4, 5),\n    (1, 2, 3), (1, 2, 4), (1, 2, 5), (1, 3, 4), (1, 3, 5), (1, 4, 5), (2, 3, 4), (2, 3, 5), (2, 4, 5), (3, 4, 5)];\nhave blockNodes :=\n  ![(0, 1, 2, 5), (1, 0, 2, 5), (2, 0, 1, 5), (5, 0, 1, 2), (1, 2, 3, 4), (2, 1, 3, 4), (3, 1, 2, 4), (4, 1, 2, 3),\n    (0, 3, 4, 5), (3, 0, 4, 5), (4, 0, 3, 5), (5, 0, 3, 4)];\nhave kawNodes :=\n  ![(0, 1, 2, 3, 4), (1, 0, 5, 3, 4), (2, 0, 5, 3, 4), (3, 0, 5, 1, 2), (4, 0, 5, 1, 2), (5, 1, 2, 3, 4)];\n(Matrix.of : (Fin 38 → PlanarAngleClass.Slot 6 → ℝ) → Matrix (Fin 38) (PlanarAngleClass.Slot 6) ℝ)\n  fun (r : Fin 38) (s : PlanarAngleClass.Slot 6) =>\n  if hr : (↑r : ℕ) < 20 then\n    match triples ⟨(↑r : ℕ), hr⟩ with\n    | (i, j, k) =>\n      PlanarAngleClass.slotBasis i j k s + PlanarAngleClass.slotBasis j i k s + PlanarAngleClass.slotBasis k i j s\n  else\n    if hr2 : (↑r : ℕ) < 32 then\n      match blockNodes ⟨(↑r : ℕ) - 20, ⋯⟩ with\n      | (a, j, k, l) =>\n        (↑(χE a j k) : ℝ) * PlanarAngleClass.slotBasis a j k s +\n            (↑(χE a k l) : ℝ) * PlanarAngleClass.slotBasis a k l s +\n          (↑(χE a l j) : ℝ) * PlanarAngleClass.slotBasis a l j s\n    else\n      match kawNodes ⟨(↑r : ℕ) - 32, ⋯⟩ with\n      | (x, y0, y1, z0, z1) =>\n        PlanarAngleClass.slotBasis x y0 z0 s - PlanarAngleClass.slotBasis x y0 z1 s +\n            PlanarAngleClass.slotBasis x y1 z1 s -\n          PlanarAngleClass.slotBasis x y1 z0 s"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.eqRhsPin",
+      "type": "Fin 38 → ℝ",
+      "value": "have χE := PlanarAngleClass.chirotopeOf PlanarAngleClass.P_pin_plus;\nhave blockNodes :=\n  ![(0, 1, 2, 5), (1, 0, 2, 5), (2, 0, 1, 5), (5, 0, 1, 2), (1, 2, 3, 4), (2, 1, 3, 4), (3, 1, 2, 4), (4, 1, 2, 3),\n    (0, 3, 4, 5), (3, 0, 4, 5), (4, 0, 3, 5), (5, 0, 3, 4)];\nfun (r : Fin 38) =>\nif hr : ↑r < 20 then Real.pi\nelse\n  if hr2 : ↑r < 32 then\n    match blockNodes ⟨↑r - 20, ⋯⟩ with\n    | (a, j, k, l) => PlanarAngleClass.sRhs (χE a j k) (χE a k l) (χE a l j)\n  else 0",
+      "value_typed": "have χE := PlanarAngleClass.chirotopeOf PlanarAngleClass.P_pin_plus;\nhave blockNodes :=\n  ![(0, 1, 2, 5), (1, 0, 2, 5), (2, 0, 1, 5), (5, 0, 1, 2), (1, 2, 3, 4), (2, 1, 3, 4), (3, 1, 2, 4), (4, 1, 2, 3),\n    (0, 3, 4, 5), (3, 0, 4, 5), (4, 0, 3, 5), (5, 0, 3, 4)];\nfun (r : Fin 38) =>\nif hr : (↑r : ℕ) < 20 then Real.pi\nelse\n  if hr2 : (↑r : ℕ) < 32 then\n    match blockNodes ⟨(↑r : ℕ) - 20, ⋯⟩ with\n    | (a, j, k, l) => PlanarAngleClass.sRhs (χE a j k) (χE a k l) (χE a l j)\n  else 0"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.equivClassOf",
+      "type": "{N : ℕ} → (Fin N → PlanarAngleClass.Pt2) → Set (Fin N → PlanarAngleClass.Pt2)",
+      "value": "fun {N : ℕ} (P : Fin N → PlanarAngleClass.Pt2) =>\n  {Q : Fin N → PlanarAngleClass.Pt2 | PlanarAngleClass.IsConfig Q ∧ PlanarAngleClass.SameRadialSystem P Q}"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.facePlane",
+      "type": "{N : ℕ} → Fin N → Fin N → Fin N → Submodule ℝ (PlanarAngleClass.AngleVec N)",
+      "value": "fun {N : ℕ} (u v w : Fin N) =>\n  have slotLin := fun (i j k : Fin N) =>\n    if hij : i ≠ j then\n      if hik : i ≠ k then\n        if hjk : j < k then\n          LinearMap.proj { node := i, p1 := j, p2 := k, hp1_lt_p2 := hjk, hnode_ne_p1 := hij, hnode_ne_p2 := hik }\n        else\n          if hkj : k < j then\n            LinearMap.proj { node := i, p1 := k, p2 := j, hp1_lt_p2 := hkj, hnode_ne_p1 := hik, hnode_ne_p2 := hij }\n          else 0\n      else 0\n    else 0;\n  (⨅ (s : PlanarAngleClass.Slot N), ⨅ (_ : ¬{s.node, s.p1, s.p2} = {u, v, w}), (LinearMap.proj s).ker) ⊓\n    (slotLin u v w + slotLin v u w + slotLin w u v).ker"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.hullSize",
+      "type": "{N : ℕ} → (Fin N → PlanarAngleClass.Pt2) → ℕ",
+      "value": "fun {N : ℕ} (P : Fin N → PlanarAngleClass.Pt2) => {i : Fin N | PlanarAngleClass.IsHullVertex P i}.card"
+    },
+    {
+      "equations": [
+        {
+          "name": "PlanarAngleClass.instFintypeSlot.eq_1",
+          "statement": "∀ (N : ℕ),\n  PlanarAngleClass.instFintypeSlot N =\n    Fintype.ofEquiv { t : Fin N × Fin N × Fin N // t.2.1 < t.2.2 ∧ t.1 ≠ t.2.1 ∧ t.1 ≠ t.2.2 }\n      {\n        toFun := fun (x : { t : Fin N × Fin N × Fin N // t.2.1 < t.2.2 ∧ t.1 ≠ t.2.1 ∧ t.1 ≠ t.2.2 }) =>\n          match x with\n          | ⟨(i, j, k), ⋯⟩ => { node := i, p1 := j, p2 := k, hp1_lt_p2 := h1, hnode_ne_p1 := h2, hnode_ne_p2 := h3 },\n        invFun := fun (s : PlanarAngleClass.Slot N) => ⟨(s.node, s.p1, s.p2), ⋯⟩, left_inv := ⋯, right_inv := ⋯ }"
+        }
+      ],
+      "kind": "instance",
+      "name": "PlanarAngleClass.instFintypeSlot",
+      "type": "(N : ℕ) → Fintype (PlanarAngleClass.Slot N)",
+      "value": "fun (N : ℕ) =>\n  Fintype.ofEquiv { t : Fin N × Fin N × Fin N // t.2.1 < t.2.2 ∧ t.1 ≠ t.2.1 ∧ t.1 ≠ t.2.2 }\n    {\n      toFun := fun (x : { t : Fin N × Fin N × Fin N // t.2.1 < t.2.2 ∧ t.1 ≠ t.2.1 ∧ t.1 ≠ t.2.2 }) =>\n        match x with\n        | ⟨(i, j, k), ⋯⟩ => { node := i, p1 := j, p2 := k, hp1_lt_p2 := h1, hnode_ne_p1 := h2, hnode_ne_p2 := h3 },\n      invFun := fun (s : PlanarAngleClass.Slot N) => ⟨(s.node, s.p1, s.p2), ⋯⟩, left_inv := ⋯, right_inv := ⋯ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "PlanarAngleClass.lawOfCosinesAngle.eq_1",
+          "statement": "∀ (a b c : ℝ), PlanarAngleClass.lawOfCosinesAngle a b c = Real.arccos ((a ^ 2 + b ^ 2 - c ^ 2) / (2 * a * b))"
+        }
+      ],
+      "kind": "def",
+      "name": "PlanarAngleClass.lawOfCosinesAngle",
+      "type": "ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (a b c : ℝ) => Real.arccos ((a ^ 2 + b ^ 2 - c ^ 2) / (2 * a * b))"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.orientDet",
+      "type": "PlanarAngleClass.Pt2 → PlanarAngleClass.Pt2 → PlanarAngleClass.Pt2 → ℝ",
+      "value": "fun (p q r : PlanarAngleClass.Pt2) => (q.1 - p.1) * (r.2 - p.2) - (q.2 - p.2) * (r.1 - p.1)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "PlanarAngleClass.parabolaChain",
+      "type": "(m : ℕ) → Fin m → Fin (m + 1) → PlanarAngleClass.Pt2",
+      "value": "fun (m : ℕ) (c : Fin m) (i : Fin (m + 1)) =>\n  if ↑i < m then\n    have s := if ↑c ≤ ↑i then ↑i - ↑c else ↑i + m - ↑c;\n    (2 * ↑s, 4 * ↑s ^ 2)\n  else (1, -(10 * ↑m ^ 2))",
+      "value_typed": "fun (m : ℕ) (c : Fin m) (i : Fin (m + 1)) =>\n  if (↑i : ℕ) < m then\n    have s := if (↑c : ℕ) ≤ (↑i : ℕ) then (↑i : ℕ) - (↑c : ℕ) else (↑i : ℕ) + m - (↑c : ℕ);\n    (2 * (↑s : ℝ), 4 * (↑s : ℝ) ^ 2)\n  else (1, -(10 * (↑m : ℝ) ^ 2))"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.perturbedLengths",
+      "type": "{N : ℕ} → (Fin N → PlanarAngleClass.Pt2) → Fin N → Fin N → ℝ → Fin N → Fin N → ℝ",
+      "value": "fun {N : ℕ} (R : Fin N → PlanarAngleClass.Pt2) (u v : Fin N) (ε : ℝ) (x y : Fin N) =>\n  if x = u ∧ y = v ∨ x = v ∧ y = u then PlanarAngleClass.dist2 (R u) (R v) + ε else PlanarAngleClass.dist2 (R x) (R y)"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.rayAngle",
+      "type": "PlanarAngleClass.Pt2 → PlanarAngleClass.Pt2 → ℝ",
+      "value": "fun (p q : PlanarAngleClass.Pt2) => { re := q.1 - p.1, im := q.2 - p.2 }.arg"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.reflectAcrossLine",
+      "type": "PlanarAngleClass.Pt2 → PlanarAngleClass.Pt2 → PlanarAngleClass.Pt2 → PlanarAngleClass.Pt2",
+      "value": "fun (a b p : PlanarAngleClass.Pt2) =>\n  have dx := b.1 - a.1;\n  have dy := b.2 - a.2;\n  have d2 := dx ^ 2 + dy ^ 2;\n  have t := ((p.1 - a.1) * dx + (p.2 - a.2) * dy) / d2;\n  (2 * (a.1 + t * dx) - p.1, 2 * (a.2 + t * dy) - p.2)"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.reflectClass",
+      "type": "{N : ℕ} → Set (Fin N → PlanarAngleClass.Pt2) → Set (Fin N → PlanarAngleClass.Pt2)",
+      "value": "fun {N : ℕ} (E : Set (Fin N → PlanarAngleClass.Pt2)) => PlanarAngleClass.reflectConfig '' E"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.reflectConfig",
+      "type": "{N : ℕ} → (Fin N → PlanarAngleClass.Pt2) → Fin N → PlanarAngleClass.Pt2",
+      "value": "fun {N : ℕ} (P : Fin N → PlanarAngleClass.Pt2) (i : Fin N) => (-(P i).1, (P i).2)"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.regTet",
+      "type": "Fin 4 → PlanarAngleClass.Pt3",
+      "value": "![(1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1)]"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.relabelClass",
+      "type": "{N : ℕ} → Equiv.Perm (Fin N) → Set (Fin N → PlanarAngleClass.Pt2) → Set (Fin N → PlanarAngleClass.Pt2)",
+      "value": "fun {N : ℕ} (π : Equiv.Perm (Fin N)) (E : Set (Fin N → PlanarAngleClass.Pt2)) => PlanarAngleClass.relabelConfig π '' E"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.relabelConfig",
+      "type": "{N : ℕ} → Equiv.Perm (Fin N) → (Fin N → PlanarAngleClass.Pt2) → Fin N → PlanarAngleClass.Pt2",
+      "value": "fun {N : ℕ} (π : Equiv.Perm (Fin N)) (P : Fin N → PlanarAngleClass.Pt2) (b : Fin N) => P ((Equiv.symm π) b)",
+      "value_typed": "fun {N : ℕ} (π : Equiv.Perm (Fin N)) (P : Fin N → PlanarAngleClass.Pt2) (b : Fin N) =>\n  P ((Equiv.symm π : Fin N → Fin N) b)"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.sRhs",
+      "type": "ℤ → ℤ → ℤ → ℝ",
+      "value": "fun (s1 s2 s3 : ℤ) =>\n  if s1 = 1 ∧ s2 = 1 ∧ s3 = 1 then 2 * Real.pi else if s1 = -1 ∧ s2 = -1 ∧ s3 = -1 then -(2 * Real.pi) else 0"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.signR",
+      "type": "ℝ → ℤ",
+      "value": "fun (x : ℝ) => if 0 < x then 1 else if x < 0 then -1 else 0"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.slotBasis",
+      "type": "{N : ℕ} → Fin N → Fin N → Fin N → PlanarAngleClass.AngleVec N",
+      "value": "fun {N : ℕ} (i j k : Fin N) (s : PlanarAngleClass.Slot N) =>\n  if s.node = i ∧ (s.p1 = j ∧ s.p2 = k ∨ s.p1 = k ∧ s.p2 = j) then 1 else 0"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.slotVal",
+      "type": "{N : ℕ} → PlanarAngleClass.AngleVec N → Fin N → Fin N → Fin N → ℝ",
+      "value": "fun {N : ℕ} (θ : PlanarAngleClass.AngleVec N) (i j k : Fin N) =>\n  if hij : i ≠ j then\n    if hik : i ≠ k then\n      if hjk : j < k then θ { node := i, p1 := j, p2 := k, hp1_lt_p2 := hjk, hnode_ne_p1 := hij, hnode_ne_p2 := hik }\n      else\n        if hkj : k < j then θ { node := i, p1 := k, p2 := j, hp1_lt_p2 := hkj, hnode_ne_p1 := hik, hnode_ne_p2 := hij }\n        else 0\n    else 0\n  else 0"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.squarePyramid5",
+      "type": "Fin 5 → PlanarAngleClass.Pt3",
+      "value": "![(0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0), (1 / 2, 1 / 2, 1 / √2)]"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarAngleClass.symmOrbitClass",
+      "type": "{N : ℕ} → Set (Fin N → PlanarAngleClass.Pt2) → Set (Set (Fin N → PlanarAngleClass.Pt2))",
+      "value": "fun {N : ℕ} (E : Set (Fin N → PlanarAngleClass.Pt2)) =>\n  {E' : Set (Fin N → PlanarAngleClass.Pt2) |\n    ∃ (π : Equiv.Perm (Fin N)) (refl : Bool),\n      E' =\n        if refl = true then PlanarAngleClass.reflectClass (PlanarAngleClass.relabelClass π E)\n        else PlanarAngleClass.relabelClass π E}"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "PlanarAngleClass.P4_plus",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PlanarAngleClass.P4_plus",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PlanarAngleClass.SatisfiesOrderedSine",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PlanarAngleClass.cayleyMenger4",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "PlanarAngleClass.d_pin",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PlanarAngleClass.dist2",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PlanarAngleClass.dist3",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PlanarAngleClass.distEuclid",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PlanarAngleClass.eqMatrix5",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "PlanarAngleClass.eqMatrixPin",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "PlanarAngleClass.eqRhsPin",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "PlanarAngleClass.facePlane",
+      "details": [
+        "iInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PlanarAngleClass.lawOfCosinesAngle",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PlanarAngleClass.parabolaChain",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "PlanarAngleClass.prop10_parabola_chains",
+      "details": [
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PlanarAngleClass.reflectAcrossLine",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PlanarAngleClass.squarePyramid5",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PlanarAngleClass.squarePyramid5",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PlanarAngleClass.theorem0_three_points",
+      "details": [
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PlanarAngleClass.theorem12_classification_N6",
+      "details": [
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PlanarAngleClass.theorem13_pinwheel_class",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PlanarAngleClass.theorem13_pinwheel_class",
+      "details": [
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PlanarAngleClass.theorem14_length_form",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PlanarAngleClass.theorem4_classification_N4",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PlanarAngleClass.theorem4_classification_N4",
+      "details": [
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PlanarAngleClass.theorem5_classification_N5",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PlanarAngleClass.theorem5_classification_N5",
+      "details": [
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "PlanarAngleClass.corollary11_summary",
+      "statement": "(∀ E ∈ PlanarAngleClass.EquivClasses 3, PlanarAngleClass.ClassConj1 E ∧ PlanarAngleClass.ClassConj2 E) ∧ (∀ E ∈ PlanarAngleClass.EquivClasses 4, (PlanarAngleClass.ClassConj1 E ↔ PlanarAngleClass.ClassConj2 E) ∧ (PlanarAngleClass.ClassConj2 E ↔ PlanarAngleClass.IsSingleChirotope E) ∧ (PlanarAngleClass.IsSingleChirotope E ↔ ∀ P ∈ E, 4 ≤ PlanarAngleClass.hullSize P) ∧ (¬PlanarAngleClass.IsSingleChirotope E → PlanarAngleClass.HasOneEdgeFlip E)) ∧ (∀ E ∈ PlanarAngleClass.EquivClasses 5, (PlanarAngleClass.ClassConj1 E ↔ PlanarAngleClass.ClassConj2 E) ∧ (PlanarAngleClass.ClassConj2 E ↔ PlanarAngleClass.IsSingleChirotope E) ∧ (PlanarAngleClass.IsSingleChirotope E ↔ ∀ P ∈ E, 4 ≤ PlanarAngleClass.hullSize P) ∧ (¬PlanarAngleClass.IsSingleChirotope E → PlanarAngleClass.HasOneEdgeFlip E)) ∧ (∀ (N : ℕ), 4 ≤ N → ∀ (E : Set (Fin N → PlanarAngleClass.Pt2)), PlanarAngleClass.IsEquivClass E → ((∃ P ∈ E, 4 ≤ PlanarAngleClass.hullSize P) → PlanarAngleClass.IsSingleChirotope E) ∧ (PlanarAngleClass.IsSingleChirotope E → PlanarAngleClass.ClassConj1 E ∧ PlanarAngleClass.ClassConj2 E) ∧ (PlanarAngleClass.HasOneEdgeFlip E → ¬PlanarAngleClass.ClassConj1 E ∧ ¬PlanarAngleClass.ClassConj2 E)) ∧ (∀ (N : ℕ), 4 ≤ N → ∃ E ∈ PlanarAngleClass.EquivClasses N, (∀ P ∈ E, PlanarAngleClass.hullSize P = 3) ∧ ¬PlanarAngleClass.ClassConj1 E ∧ ¬PlanarAngleClass.ClassConj2 E) ∧ (∀ (N : ℕ), 6 ≤ N → ∃ E ∈ PlanarAngleClass.EquivClasses N, (∀ P ∈ E, PlanarAngleClass.hullSize P = 3) ∧ PlanarAngleClass.IsSingleChirotope E ∧ PlanarAngleClass.ClassConj1 E ∧ PlanarAngleClass.ClassConj2 E) ∧ (∀ E ∈ PlanarAngleClass.EquivClasses 6, (PlanarAngleClass.ClassConj1 E ↔ PlanarAngleClass.ClassConj2 E) ∧ (PlanarAngleClass.ClassConj2 E ↔ PlanarAngleClass.IsSingleChirotope E) ∧ (¬PlanarAngleClass.IsSingleChirotope E → PlanarAngleClass.HasOneEdgeFlip E ∨ E ∈ PlanarAngleClass.symmOrbitClass PlanarAngleClass.E_pin)) ∧ ∀ (N : ℕ), 3 ≤ N → ∀ (E : Set (Fin N → PlanarAngleClass.Pt2)), PlanarAngleClass.IsEquivClass E → (PlanarAngleClass.ClassConj1 E ↔ ∀ (d : Fin N → Fin N → ℝ), PlanarAngleClass.IsLengthArray d → PlanarAngleClass.angleVecOfLengths d ∈ ↑(PlanarAngleClass.classAffineHull E) → PlanarAngleClass.IsPlanarUpToScale d) ∧ (PlanarAngleClass.ClassConj2 E ↔ ∀ (d : Fin N → Fin N → ℝ), PlanarAngleClass.IsLengthArray d → PlanarAngleClass.angleVecOfLengths d ∈ ↑(PlanarAngleClass.classAffineHull E) → ∃ (lam : ℝ) (Q : Fin N → PlanarAngleClass.Pt2), 0 < lam ∧ Q ∈ E ∧ ∀ (x y : Fin N), x ≠ y → PlanarAngleClass.dist2 (Q x) (Q y) = lam * d x y)",
+      "statement_sha256": "9454799125b8037fbb274b69ff3ef8efd2e60ab548a00ad6b0499c5b62d0cfbc",
+      "statement_typed": "(∀ E ∈ PlanarAngleClass.EquivClasses 3, PlanarAngleClass.ClassConj1 E ∧ PlanarAngleClass.ClassConj2 E) ∧ (∀ E ∈ PlanarAngleClass.EquivClasses 4, (PlanarAngleClass.ClassConj1 E ↔ PlanarAngleClass.ClassConj2 E) ∧ (PlanarAngleClass.ClassConj2 E ↔ PlanarAngleClass.IsSingleChirotope E) ∧ (PlanarAngleClass.IsSingleChirotope E ↔ ∀ P ∈ E, 4 ≤ PlanarAngleClass.hullSize P) ∧ (¬PlanarAngleClass.IsSingleChirotope E → PlanarAngleClass.HasOneEdgeFlip E)) ∧ (∀ E ∈ PlanarAngleClass.EquivClasses 5, (PlanarAngleClass.ClassConj1 E ↔ PlanarAngleClass.ClassConj2 E) ∧ (PlanarAngleClass.ClassConj2 E ↔ PlanarAngleClass.IsSingleChirotope E) ∧ (PlanarAngleClass.IsSingleChirotope E ↔ ∀ P ∈ E, 4 ≤ PlanarAngleClass.hullSize P) ∧ (¬PlanarAngleClass.IsSingleChirotope E → PlanarAngleClass.HasOneEdgeFlip E)) ∧ (∀ (N : ℕ), 4 ≤ N → ∀ (E : Set (Fin N → PlanarAngleClass.Pt2)), PlanarAngleClass.IsEquivClass E → ((∃ P ∈ E, 4 ≤ PlanarAngleClass.hullSize P) → PlanarAngleClass.IsSingleChirotope E) ∧ (PlanarAngleClass.IsSingleChirotope E → PlanarAngleClass.ClassConj1 E ∧ PlanarAngleClass.ClassConj2 E) ∧ (PlanarAngleClass.HasOneEdgeFlip E → ¬PlanarAngleClass.ClassConj1 E ∧ ¬PlanarAngleClass.ClassConj2 E)) ∧ (∀ (N : ℕ), 4 ≤ N → ∃ E ∈ PlanarAngleClass.EquivClasses N, (∀ P ∈ E, PlanarAngleClass.hullSize P = 3) ∧ ¬PlanarAngleClass.ClassConj1 E ∧ ¬PlanarAngleClass.ClassConj2 E) ∧ (∀ (N : ℕ), 6 ≤ N → ∃ E ∈ PlanarAngleClass.EquivClasses N, (∀ P ∈ E, PlanarAngleClass.hullSize P = 3) ∧ PlanarAngleClass.IsSingleChirotope E ∧ PlanarAngleClass.ClassConj1 E ∧ PlanarAngleClass.ClassConj2 E) ∧ (∀ E ∈ PlanarAngleClass.EquivClasses 6, (PlanarAngleClass.ClassConj1 E ↔ PlanarAngleClass.ClassConj2 E) ∧ (PlanarAngleClass.ClassConj2 E ↔ PlanarAngleClass.IsSingleChirotope E) ∧ (¬PlanarAngleClass.IsSingleChirotope E → PlanarAngleClass.HasOneEdgeFlip E ∨ E ∈ PlanarAngleClass.symmOrbitClass PlanarAngleClass.E_pin)) ∧ ∀ (N : ℕ), 3 ≤ N → ∀ (E : Set (Fin N → PlanarAngleClass.Pt2)), PlanarAngleClass.IsEquivClass E → (PlanarAngleClass.ClassConj1 E ↔ ∀ (d : Fin N → Fin N → ℝ), PlanarAngleClass.IsLengthArray d → PlanarAngleClass.angleVecOfLengths d ∈ (↑(PlanarAngleClass.classAffineHull E) : Set (PlanarAngleClass.AngleVec N)) → PlanarAngleClass.IsPlanarUpToScale d) ∧ (PlanarAngleClass.ClassConj2 E ↔ ∀ (d : Fin N → Fin N → ℝ), PlanarAngleClass.IsLengthArray d → PlanarAngleClass.angleVecOfLengths d ∈ (↑(PlanarAngleClass.classAffineHull E) : Set (PlanarAngleClass.AngleVec N)) → ∃ (lam : ℝ) (Q : Fin N → PlanarAngleClass.Pt2), 0 < lam ∧ Q ∈ E ∧ ∀ (x y : Fin N), x ≠ y → PlanarAngleClass.dist2 (Q x) (Q y) = lam * d x y)"
+    },
+    {
+      "name": "PlanarAngleClass.lemmaX_extreme_vertex",
+      "statement": "∀ {N : ℕ} (P Q : Fin N → PlanarAngleClass.Pt2), PlanarAngleClass.IsConfig P → PlanarAngleClass.IsConfig Q → PlanarAngleClass.SameRadialSystem P Q → ∀ (A B C : Fin N), A ≠ B → A ≠ C → B ≠ C → ((∀ (x y : Fin N), x ≠ A → y ≠ A → PlanarAngleClass.chirotopeOf Q A x y = PlanarAngleClass.chirotopeOf P A x y) → PlanarAngleClass.chirotopeOf Q = PlanarAngleClass.chirotopeOf P) ∧ ((∀ (x : Fin N), x ≠ A → x ≠ B → x ≠ C → PlanarAngleClass.angle2 (P A) (P B) (P x) + PlanarAngleClass.angle2 (P A) (P x) (P C) = PlanarAngleClass.angle2 (P A) (P B) (P C)) → PlanarAngleClass.chirotopeOf Q A B C = PlanarAngleClass.chirotopeOf P A B C → PlanarAngleClass.chirotopeOf Q = PlanarAngleClass.chirotopeOf P)",
+      "statement_sha256": "0603c6f269f97329356f7d7b53e3f95746ea6c713793266aa427eac3324a612d"
+    },
+    {
+      "name": "PlanarAngleClass.main_classification_4_to_6",
+      "statement": "∀ (N : ℕ), 4 ≤ N ∧ N ≤ 6 → ∀ (E : Set (Fin N → PlanarAngleClass.Pt2)), PlanarAngleClass.IsEquivClass E → (PlanarAngleClass.ClassConj1 E ↔ PlanarAngleClass.ClassConj2 E) ∧ (PlanarAngleClass.ClassConj2 E ↔ PlanarAngleClass.IsSingleChirotope E)",
+      "statement_sha256": "959dcf8acbf47d2a5ff0127ca3b5baac4546d03b2e5bcb6ae8008679d7936e40"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "PlanarAngleClass.prop10_parabola_chains",
+      "statement": "(∀ (m : ℕ) (hm : 3 ≤ m),\n    have E_N := PlanarAngleClass.equivClassOf (PlanarAngleClass.parabolaChain m ⟨0, ⋯⟩);\n    (∀ (c : Fin m), PlanarAngleClass.IsConfig (PlanarAngleClass.parabolaChain m c) ∧ PlanarAngleClass.hullSize (PlanarAngleClass.parabolaChain m c) = 3 ∧ (∀ (j : Fin (m + 1)), PlanarAngleClass.IsHullVertex (PlanarAngleClass.parabolaChain m c) j ↔ PlanarAngleClass.parabolaChain m c j = (1, -(10 * ↑m ^ 2)) ∨ PlanarAngleClass.parabolaChain m c j = (0, 0) ∨ PlanarAngleClass.parabolaChain m c j = (2 * (↑m - 1), 4 * (↑m - 1) ^ 2)) ∧ PlanarAngleClass.parabolaChain m c ∈ E_N) ∧ (Function.Injective fun (c : Fin m) => PlanarAngleClass.chirotopeOf (PlanarAngleClass.parabolaChain m c)) ∧ (∀ (c : ℕ) (hc : c + 1 < m), PlanarAngleClass.DiffersByEdgeFlip (PlanarAngleClass.chirotopeOf (PlanarAngleClass.parabolaChain m ⟨c, ⋯⟩)) (PlanarAngleClass.chirotopeOf (PlanarAngleClass.parabolaChain m ⟨c + 1, hc⟩)) ⟨c, ⋯⟩ (Fin.last m)) ∧ ¬PlanarAngleClass.ClassConj1 E_N ∧ ¬PlanarAngleClass.ClassConj2 E_N) ∧\n  (PlanarAngleClass.equivClassOf (PlanarAngleClass.parabolaChain 3 ⟨0, PlanarAngleClass.prop10_parabola_chains._proof_8⟩) = PlanarAngleClass.equivClassOf PlanarAngleClass.P4_plus ∨ PlanarAngleClass.equivClassOf (PlanarAngleClass.parabolaChain 3 ⟨0, PlanarAngleClass.prop10_parabola_chains._proof_8⟩) = PlanarAngleClass.reflectClass (PlanarAngleClass.equivClassOf PlanarAngleClass.P4_plus)) ∧ PlanarAngleClass.equivClassOf (PlanarAngleClass.parabolaChain 4 ⟨0, PlanarAngleClass.prop10_parabola_chains._proof_10⟩) ∈ PlanarAngleClass.EquivClasses 5 ∧ ¬PlanarAngleClass.IsSingleChirotope (PlanarAngleClass.equivClassOf (PlanarAngleClass.parabolaChain 4 ⟨0, PlanarAngleClass.prop10_parabola_chains._proof_10⟩)) ∧ (PlanarAngleClass.classChirotopes (PlanarAngleClass.equivClassOf (PlanarAngleClass.parabolaChain 4 ⟨0, PlanarAngleClass.prop10_parabola_chains._proof_10⟩))).ncard = 4",
+      "statement_sha256": "704111ea96e8d8484f10a4a366e877fe5edfa51e69000fac0d830efab43f24a7",
+      "statement_typed": "(∀ (m : ℕ) (hm : 3 ≤ m),\n    have E_N := PlanarAngleClass.equivClassOf (PlanarAngleClass.parabolaChain m ⟨0, ⋯⟩);\n    (∀ (c : Fin m), PlanarAngleClass.IsConfig (PlanarAngleClass.parabolaChain m c) ∧ PlanarAngleClass.hullSize (PlanarAngleClass.parabolaChain m c) = 3 ∧ (∀ (j : Fin (m + 1)), PlanarAngleClass.IsHullVertex (PlanarAngleClass.parabolaChain m c) j ↔ PlanarAngleClass.parabolaChain m c j = (1, -(10 * (↑m : ℝ) ^ 2)) ∨ PlanarAngleClass.parabolaChain m c j = (0, 0) ∨ PlanarAngleClass.parabolaChain m c j = (2 * ((↑m : ℝ) - 1), 4 * ((↑m : ℝ) - 1) ^ 2)) ∧ PlanarAngleClass.parabolaChain m c ∈ E_N) ∧ (Function.Injective fun (c : Fin m) => PlanarAngleClass.chirotopeOf (PlanarAngleClass.parabolaChain m c)) ∧ (∀ (c : ℕ) (hc : c + 1 < m), PlanarAngleClass.DiffersByEdgeFlip (PlanarAngleClass.chirotopeOf (PlanarAngleClass.parabolaChain m ⟨c, ⋯⟩)) (PlanarAngleClass.chirotopeOf (PlanarAngleClass.parabolaChain m ⟨c + 1, hc⟩)) ⟨c, ⋯⟩ (Fin.last m)) ∧ ¬PlanarAngleClass.ClassConj1 E_N ∧ ¬PlanarAngleClass.ClassConj2 E_N) ∧\n  (PlanarAngleClass.equivClassOf (PlanarAngleClass.parabolaChain 3 ⟨0, PlanarAngleClass.prop10_parabola_chains._proof_8⟩) = PlanarAngleClass.equivClassOf PlanarAngleClass.P4_plus ∨ PlanarAngleClass.equivClassOf (PlanarAngleClass.parabolaChain 3 ⟨0, PlanarAngleClass.prop10_parabola_chains._proof_8⟩) = PlanarAngleClass.reflectClass (PlanarAngleClass.equivClassOf PlanarAngleClass.P4_plus)) ∧ PlanarAngleClass.equivClassOf (PlanarAngleClass.parabolaChain 4 ⟨0, PlanarAngleClass.prop10_parabola_chains._proof_10⟩) ∈ PlanarAngleClass.EquivClasses 5 ∧ ¬PlanarAngleClass.IsSingleChirotope (PlanarAngleClass.equivClassOf (PlanarAngleClass.parabolaChain 4 ⟨0, PlanarAngleClass.prop10_parabola_chains._proof_10⟩)) ∧ (PlanarAngleClass.classChirotopes (PlanarAngleClass.equivClassOf (PlanarAngleClass.parabolaChain 4 ⟨0, PlanarAngleClass.prop10_parabola_chains._proof_10⟩))).ncard = 4"
+    },
+    {
+      "name": "PlanarAngleClass.prop2_edge_rotations",
+      "statement": "∀ {N : ℕ} (hN : 4 ≤ N) (E : Set (Fin N → PlanarAngleClass.Pt2)),\n  PlanarAngleClass.IsEquivClass E →\n    ∀ P ∈ E,\n      have χ := PlanarAngleClass.chirotopeOf P;\n      (∀ (a b : Fin N), a ≠ b → PlanarAngleClass.edgeRotVec χ a b ∈ PlanarAngleClass.classTransSpace E ∧ ∀ (t : ℝ), PlanarAngleClass.angleVec P + t • PlanarAngleClass.edgeRotVec χ a b ∈ ↑(PlanarAngleClass.classAffineHull E)) ∧\n        ∀ (j k : Fin N),\n          2 ≤ ↑j →\n            j < k →\n              have δ := PlanarAngleClass.edgeRotVec χ j k;\n              ∀ (t : ℝ),\n                0 < |t| →\n                  (∀ (s : PlanarAngleClass.Slot N), δ s ≠ 0 → |t| < min (PlanarAngleClass.angleVec P s) (Real.pi - PlanarAngleClass.angleVec P s)) →\n                    have θ' := PlanarAngleClass.angleVec P + t • δ;\n                    θ' ∈ ↑(PlanarAngleClass.classAffineHull E) ∧ PlanarAngleClass.InOpenCube θ' ∧ PlanarAngleClass.SatisfiesS χ θ' ∧ PlanarAngleClass.SatisfiesT θ' ∧ (∀ (j' k' : Fin N), 2 ≤ ↑j' → j' < k' → (j', k') ≠ (j, k) → PlanarAngleClass.SatisfiesOrderedSine θ' ⟨0, ⋯⟩ ⟨1, ⋯⟩ j' k') ∧ ¬PlanarAngleClass.SatisfiesOrderedSine θ' ⟨0, ⋯⟩ ⟨1, ⋯⟩ j k ∧ ¬PlanarAngleClass.IsRealizable θ'",
+      "statement_sha256": "4ab0ed675f55a767d684b85302e772369f51b900ab5a7c629fdc77e885192a98",
+      "statement_typed": "∀ {N : ℕ} (hN : 4 ≤ N) (E : Set (Fin N → PlanarAngleClass.Pt2)),\n  PlanarAngleClass.IsEquivClass E →\n    ∀ P ∈ E,\n      have χ := PlanarAngleClass.chirotopeOf P;\n      (∀ (a b : Fin N), a ≠ b → PlanarAngleClass.edgeRotVec χ a b ∈ PlanarAngleClass.classTransSpace E ∧ ∀ (t : ℝ), PlanarAngleClass.angleVec P + t • PlanarAngleClass.edgeRotVec χ a b ∈ (↑(PlanarAngleClass.classAffineHull E) : Set (PlanarAngleClass.AngleVec N))) ∧\n        ∀ (j k : Fin N),\n          2 ≤ (↑j : ℕ) →\n            j < k →\n              have δ := PlanarAngleClass.edgeRotVec χ j k;\n              ∀ (t : ℝ),\n                0 < |t| →\n                  (∀ (s : PlanarAngleClass.Slot N), δ s ≠ 0 → |t| < min (PlanarAngleClass.angleVec P s) (Real.pi - PlanarAngleClass.angleVec P s)) →\n                    have θ' := PlanarAngleClass.angleVec P + t • δ;\n                    θ' ∈ (↑(PlanarAngleClass.classAffineHull E) : Set (PlanarAngleClass.AngleVec N)) ∧ PlanarAngleClass.InOpenCube θ' ∧ PlanarAngleClass.SatisfiesS χ θ' ∧ PlanarAngleClass.SatisfiesT θ' ∧ (∀ (j' k' : Fin N), 2 ≤ (↑j' : ℕ) → j' < k' → (j', k') ≠ (j, k) → PlanarAngleClass.SatisfiesOrderedSine θ' ⟨0, ⋯⟩ ⟨1, ⋯⟩ j' k') ∧ ¬PlanarAngleClass.SatisfiesOrderedSine θ' ⟨0, ⋯⟩ ⟨1, ⋯⟩ j k ∧ ¬PlanarAngleClass.IsRealizable θ'"
+    },
+    {
+      "name": "PlanarAngleClass.prop3_spatial_witness",
+      "statement": "∀ {N : ℕ} (E : Set (Fin N → PlanarAngleClass.Pt2)), PlanarAngleClass.IsEquivClass E → ∀ (X : Fin N → PlanarAngleClass.Pt3), PlanarAngleClass.IsSpatialWitness X → PlanarAngleClass.angleVec3 X ∈ ↑(PlanarAngleClass.classAffineHull E) → PlanarAngleClass.angleVec3 X ∈ ↑(PlanarAngleClass.classAffineHull E) ∩ PlanarAngleClass.SineSet N ∧ ¬PlanarAngleClass.IsRealizable (PlanarAngleClass.angleVec3 X) ∧ ¬PlanarAngleClass.ClassConj1 E ∧ ¬PlanarAngleClass.ClassConj2 E",
+      "statement_sha256": "09e77055c3a9c2b35aa4ea88fbe7482e5c68e2b0dc77230e758f2ed3d9b38666",
+      "statement_typed": "∀ {N : ℕ} (E : Set (Fin N → PlanarAngleClass.Pt2)), PlanarAngleClass.IsEquivClass E → ∀ (X : Fin N → PlanarAngleClass.Pt3), PlanarAngleClass.IsSpatialWitness X → PlanarAngleClass.angleVec3 X ∈ (↑(PlanarAngleClass.classAffineHull E) : Set (PlanarAngleClass.AngleVec N)) → PlanarAngleClass.angleVec3 X ∈ (↑(PlanarAngleClass.classAffineHull E) : Set (PlanarAngleClass.AngleVec N)) ∩ PlanarAngleClass.SineSet N ∧ ¬PlanarAngleClass.IsRealizable (PlanarAngleClass.angleVec3 X) ∧ ¬PlanarAngleClass.ClassConj1 E ∧ ¬PlanarAngleClass.ClassConj2 E"
+    },
+    {
+      "name": "PlanarAngleClass.prop7_N6_triangular_single",
+      "statement": "PlanarAngleClass.IsConfig PlanarAngleClass.P6_witness ∧ PlanarAngleClass.hullSize PlanarAngleClass.P6_witness = 3 ∧ (∀ (i : Fin 6), PlanarAngleClass.IsHullVertex PlanarAngleClass.P6_witness i ↔ i = 1 ∨ i = 3 ∨ i = 4) ∧ PlanarAngleClass.IsSingleChirotope (PlanarAngleClass.equivClassOf PlanarAngleClass.P6_witness) ∧ PlanarAngleClass.ClassConj1 (PlanarAngleClass.equivClassOf PlanarAngleClass.P6_witness) ∧ PlanarAngleClass.ClassConj2 (PlanarAngleClass.equivClassOf PlanarAngleClass.P6_witness)",
+      "statement_sha256": "d57b6882306fe754f883694f494d2637b10a8fd078348d9d545447d76fec4da4"
+    },
+    {
+      "name": "PlanarAngleClass.prop8_insertion_all_N_ge_6",
+      "statement": "(∀ (N : ℕ) (hN : 6 ≤ N) (P : Fin N → PlanarAngleClass.Pt2), PlanarAngleClass.IsConfig P → (∀ (i : Fin 6), P ⟨↑i, ⋯⟩ = PlanarAngleClass.P6_witness i) → (∀ (j : Fin N), 6 ≤ ↑j → ∃ (a : ℝ) (b : ℝ) (c : ℝ), 0 < a ∧ 0 < b ∧ 0 < c ∧ a + b + c = 1 ∧ P j = (a * (PlanarAngleClass.P6_witness 1).1 + b * (PlanarAngleClass.P6_witness 3).1 + c * (PlanarAngleClass.P6_witness 4).1, a * (PlanarAngleClass.P6_witness 1).2 + b * (PlanarAngleClass.P6_witness 3).2 + c * (PlanarAngleClass.P6_witness 4).2)) → PlanarAngleClass.hullSize P = 3 ∧ PlanarAngleClass.IsSingleChirotope (PlanarAngleClass.equivClassOf P) ∧ PlanarAngleClass.ClassConj1 (PlanarAngleClass.equivClassOf P) ∧ PlanarAngleClass.ClassConj2 (PlanarAngleClass.equivClassOf P)) ∧ (∀ (N : ℕ) (hN : 6 ≤ N), ∃ (P : Fin N → PlanarAngleClass.Pt2), PlanarAngleClass.IsConfig P ∧ (∀ (i : Fin 6), P ⟨↑i, ⋯⟩ = PlanarAngleClass.P6_witness i) ∧ (∀ (j : Fin N), 6 ≤ ↑j → ∃ (a : ℝ) (b : ℝ) (c : ℝ), 0 < a ∧ 0 < b ∧ 0 < c ∧ a + b + c = 1 ∧ P j = (a * (PlanarAngleClass.P6_witness 1).1 + b * (PlanarAngleClass.P6_witness 3).1 + c * (PlanarAngleClass.P6_witness 4).1, a * (PlanarAngleClass.P6_witness 1).2 + b * (PlanarAngleClass.P6_witness 3).2 + c * (PlanarAngleClass.P6_witness 4).2)) ∧ PlanarAngleClass.hullSize P = 3 ∧ PlanarAngleClass.IsSingleChirotope (PlanarAngleClass.equivClassOf P) ∧ PlanarAngleClass.ClassConj1 (PlanarAngleClass.equivClassOf P) ∧ PlanarAngleClass.ClassConj2 (PlanarAngleClass.equivClassOf P)) ∧ PlanarAngleClass.IsConfig PlanarAngleClass.P7_witness ∧ PlanarAngleClass.hullSize PlanarAngleClass.P7_witness = 3 ∧ PlanarAngleClass.IsSingleChirotope (PlanarAngleClass.equivClassOf PlanarAngleClass.P7_witness) ∧ PlanarAngleClass.ClassConj1 (PlanarAngleClass.equivClassOf PlanarAngleClass.P7_witness) ∧ PlanarAngleClass.ClassConj2 (PlanarAngleClass.equivClassOf PlanarAngleClass.P7_witness)",
+      "statement_sha256": "650eefb496c907d378a7df5fedd738c394f11f7c0cbac242363ca10937f81e5a",
+      "statement_typed": "(∀ (N : ℕ) (hN : 6 ≤ N) (P : Fin N → PlanarAngleClass.Pt2), PlanarAngleClass.IsConfig P → (∀ (i : Fin 6), P ⟨(↑i : ℕ), ⋯⟩ = PlanarAngleClass.P6_witness i) → (∀ (j : Fin N), 6 ≤ (↑j : ℕ) → ∃ (a : ℝ) (b : ℝ) (c : ℝ), 0 < a ∧ 0 < b ∧ 0 < c ∧ a + b + c = 1 ∧ P j = (a * (PlanarAngleClass.P6_witness 1).1 + b * (PlanarAngleClass.P6_witness 3).1 + c * (PlanarAngleClass.P6_witness 4).1, a * (PlanarAngleClass.P6_witness 1).2 + b * (PlanarAngleClass.P6_witness 3).2 + c * (PlanarAngleClass.P6_witness 4).2)) → PlanarAngleClass.hullSize P = 3 ∧ PlanarAngleClass.IsSingleChirotope (PlanarAngleClass.equivClassOf P) ∧ PlanarAngleClass.ClassConj1 (PlanarAngleClass.equivClassOf P) ∧ PlanarAngleClass.ClassConj2 (PlanarAngleClass.equivClassOf P)) ∧ (∀ (N : ℕ) (hN : 6 ≤ N), ∃ (P : Fin N → PlanarAngleClass.Pt2), PlanarAngleClass.IsConfig P ∧ (∀ (i : Fin 6), P ⟨(↑i : ℕ), ⋯⟩ = PlanarAngleClass.P6_witness i) ∧ (∀ (j : Fin N), 6 ≤ (↑j : ℕ) → ∃ (a : ℝ) (b : ℝ) (c : ℝ), 0 < a ∧ 0 < b ∧ 0 < c ∧ a + b + c = 1 ∧ P j = (a * (PlanarAngleClass.P6_witness 1).1 + b * (PlanarAngleClass.P6_witness 3).1 + c * (PlanarAngleClass.P6_witness 4).1, a * (PlanarAngleClass.P6_witness 1).2 + b * (PlanarAngleClass.P6_witness 3).2 + c * (PlanarAngleClass.P6_witness 4).2)) ∧ PlanarAngleClass.hullSize P = 3 ∧ PlanarAngleClass.IsSingleChirotope (PlanarAngleClass.equivClassOf P) ∧ PlanarAngleClass.ClassConj1 (PlanarAngleClass.equivClassOf P) ∧ PlanarAngleClass.ClassConj2 (PlanarAngleClass.equivClassOf P)) ∧ PlanarAngleClass.IsConfig PlanarAngleClass.P7_witness ∧ PlanarAngleClass.hullSize PlanarAngleClass.P7_witness = 3 ∧ PlanarAngleClass.IsSingleChirotope (PlanarAngleClass.equivClassOf PlanarAngleClass.P7_witness) ∧ PlanarAngleClass.ClassConj1 (PlanarAngleClass.equivClassOf PlanarAngleClass.P7_witness) ∧ PlanarAngleClass.ClassConj2 (PlanarAngleClass.equivClassOf PlanarAngleClass.P7_witness)"
+    },
+    {
+      "name": "PlanarAngleClass.theorem0_three_points",
+      "statement": "(PlanarAngleClass.EquivClasses 3).ncard = 1 ∧ ∀ (E : Set (Fin 3 → PlanarAngleClass.Pt2)), PlanarAngleClass.IsEquivClass E → (∀ (P : Fin 3 → PlanarAngleClass.Pt2), PlanarAngleClass.IsConfig P → P ∈ E) ∧ (PlanarAngleClass.classChirotopes E).ncard = 2 ∧ ↑(PlanarAngleClass.classAffineHull E) = {θ : PlanarAngleClass.AngleVec 3 | PlanarAngleClass.SatisfiesT θ} ∧ PlanarAngleClass.SineSet 3 = {θ : PlanarAngleClass.AngleVec 3 | PlanarAngleClass.InOpenCube θ} ∧ ↑(PlanarAngleClass.classAffineHull E) ∩ PlanarAngleClass.SineSet 3 = PlanarAngleClass.angleImage E ∧ PlanarAngleClass.angleImage E = {θ : PlanarAngleClass.AngleVec 3 | PlanarAngleClass.InOpenCube θ ∧ PlanarAngleClass.SatisfiesT θ} ∧ PlanarAngleClass.ClassConj1 E ∧ PlanarAngleClass.ClassConj2 E",
+      "statement_sha256": "1e9b98b695c002c00f8a0c9c5cfd59ec08e9df306ef3bdd51e014dad231a112e",
+      "statement_typed": "(PlanarAngleClass.EquivClasses 3).ncard = 1 ∧ ∀ (E : Set (Fin 3 → PlanarAngleClass.Pt2)), PlanarAngleClass.IsEquivClass E → (∀ (P : Fin 3 → PlanarAngleClass.Pt2), PlanarAngleClass.IsConfig P → P ∈ E) ∧ (PlanarAngleClass.classChirotopes E).ncard = 2 ∧ (↑(PlanarAngleClass.classAffineHull E) : Set (PlanarAngleClass.AngleVec 3)) = {θ : PlanarAngleClass.AngleVec 3 | PlanarAngleClass.SatisfiesT θ} ∧ PlanarAngleClass.SineSet 3 = {θ : PlanarAngleClass.AngleVec 3 | PlanarAngleClass.InOpenCube θ} ∧ (↑(PlanarAngleClass.classAffineHull E) : Set (PlanarAngleClass.AngleVec 3)) ∩ PlanarAngleClass.SineSet 3 = PlanarAngleClass.angleImage E ∧ PlanarAngleClass.angleImage E = {θ : PlanarAngleClass.AngleVec 3 | PlanarAngleClass.InOpenCube θ ∧ PlanarAngleClass.SatisfiesT θ} ∧ PlanarAngleClass.ClassConj1 E ∧ PlanarAngleClass.ClassConj2 E"
+    },
+    {
+      "name": "PlanarAngleClass.theorem12_classification_N6",
+      "statement": "(PlanarAngleClass.RealizableChirotopes 6).ncard = 11904 ∧ (PlanarAngleClass.EquivClasses 6).ncard = 9048 ∧ {E : Set (Fin 6 → PlanarAngleClass.Pt2) | E ∈ PlanarAngleClass.EquivClasses 6 ∧ (PlanarAngleClass.classChirotopes E).ncard = 1}.ncard = 7344 ∧ {E : Set (Fin 6 → PlanarAngleClass.Pt2) | E ∈ PlanarAngleClass.EquivClasses 6 ∧ (PlanarAngleClass.classChirotopes E).ncard = 2}.ncard = 840 ∧ {E : Set (Fin 6 → PlanarAngleClass.Pt2) | E ∈ PlanarAngleClass.EquivClasses 6 ∧ (PlanarAngleClass.classChirotopes E).ncard = 3}.ncard = 720 ∧ {E : Set (Fin 6 → PlanarAngleClass.Pt2) | E ∈ PlanarAngleClass.EquivClasses 6 ∧ (PlanarAngleClass.classChirotopes E).ncard = 5}.ncard = 144 ∧ {E : Set (Fin 6 → PlanarAngleClass.Pt2) | E ∈ PlanarAngleClass.EquivClasses 6 ∧ 2 ≤ (PlanarAngleClass.classChirotopes E).ncard ∧ PlanarAngleClass.HasOneEdgeFlip E}.ncard = 1584 ∧ {E : Set (Fin 6 → PlanarAngleClass.Pt2) | E ∈ PlanarAngleClass.EquivClasses 6 ∧ 2 ≤ (PlanarAngleClass.classChirotopes E).ncard ∧ ¬PlanarAngleClass.HasOneEdgeFlip E}.ncard = 120 ∧ {E : Set (Fin 6 → PlanarAngleClass.Pt2) | E ∈ PlanarAngleClass.EquivClasses 6 ∧ 2 ≤ (PlanarAngleClass.classChirotopes E).ncard ∧ ¬PlanarAngleClass.HasOneEdgeFlip E} = PlanarAngleClass.symmOrbitClass PlanarAngleClass.E_pin ∧ (∀ E ∈ PlanarAngleClass.symmOrbitClass PlanarAngleClass.E_pin, (PlanarAngleClass.classChirotopes E).ncard = 2 ∧ ¬PlanarAngleClass.HasOneEdgeFlip E) ∧ ∀ E ∈ PlanarAngleClass.EquivClasses 6, (PlanarAngleClass.ClassConj1 E ↔ PlanarAngleClass.ClassConj2 E) ∧ (PlanarAngleClass.ClassConj2 E ↔ PlanarAngleClass.IsSingleChirotope E)",
+      "statement_sha256": "012d916555f41c37a745256cb3472a3c39093edd6ab16e8d5386116903750eb9"
+    },
+    {
+      "name": "PlanarAngleClass.theorem13_pinwheel_class",
+      "statement": "have χP := PlanarAngleClass.chirotopeOf PlanarAngleClass.P_pin_plus;\nhave χM := PlanarAngleClass.chirotopeOf PlanarAngleClass.P_pin_minus;\nhave A := {0, 5};\nhave B := {1, 2};\nhave C := {3, 4};\nPlanarAngleClass.IsConfig PlanarAngleClass.P_pin_plus ∧\n  PlanarAngleClass.IsConfig PlanarAngleClass.P_pin_minus ∧\n    PlanarAngleClass.P_pin_minus ∈ PlanarAngleClass.E_pin ∧\n      PlanarAngleClass.classChirotopes PlanarAngleClass.E_pin = {χP, χM} ∧\n        χP ≠ χM ∧\n          (∀ a ∈ A, ∀ b ∈ B, ∀ c ∈ C, χP a b c = 1 ∧ χM a b c = -1) ∧\n            (∀ (i j k : Fin 6), i < j → j < k → (χP i j k ≠ χM i j k ↔ i ∈ A ∧ j ∈ B ∧ k ∈ C ∨ i ∈ A ∧ j ∈ C ∧ k ∈ B ∨ i ∈ B ∧ j ∈ A ∧ k ∈ C ∨ i ∈ B ∧ j ∈ C ∧ k ∈ A ∨ i ∈ C ∧ j ∈ A ∧ k ∈ B ∨ i ∈ C ∧ j ∈ B ∧ k ∈ A)) ∧\n              ¬PlanarAngleClass.HasOneEdgeFlip PlanarAngleClass.E_pin ∧\n                PlanarAngleClass.hullSize PlanarAngleClass.P_pin_plus = 3 ∧\n                  (∀ (i : Fin 6), PlanarAngleClass.IsHullVertex PlanarAngleClass.P_pin_plus i ↔ i = 2 ∨ i = 3 ∨ i = 5) ∧\n                    PlanarAngleClass.hullSize PlanarAngleClass.P_pin_minus = 3 ∧\n                      (∀ (i : Fin 6), PlanarAngleClass.IsHullVertex PlanarAngleClass.P_pin_minus i ↔ i = 0 ∨ i = 1 ∨ i = 4) ∧\n                        ↑(PlanarAngleClass.classAffineHull PlanarAngleClass.E_pin) = {θ : PlanarAngleClass.Slot 6 → ℝ | PlanarAngleClass.eqMatrixPin.mulVec θ = PlanarAngleClass.eqRhsPin} ∧\n                          PlanarAngleClass.eqMatrixPin.rank = 34 ∧\n                            Module.finrank ℝ ↥(PlanarAngleClass.classTransSpace PlanarAngleClass.E_pin) = 26 ∧\n                              (have rotSet := {v : PlanarAngleClass.AngleVec 6 | ∃ χ ∈ {χP, χM}, ∃ (a : Fin 6) (b : Fin 6), a < b ∧ v = PlanarAngleClass.edgeRotVec χ a b};\n                                rotSet.ncard = 27 ∧ (∀ (a b : Fin 6), a < b → (PlanarAngleClass.edgeRotVec χP a b = PlanarAngleClass.edgeRotVec χM a b ↔ a = 0 ∧ b = 5 ∨ a = 1 ∧ b = 2 ∨ a = 3 ∧ b = 4)) ∧ Module.finrank ℝ ↥(Submodule.span ℝ rotSet) = 25 ∧ ∀ v ∈ rotSet, PlanarAngleClass.ellPin v = 0) ∧\n                                (∀ (P : Fin 6 → PlanarAngleClass.Pt2), PlanarAngleClass.IsConfig P → PlanarAngleClass.chirotopeOf P = χP → PlanarAngleClass.ellPin (PlanarAngleClass.angleVec P) = -(3 * Real.pi)) ∧\n                                  (∀ (P : Fin 6 → PlanarAngleClass.Pt2), PlanarAngleClass.IsConfig P → PlanarAngleClass.chirotopeOf P = χM → PlanarAngleClass.ellPin (PlanarAngleClass.angleVec P) = Real.pi) ∧\n                                    (∃ (astar : ℝ) (bstar : ℝ) (cstar : ℝ),\n                                        0 < astar ∧\n                                          0 < bstar ∧\n                                            0 < cstar ∧\n                                              15807105787 / 5000000000 ≤ astar ∧\n                                                astar ≤ 1264568463 / 400000000 ∧\n                                                  have d := fun (x y : Fin 6) => if x = 0 ∧ y = 5 ∨ x = 5 ∧ y = 0 then astar else if x = 1 ∧ y = 2 ∨ x = 2 ∧ y = 1 then bstar else if x = 3 ∧ y = 4 ∨ x = 4 ∧ y = 3 then cstar else PlanarAngleClass.dist2 (PlanarAngleClass.Delta_pin x) (PlanarAngleClass.Delta_pin y);\n                                                  PlanarAngleClass.IsLengthArray d ∧ (∀ (blk : Fin 4 → Fin 6), blk = ![0, 1, 2, 5] ∨ blk = ![1, 2, 3, 4] ∨ blk = ![0, 3, 4, 5] → ∃ (Q : Fin 4 → PlanarAngleClass.Pt2), PlanarAngleClass.IsConfig Q ∧ (∀ (i j k : Fin 4), PlanarAngleClass.chirotopeOf Q i j k = χP (blk i) (blk j) (blk k)) ∧ ∀ (i j : Fin 4), PlanarAngleClass.dist2 (Q i) (Q j) = d (blk i) (blk j)) ∧ PlanarAngleClass.angleVecOfLengths d ∈ ↑(PlanarAngleClass.classAffineHull PlanarAngleClass.E_pin) ∩ PlanarAngleClass.SineSet 6 ∧ PlanarAngleClass.cayleyMenger4 d 1 2 3 5 < 0 ∧ PlanarAngleClass.cayleyMenger4 d 0 1 2 3 < 0 ∧ ¬PlanarAngleClass.IsRealizable (PlanarAngleClass.angleVecOfLengths d)) ∧\n                                      (∀ (t : ℝ), 2 < t → PlanarAngleClass.IsLengthArray (PlanarAngleClass.d_pin t) ∧ PlanarAngleClass.angleVecOfLengths (PlanarAngleClass.d_pin t) ∈ ↑(PlanarAngleClass.classAffineHull PlanarAngleClass.E_pin) ∩ PlanarAngleClass.SineSet 6 ∧ ¬PlanarAngleClass.IsEuclideanUpToScale (PlanarAngleClass.d_pin t) ∧ ¬PlanarAngleClass.IsRealizable (PlanarAngleClass.angleVecOfLengths (PlanarAngleClass.d_pin t))) ∧\n                                        (∀ (t1 t2 : ℝ), 2 < t1 → 2 < t2 → PlanarAngleClass.angleVecOfLengths (PlanarAngleClass.d_pin t1) = PlanarAngleClass.angleVecOfLengths (PlanarAngleClass.d_pin t2) → t1 = t2) ∧\n                                          PlanarAngleClass.IsConfig PlanarAngleClass.D'_pin ∧\n                                            PlanarAngleClass.chirotopeOf PlanarAngleClass.D'_pin ≠ χP ∧\n                                              PlanarAngleClass.chirotopeOf PlanarAngleClass.D'_pin ≠ χM ∧\n                                                (∃ (i : Fin 6) (j : Fin 6) (k : Fin 6), PlanarAngleClass.chirotopeOf PlanarAngleClass.D'_pin i j k ≠ -χP i j k) ∧\n                                                  (∃ (i : Fin 6) (j : Fin 6) (k : Fin 6), PlanarAngleClass.chirotopeOf PlanarAngleClass.D'_pin i j k ≠ -χM i j k) ∧\n                                                    PlanarAngleClass.angleVec PlanarAngleClass.D'_pin ∈ ↑(PlanarAngleClass.classAffineHull PlanarAngleClass.E_pin) ∩ PlanarAngleClass.SineSet 6 ∧\n                                                      PlanarAngleClass.IsRealizable (PlanarAngleClass.angleVec PlanarAngleClass.D'_pin) ∧\n                                                        PlanarAngleClass.angleVec PlanarAngleClass.D'_pin ∉ PlanarAngleClass.angleImage PlanarAngleClass.E_pin ∧\n                                                          ∀ E' ∈ PlanarAngleClass.symmOrbitClass PlanarAngleClass.E_pin,\n                                                            ¬PlanarAngleClass.ClassConj1 E' ∧\n                                                              ¬PlanarAngleClass.ClassConj2 E' ∧\n                                                                ∃ (π : Equiv.Perm (Fin 6)) (refl : Bool),\n                                                                  have T := fun (Q : Fin 6 → PlanarAngleClass.Pt2) => if refl = true then PlanarAngleClass.reflectConfig (PlanarAngleClass.relabelConfig π Q) else PlanarAngleClass.relabelConfig π Q;\n                                                                  have P'P := T PlanarAngleClass.P_pin_plus;\n                                                                  have P'M := T PlanarAngleClass.P_pin_minus;\n                                                                  have χ'P := PlanarAngleClass.chirotopeOf P'P;\n                                                                  have χ'M := PlanarAngleClass.chirotopeOf P'M;\n                                                                  have permInvΘ := fun (θ : PlanarAngleClass.AngleVec 6) (s : PlanarAngleClass.Slot 6) => PlanarAngleClass.slotVal θ (π s.node) (π s.p1) (π s.p2);\n                                                                  have permD := fun (d : Fin 6 → Fin 6 → ℝ) (x y : Fin 6) => d ((Equiv.symm π) x) ((Equiv.symm π) y);\n                                                                  E' = PlanarAngleClass.equivClassOf P'P ∧ PlanarAngleClass.IsConfig P'P ∧ PlanarAngleClass.IsConfig P'M ∧ P'M ∈ E' ∧ ⋯",
+      "statement_sha256": "33381a6a3a182099bcf29c26551949e9eb1c74af59864d041c6c8a9a5f87b0fb",
+      "statement_typed": "have χP := PlanarAngleClass.chirotopeOf PlanarAngleClass.P_pin_plus;\nhave χM := PlanarAngleClass.chirotopeOf PlanarAngleClass.P_pin_minus;\nhave A := {0, 5};\nhave B := {1, 2};\nhave C := {3, 4};\nPlanarAngleClass.IsConfig PlanarAngleClass.P_pin_plus ∧\n  PlanarAngleClass.IsConfig PlanarAngleClass.P_pin_minus ∧\n    PlanarAngleClass.P_pin_minus ∈ PlanarAngleClass.E_pin ∧\n      PlanarAngleClass.classChirotopes PlanarAngleClass.E_pin = {χP, χM} ∧\n        χP ≠ χM ∧\n          (∀ a ∈ A, ∀ b ∈ B, ∀ c ∈ C, χP a b c = 1 ∧ χM a b c = -1) ∧\n            (∀ (i j k : Fin 6), i < j → j < k → (χP i j k ≠ χM i j k ↔ i ∈ A ∧ j ∈ B ∧ k ∈ C ∨ i ∈ A ∧ j ∈ C ∧ k ∈ B ∨ i ∈ B ∧ j ∈ A ∧ k ∈ C ∨ i ∈ B ∧ j ∈ C ∧ k ∈ A ∨ i ∈ C ∧ j ∈ A ∧ k ∈ B ∨ i ∈ C ∧ j ∈ B ∧ k ∈ A)) ∧\n              ¬PlanarAngleClass.HasOneEdgeFlip PlanarAngleClass.E_pin ∧\n                PlanarAngleClass.hullSize PlanarAngleClass.P_pin_plus = 3 ∧\n                  (∀ (i : Fin 6), PlanarAngleClass.IsHullVertex PlanarAngleClass.P_pin_plus i ↔ i = 2 ∨ i = 3 ∨ i = 5) ∧\n                    PlanarAngleClass.hullSize PlanarAngleClass.P_pin_minus = 3 ∧\n                      (∀ (i : Fin 6), PlanarAngleClass.IsHullVertex PlanarAngleClass.P_pin_minus i ↔ i = 0 ∨ i = 1 ∨ i = 4) ∧\n                        (↑(PlanarAngleClass.classAffineHull PlanarAngleClass.E_pin) : Set (PlanarAngleClass.AngleVec 6)) = {θ : PlanarAngleClass.Slot 6 → ℝ | PlanarAngleClass.eqMatrixPin.mulVec θ = PlanarAngleClass.eqRhsPin} ∧\n                          PlanarAngleClass.eqMatrixPin.rank = 34 ∧\n                            Module.finrank ℝ ↥(PlanarAngleClass.classTransSpace PlanarAngleClass.E_pin) = 26 ∧\n                              (have rotSet := {v : PlanarAngleClass.AngleVec 6 | ∃ χ ∈ {χP, χM}, ∃ (a : Fin 6) (b : Fin 6), a < b ∧ v = PlanarAngleClass.edgeRotVec χ a b};\n                                rotSet.ncard = 27 ∧ (∀ (a b : Fin 6), a < b → (PlanarAngleClass.edgeRotVec χP a b = PlanarAngleClass.edgeRotVec χM a b ↔ a = 0 ∧ b = 5 ∨ a = 1 ∧ b = 2 ∨ a = 3 ∧ b = 4)) ∧ Module.finrank ℝ ↥(Submodule.span ℝ rotSet) = 25 ∧ ∀ v ∈ rotSet, PlanarAngleClass.ellPin v = 0) ∧\n                                (∀ (P : Fin 6 → PlanarAngleClass.Pt2), PlanarAngleClass.IsConfig P → PlanarAngleClass.chirotopeOf P = χP → PlanarAngleClass.ellPin (PlanarAngleClass.angleVec P) = -(3 * Real.pi)) ∧\n                                  (∀ (P : Fin 6 → PlanarAngleClass.Pt2), PlanarAngleClass.IsConfig P → PlanarAngleClass.chirotopeOf P = χM → PlanarAngleClass.ellPin (PlanarAngleClass.angleVec P) = Real.pi) ∧\n                                    (∃ (astar : ℝ) (bstar : ℝ) (cstar : ℝ),\n                                        0 < astar ∧\n                                          0 < bstar ∧\n                                            0 < cstar ∧\n                                              15807105787 / 5000000000 ≤ astar ∧\n                                                astar ≤ 1264568463 / 400000000 ∧\n                                                  have d := fun (x y : Fin 6) => if x = 0 ∧ y = 5 ∨ x = 5 ∧ y = 0 then astar else if x = 1 ∧ y = 2 ∨ x = 2 ∧ y = 1 then bstar else if x = 3 ∧ y = 4 ∨ x = 4 ∧ y = 3 then cstar else PlanarAngleClass.dist2 (PlanarAngleClass.Delta_pin x) (PlanarAngleClass.Delta_pin y);\n                                                  PlanarAngleClass.IsLengthArray d ∧ (∀ (blk : Fin 4 → Fin 6), blk = ![0, 1, 2, 5] ∨ blk = ![1, 2, 3, 4] ∨ blk = ![0, 3, 4, 5] → ∃ (Q : Fin 4 → PlanarAngleClass.Pt2), PlanarAngleClass.IsConfig Q ∧ (∀ (i j k : Fin 4), PlanarAngleClass.chirotopeOf Q i j k = χP (blk i) (blk j) (blk k)) ∧ ∀ (i j : Fin 4), PlanarAngleClass.dist2 (Q i) (Q j) = d (blk i) (blk j)) ∧ PlanarAngleClass.angleVecOfLengths d ∈ (↑(PlanarAngleClass.classAffineHull PlanarAngleClass.E_pin) : Set (PlanarAngleClass.AngleVec 6)) ∩ PlanarAngleClass.SineSet 6 ∧ PlanarAngleClass.cayleyMenger4 d 1 2 3 5 < 0 ∧ PlanarAngleClass.cayleyMenger4 d 0 1 2 3 < 0 ∧ ¬PlanarAngleClass.IsRealizable (PlanarAngleClass.angleVecOfLengths d)) ∧\n                                      (∀ (t : ℝ), 2 < t → PlanarAngleClass.IsLengthArray (PlanarAngleClass.d_pin t) ∧ PlanarAngleClass.angleVecOfLengths (PlanarAngleClass.d_pin t) ∈ (↑(PlanarAngleClass.classAffineHull PlanarAngleClass.E_pin) : Set (PlanarAngleClass.AngleVec 6)) ∩ PlanarAngleClass.SineSet 6 ∧ ¬PlanarAngleClass.IsEuclideanUpToScale (PlanarAngleClass.d_pin t) ∧ ¬PlanarAngleClass.IsRealizable (PlanarAngleClass.angleVecOfLengths (PlanarAngleClass.d_pin t))) ∧\n                                        (∀ (t1 t2 : ℝ), 2 < t1 → 2 < t2 → PlanarAngleClass.angleVecOfLengths (PlanarAngleClass.d_pin t1) = PlanarAngleClass.angleVecOfLengths (PlanarAngleClass.d_pin t2) → t1 = t2) ∧\n                                          PlanarAngleClass.IsConfig PlanarAngleClass.D'_pin ∧\n                                            PlanarAngleClass.chirotopeOf PlanarAngleClass.D'_pin ≠ χP ∧\n                                              PlanarAngleClass.chirotopeOf PlanarAngleClass.D'_pin ≠ χM ∧\n                                                (∃ (i : Fin 6) (j : Fin 6) (k : Fin 6), PlanarAngleClass.chirotopeOf PlanarAngleClass.D'_pin i j k ≠ -χP i j k) ∧\n                                                  (∃ (i : Fin 6) (j : Fin 6) (k : Fin 6), PlanarAngleClass.chirotopeOf PlanarAngleClass.D'_pin i j k ≠ -χM i j k) ∧\n                                                    PlanarAngleClass.angleVec PlanarAngleClass.D'_pin ∈ (↑(PlanarAngleClass.classAffineHull PlanarAngleClass.E_pin) : Set (PlanarAngleClass.AngleVec 6)) ∩ PlanarAngleClass.SineSet 6 ∧\n                                                      PlanarAngleClass.IsRealizable (PlanarAngleClass.angleVec PlanarAngleClass.D'_pin) ∧\n                                                        PlanarAngleClass.angleVec PlanarAngleClass.D'_pin ∉ PlanarAngleClass.angleImage PlanarAngleClass.E_pin ∧\n                                                          ∀ E' ∈ PlanarAngleClass.symmOrbitClass PlanarAngleClass.E_pin,\n                                                            ¬PlanarAngleClass.ClassConj1 E' ∧\n                                                              ¬PlanarAngleClass.ClassConj2 E' ∧\n                                                                ∃ (π : Equiv.Perm (Fin 6)) (refl : Bool),\n                                                                  have T := fun (Q : Fin 6 → PlanarAngleClass.Pt2) => if refl = true then PlanarAngleClass.reflectConfig (PlanarAngleClass.relabelConfig π Q) else PlanarAngleClass.relabelConfig π Q;\n                                                                  have P'P := T PlanarAngleClass.P_pin_plus;\n                                                                  have P'M := T PlanarAngleClass.P_pin_minus;\n                                                                  have χ'P := PlanarAngleClass.chirotopeOf P'P;\n                                                                  have χ'M := PlanarAngleClass.chirotopeOf P'M;\n                                                                  have permInvΘ := fun (θ : PlanarAngleClass.AngleVec 6) (s : PlanarAngleClass.Slot 6) => PlanarAngleClass.slotVal θ ((π : Fin 6 → Fin 6) s.node) ((π : Fin 6 → Fin 6) s.p1) ((π : Fin 6 → Fin 6) s.p2);\n                                                                  have permD := fun (d : Fin 6 → Fin 6 → ℝ) (x y : Fin 6) => d ((Equiv.symm π : Fin 6 → Fin 6) x) ((Equiv.symm π : Fin 6 → Fin 6) y);\n                                                                  E' = PlanarAngleClass.equivClassOf P'P ∧ PlanarAngleClass.IsConfig P'P ∧ PlanarAngleClass.IsConfig P'M ∧ P'M ∈ E' ∧ ⋯"
+    },
+    {
+      "name": "PlanarAngleClass.theorem14_length_form",
+      "statement": "∀ {N : ℕ} (hN : 3 ≤ N),\n  (∀ (θ : PlanarAngleClass.AngleVec N), PlanarAngleClass.InOpenCube θ → (PlanarAngleClass.SatisfiesT θ ∧ θ ∈ PlanarAngleClass.SineSet N ↔ ∃ (d : Fin N → Fin N → ℝ), PlanarAngleClass.IsLengthArray d ∧ PlanarAngleClass.angleVecOfLengths d = θ)) ∧\n    (∀ (θ : PlanarAngleClass.AngleVec N),\n        PlanarAngleClass.InOpenCube θ →\n          PlanarAngleClass.SatisfiesT θ →\n            θ ∈ PlanarAngleClass.SineSet N →\n              have r := fun (i j k : Fin N) => Real.sin (PlanarAngleClass.slotVal θ k i j) / Real.sin (PlanarAngleClass.slotVal θ j i k);\n              have i0 := ⟨0, ⋯⟩;\n              have i1 := ⟨1, ⋯⟩;\n              have d0 := fun (j k : Fin N) => if j = k then 0 else if j = i0 then if k = i1 then 1 else r i0 k i1 else if k = i0 then if j = i1 then 1 else r i0 j i1 else (if j = i1 then 1 else r i0 j i1) * r j k i0;\n              PlanarAngleClass.IsLengthArray d0 ∧ PlanarAngleClass.angleVecOfLengths d0 = θ) ∧\n      (∀ (d1 d2 : Fin N → Fin N → ℝ), PlanarAngleClass.IsLengthArray d1 → PlanarAngleClass.IsLengthArray d2 → PlanarAngleClass.angleVecOfLengths d1 = PlanarAngleClass.angleVecOfLengths d2 → ∃ (lam : ℝ), 0 < lam ∧ ∀ (x y : Fin N), d2 x y = lam * d1 x y) ∧ (∀ (d : Fin N → Fin N → ℝ), PlanarAngleClass.IsLengthArray d → (PlanarAngleClass.IsRealizable (PlanarAngleClass.angleVecOfLengths d) ↔ PlanarAngleClass.IsPlanarUpToScale d)) ∧ (∀ (E : Set (Fin N → PlanarAngleClass.Pt2)), PlanarAngleClass.IsEquivClass E → ↑(PlanarAngleClass.classAffineHull E) ∩ PlanarAngleClass.SineSet N = {θ : PlanarAngleClass.AngleVec N | ∃ (d : Fin N → Fin N → ℝ), PlanarAngleClass.IsLengthArray d ∧ PlanarAngleClass.angleVecOfLengths d = θ ∧ θ ∈ ↑(PlanarAngleClass.classAffineHull E)} ∧ (PlanarAngleClass.ClassConj1 E ↔ ∀ (d : Fin N → Fin N → ℝ), PlanarAngleClass.IsLengthArray d → PlanarAngleClass.angleVecOfLengths d ∈ ↑(PlanarAngleClass.classAffineHull E) → PlanarAngleClass.IsPlanarUpToScale d)) ∧ ∀ (E : Set (Fin N → PlanarAngleClass.Pt2)), PlanarAngleClass.IsEquivClass E → ∀ (k : ℕ), 4 ≤ k → ∀ (emb : Fin k → Fin N), Function.Injective emb → ∀ (χ_S : Fin k → Fin k → Fin k → ℤ), (∀ P ∈ E, ∀ (a b c : Fin k), PlanarAngleClass.chirotopeOf P (emb a) (emb b) (emb c) = χ_S a b c) → ∀ (d : Fin N → Fin N → ℝ), PlanarAngleClass.IsLengthArray d → PlanarAngleClass.angleVecOfLengths d ∈ ↑(PlanarAngleClass.classAffineHull E) → ∃ (Q : Fin k → PlanarAngleClass.Pt2), PlanarAngleClass.IsConfig Q ∧ PlanarAngleClass.chirotopeOf Q = χ_S ∧ ∀ (a b : Fin k), PlanarAngleClass.dist2 (Q a) (Q b) = d (emb a) (emb b)",
+      "statement_sha256": "bd00bb418b9c61a2226f7e29ccfec6af4d0121bdadef3375281c986aef89063c",
+      "statement_typed": "∀ {N : ℕ} (hN : 3 ≤ N),\n  (∀ (θ : PlanarAngleClass.AngleVec N), PlanarAngleClass.InOpenCube θ → (PlanarAngleClass.SatisfiesT θ ∧ θ ∈ PlanarAngleClass.SineSet N ↔ ∃ (d : Fin N → Fin N → ℝ), PlanarAngleClass.IsLengthArray d ∧ PlanarAngleClass.angleVecOfLengths d = θ)) ∧\n    (∀ (θ : PlanarAngleClass.AngleVec N),\n        PlanarAngleClass.InOpenCube θ →\n          PlanarAngleClass.SatisfiesT θ →\n            θ ∈ PlanarAngleClass.SineSet N →\n              have r := fun (i j k : Fin N) => Real.sin (PlanarAngleClass.slotVal θ k i j) / Real.sin (PlanarAngleClass.slotVal θ j i k);\n              have i0 := ⟨0, ⋯⟩;\n              have i1 := ⟨1, ⋯⟩;\n              have d0 := fun (j k : Fin N) => if j = k then 0 else if j = i0 then if k = i1 then 1 else r i0 k i1 else if k = i0 then if j = i1 then 1 else r i0 j i1 else (if j = i1 then 1 else r i0 j i1) * r j k i0;\n              PlanarAngleClass.IsLengthArray d0 ∧ PlanarAngleClass.angleVecOfLengths d0 = θ) ∧\n      (∀ (d1 d2 : Fin N → Fin N → ℝ), PlanarAngleClass.IsLengthArray d1 → PlanarAngleClass.IsLengthArray d2 → PlanarAngleClass.angleVecOfLengths d1 = PlanarAngleClass.angleVecOfLengths d2 → ∃ (lam : ℝ), 0 < lam ∧ ∀ (x y : Fin N), d2 x y = lam * d1 x y) ∧ (∀ (d : Fin N → Fin N → ℝ), PlanarAngleClass.IsLengthArray d → (PlanarAngleClass.IsRealizable (PlanarAngleClass.angleVecOfLengths d) ↔ PlanarAngleClass.IsPlanarUpToScale d)) ∧ (∀ (E : Set (Fin N → PlanarAngleClass.Pt2)), PlanarAngleClass.IsEquivClass E → (↑(PlanarAngleClass.classAffineHull E) : Set (PlanarAngleClass.AngleVec N)) ∩ PlanarAngleClass.SineSet N = {θ : PlanarAngleClass.AngleVec N | ∃ (d : Fin N → Fin N → ℝ), PlanarAngleClass.IsLengthArray d ∧ PlanarAngleClass.angleVecOfLengths d = θ ∧ θ ∈ (↑(PlanarAngleClass.classAffineHull E) : Set (PlanarAngleClass.AngleVec N))} ∧ (PlanarAngleClass.ClassConj1 E ↔ ∀ (d : Fin N → Fin N → ℝ), PlanarAngleClass.IsLengthArray d → PlanarAngleClass.angleVecOfLengths d ∈ (↑(PlanarAngleClass.classAffineHull E) : Set (PlanarAngleClass.AngleVec N)) → PlanarAngleClass.IsPlanarUpToScale d)) ∧ ∀ (E : Set (Fin N → PlanarAngleClass.Pt2)), PlanarAngleClass.IsEquivClass E → ∀ (k : ℕ), 4 ≤ k → ∀ (emb : Fin k → Fin N), Function.Injective emb → ∀ (χ_S : Fin k → Fin k → Fin k → ℤ), (∀ P ∈ E, ∀ (a b c : Fin k), PlanarAngleClass.chirotopeOf P (emb a) (emb b) (emb c) = χ_S a b c) → ∀ (d : Fin N → Fin N → ℝ), PlanarAngleClass.IsLengthArray d → PlanarAngleClass.angleVecOfLengths d ∈ (↑(PlanarAngleClass.classAffineHull E) : Set (PlanarAngleClass.AngleVec N)) → ∃ (Q : Fin k → PlanarAngleClass.Pt2), PlanarAngleClass.IsConfig Q ∧ PlanarAngleClass.chirotopeOf Q = χ_S ∧ ∀ (a b : Fin k), PlanarAngleClass.dist2 (Q a) (Q b) = d (emb a) (emb b)"
+    },
+    {
+      "name": "PlanarAngleClass.theorem1_prime_fixed_sign",
+      "statement": "∀ {N : ℕ} (hN : 4 ≤ N) (χ : Fin N → Fin N → Fin N → ℤ), PlanarAngleClass.IsAltSign χ → (∀ (θ : PlanarAngleClass.AngleVec N), PlanarAngleClass.InOpenCube θ → PlanarAngleClass.SatisfiesS χ θ → PlanarAngleClass.SatisfiesT θ → PlanarAngleClass.SatisfiesHubSine hN θ → ∃ (P : Fin N → PlanarAngleClass.Pt2), PlanarAngleClass.IsConfig P ∧ PlanarAngleClass.chirotopeOf P = χ ∧ PlanarAngleClass.angleVec P = θ) ∧ (∀ (P : Fin N → PlanarAngleClass.Pt2), PlanarAngleClass.IsConfig P → PlanarAngleClass.chirotopeOf P = χ → (∀ (Q : Fin N → PlanarAngleClass.Pt2), PlanarAngleClass.IsConfig Q ∧ PlanarAngleClass.angleVec Q = PlanarAngleClass.angleVec P ↔ PlanarAngleClass.IsSimilar P Q) ∧ (∀ (Q : Fin N → PlanarAngleClass.Pt2), PlanarAngleClass.IsOrientPresSim P Q → PlanarAngleClass.chirotopeOf Q = χ ∧ Q ∈ PlanarAngleClass.equivClassOf P) ∧ ∀ (Q : Fin N → PlanarAngleClass.Pt2), PlanarAngleClass.IsOrientRevSim P Q → (∀ (i j k : Fin N), PlanarAngleClass.chirotopeOf Q i j k = -χ i j k) ∧ Q ∉ PlanarAngleClass.equivClassOf P) ∧ ∀ (E : Set (Fin N → PlanarAngleClass.Pt2)), PlanarAngleClass.IsEquivClass E → ¬PlanarAngleClass.IsSingleChirotope E → ∀ P ∈ E, ∀ P' ∈ E, PlanarAngleClass.chirotopeOf P = χ → PlanarAngleClass.chirotopeOf P' ≠ χ → ¬PlanarAngleClass.SatisfiesS χ (PlanarAngleClass.angleVec P')",
+      "statement_sha256": "de1bc22956e8ff34ff9efb2fe226359d9be37ed7040433fb0c64e77bba0f50ab"
+    },
+    {
+      "name": "PlanarAngleClass.theorem1_single_chirotope",
+      "statement": "∀ {N : ℕ} (hN : 4 ≤ N) (E : Set (Fin N → PlanarAngleClass.Pt2)), PlanarAngleClass.IsEquivClass E → PlanarAngleClass.IsSingleChirotope E → ∀ (χ : Fin N → Fin N → Fin N → ℤ), (∀ P ∈ E, PlanarAngleClass.chirotopeOf P = χ) → (PlanarAngleClass.ClassConj2 E ∧ PlanarAngleClass.ClassConj1 E) ∧ (∀ θ ∈ ↑(PlanarAngleClass.classAffineHull E), PlanarAngleClass.SatisfiesS χ θ ∧ PlanarAngleClass.SatisfiesT θ) ∧ (∀ (θ : PlanarAngleClass.AngleVec N), PlanarAngleClass.InOpenCube θ → PlanarAngleClass.SatisfiesS χ θ → PlanarAngleClass.SatisfiesT θ → PlanarAngleClass.SatisfiesHubSine hN θ → ∃ P ∈ E, PlanarAngleClass.chirotopeOf P = χ ∧ PlanarAngleClass.angleVec P = θ) ∧ ∀ P ∈ E, ∀ (Q : Fin N → PlanarAngleClass.Pt2), (PlanarAngleClass.IsConfig Q ∧ PlanarAngleClass.angleVec Q = PlanarAngleClass.angleVec P ↔ PlanarAngleClass.IsSimilar P Q) ∧ (Q ∈ E ∧ PlanarAngleClass.angleVec Q = PlanarAngleClass.angleVec P ↔ PlanarAngleClass.IsOrientPresSim P Q)",
+      "statement_sha256": "2789a80a724816ca4c4e3a6ca44b2b9f7e871a7fc861e666761752135f9ee6fb",
+      "statement_typed": "∀ {N : ℕ} (hN : 4 ≤ N) (E : Set (Fin N → PlanarAngleClass.Pt2)), PlanarAngleClass.IsEquivClass E → PlanarAngleClass.IsSingleChirotope E → ∀ (χ : Fin N → Fin N → Fin N → ℤ), (∀ P ∈ E, PlanarAngleClass.chirotopeOf P = χ) → (PlanarAngleClass.ClassConj2 E ∧ PlanarAngleClass.ClassConj1 E) ∧ (∀ θ ∈ (↑(PlanarAngleClass.classAffineHull E) : Set (PlanarAngleClass.AngleVec N)), PlanarAngleClass.SatisfiesS χ θ ∧ PlanarAngleClass.SatisfiesT θ) ∧ (∀ (θ : PlanarAngleClass.AngleVec N), PlanarAngleClass.InOpenCube θ → PlanarAngleClass.SatisfiesS χ θ → PlanarAngleClass.SatisfiesT θ → PlanarAngleClass.SatisfiesHubSine hN θ → ∃ P ∈ E, PlanarAngleClass.chirotopeOf P = χ ∧ PlanarAngleClass.angleVec P = θ) ∧ ∀ P ∈ E, ∀ (Q : Fin N → PlanarAngleClass.Pt2), (PlanarAngleClass.IsConfig Q ∧ PlanarAngleClass.angleVec Q = PlanarAngleClass.angleVec P ↔ PlanarAngleClass.IsSimilar P Q) ∧ (Q ∈ E ∧ PlanarAngleClass.angleVec Q = PlanarAngleClass.angleVec P ↔ PlanarAngleClass.IsOrientPresSim P Q)"
+    },
+    {
+      "name": "PlanarAngleClass.theorem4_classification_N4",
+      "statement": "have Cplus := PlanarAngleClass.equivClassOf PlanarAngleClass.P4_plus;\nhave Cminus := PlanarAngleClass.reflectClass Cplus;\n(PlanarAngleClass.RealizableChirotopes 4).ncard = 14 ∧ (PlanarAngleClass.EquivClasses 4).ncard = 8 ∧ PlanarAngleClass.IsConfig PlanarAngleClass.P4_plus ∧ Cplus ∈ PlanarAngleClass.EquivClasses 4 ∧ Cminus ∈ PlanarAngleClass.EquivClasses 4 ∧ Cplus ≠ Cminus ∧ (∀ E ∈ PlanarAngleClass.EquivClasses 4, E ≠ Cplus ∧ E ≠ Cminus ↔ PlanarAngleClass.IsSingleChirotope E ∧ ∀ P ∈ E, PlanarAngleClass.hullSize P = 4) ∧ (PlanarAngleClass.EquivClasses 4 \\ {Cplus, Cminus}).ncard = 6 ∧ (∀ E ∈ PlanarAngleClass.EquivClasses 4, E ≠ Cplus → E ≠ Cminus → PlanarAngleClass.ClassConj1 E ∧ PlanarAngleClass.ClassConj2 E) ∧ PlanarAngleClass.IsSpatialWitness PlanarAngleClass.regTet ∧ (PlanarAngleClass.angleVec3 PlanarAngleClass.regTet = fun (x : PlanarAngleClass.Slot 4) => Real.pi / 3) ∧ ∀ E ∈ {Cplus, Cminus}, (PlanarAngleClass.classChirotopes E).ncard = 4 ∧ (∀ P ∈ E, PlanarAngleClass.hullSize P = 3) ∧ ↑(PlanarAngleClass.classAffineHull E) = {θ : PlanarAngleClass.AngleVec 4 | PlanarAngleClass.SatisfiesT θ} ∧ Module.finrank ℝ ↥(PlanarAngleClass.classTransSpace E) = 8 ∧ PlanarAngleClass.classTransSpace E = Submodule.span ℝ {v : PlanarAngleClass.AngleVec 4 | ∃ χ ∈ PlanarAngleClass.classChirotopes E, ∃ (a : Fin 4) (b : Fin 4), a ≠ b ∧ v = PlanarAngleClass.edgeRotVec χ a b} ∧ (∀ (X : Fin 4 → PlanarAngleClass.Pt3), PlanarAngleClass.IsSpatialWitness X → PlanarAngleClass.angleVec3 X ∈ ↑(PlanarAngleClass.classAffineHull E) ∩ PlanarAngleClass.SineSet 4 ∧ ¬PlanarAngleClass.IsRealizable (PlanarAngleClass.angleVec3 X)) ∧ (∃ (Q1 : Fin 4 → PlanarAngleClass.Pt2) (Q2 : Fin 4 → PlanarAngleClass.Pt2) (Q3 : Fin 4 → PlanarAngleClass.Pt2) (Q4 : Fin 4 → PlanarAngleClass.Pt2), Q1 ∈ E ∧ Q2 ∈ E ∧ Q3 ∈ E ∧ Q4 ∈ E ∧ (fun (x : PlanarAngleClass.Slot 4) => Real.pi / 3) = (1 / 4) • (PlanarAngleClass.angleVec Q1 + PlanarAngleClass.angleVec Q2 + PlanarAngleClass.angleVec Q3 + PlanarAngleClass.angleVec Q4)) ∧ ¬PlanarAngleClass.ClassConj1 E ∧ ¬PlanarAngleClass.ClassConj2 E",
+      "statement_sha256": "a47c0b9e467500ca55c83b453514c0d88118035360cea18c3f74a544362359c7",
+      "statement_typed": "have Cplus := PlanarAngleClass.equivClassOf PlanarAngleClass.P4_plus;\nhave Cminus := PlanarAngleClass.reflectClass Cplus;\n(PlanarAngleClass.RealizableChirotopes 4).ncard = 14 ∧ (PlanarAngleClass.EquivClasses 4).ncard = 8 ∧ PlanarAngleClass.IsConfig PlanarAngleClass.P4_plus ∧ Cplus ∈ PlanarAngleClass.EquivClasses 4 ∧ Cminus ∈ PlanarAngleClass.EquivClasses 4 ∧ Cplus ≠ Cminus ∧ (∀ E ∈ PlanarAngleClass.EquivClasses 4, E ≠ Cplus ∧ E ≠ Cminus ↔ PlanarAngleClass.IsSingleChirotope E ∧ ∀ P ∈ E, PlanarAngleClass.hullSize P = 4) ∧ (PlanarAngleClass.EquivClasses 4 \\ {Cplus, Cminus}).ncard = 6 ∧ (∀ E ∈ PlanarAngleClass.EquivClasses 4, E ≠ Cplus → E ≠ Cminus → PlanarAngleClass.ClassConj1 E ∧ PlanarAngleClass.ClassConj2 E) ∧ PlanarAngleClass.IsSpatialWitness PlanarAngleClass.regTet ∧ (PlanarAngleClass.angleVec3 PlanarAngleClass.regTet = fun (x : PlanarAngleClass.Slot 4) => Real.pi / 3) ∧ ∀ E ∈ {Cplus, Cminus}, (PlanarAngleClass.classChirotopes E).ncard = 4 ∧ (∀ P ∈ E, PlanarAngleClass.hullSize P = 3) ∧ (↑(PlanarAngleClass.classAffineHull E) : Set (PlanarAngleClass.AngleVec 4)) = {θ : PlanarAngleClass.AngleVec 4 | PlanarAngleClass.SatisfiesT θ} ∧ Module.finrank ℝ ↥(PlanarAngleClass.classTransSpace E) = 8 ∧ PlanarAngleClass.classTransSpace E = Submodule.span ℝ {v : PlanarAngleClass.AngleVec 4 | ∃ χ ∈ PlanarAngleClass.classChirotopes E, ∃ (a : Fin 4) (b : Fin 4), a ≠ b ∧ v = PlanarAngleClass.edgeRotVec χ a b} ∧ (∀ (X : Fin 4 → PlanarAngleClass.Pt3), PlanarAngleClass.IsSpatialWitness X → PlanarAngleClass.angleVec3 X ∈ (↑(PlanarAngleClass.classAffineHull E) : Set (PlanarAngleClass.AngleVec 4)) ∩ PlanarAngleClass.SineSet 4 ∧ ¬PlanarAngleClass.IsRealizable (PlanarAngleClass.angleVec3 X)) ∧ (∃ (Q1 : Fin 4 → PlanarAngleClass.Pt2) (Q2 : Fin 4 → PlanarAngleClass.Pt2) (Q3 : Fin 4 → PlanarAngleClass.Pt2) (Q4 : Fin 4 → PlanarAngleClass.Pt2), Q1 ∈ E ∧ Q2 ∈ E ∧ Q3 ∈ E ∧ Q4 ∈ E ∧ (fun (x : PlanarAngleClass.Slot 4) => Real.pi / 3) = (1 / 4) • (PlanarAngleClass.angleVec Q1 + PlanarAngleClass.angleVec Q2 + PlanarAngleClass.angleVec Q3 + PlanarAngleClass.angleVec Q4)) ∧ ¬PlanarAngleClass.ClassConj1 E ∧ ¬PlanarAngleClass.ClassConj2 E"
+    },
+    {
+      "name": "PlanarAngleClass.theorem5_classification_N5",
+      "statement": "(PlanarAngleClass.RealizableChirotopes 5).ncard = 264 ∧\n  (PlanarAngleClass.EquivClasses 5).ncard = 174 ∧\n    {E : Set (Fin 5 → PlanarAngleClass.Pt2) | E ∈ PlanarAngleClass.EquivClasses 5 ∧ PlanarAngleClass.IsSingleChirotope E}.ncard = 144 ∧\n      {E : Set (Fin 5 → PlanarAngleClass.Pt2) | E ∈ PlanarAngleClass.EquivClasses 5 ∧ PlanarAngleClass.IsSingleChirotope E ∧ ∀ P ∈ E, PlanarAngleClass.hullSize P = 4}.ncard = 120 ∧\n        {E : Set (Fin 5 → PlanarAngleClass.Pt2) | E ∈ PlanarAngleClass.EquivClasses 5 ∧ PlanarAngleClass.IsSingleChirotope E ∧ ∀ P ∈ E, PlanarAngleClass.hullSize P = 5}.ncard = 24 ∧\n          {E : Set (Fin 5 → PlanarAngleClass.Pt2) | E ∈ PlanarAngleClass.EquivClasses 5 ∧ ¬PlanarAngleClass.IsSingleChirotope E}.ncard = 30 ∧\n            PlanarAngleClass.IsConfig PlanarAngleClass.P5_rep ∧\n              {E : Set (Fin 5 → PlanarAngleClass.Pt2) | E ∈ PlanarAngleClass.EquivClasses 5 ∧ ¬PlanarAngleClass.IsSingleChirotope E} = {E : Set (Fin 5 → PlanarAngleClass.Pt2) | ∃ (π : Equiv.Perm (Fin 5)), E = PlanarAngleClass.relabelClass π (PlanarAngleClass.equivClassOf PlanarAngleClass.P5_rep)} ∧\n                (∀ E ∈ PlanarAngleClass.EquivClasses 5,\n                    ¬PlanarAngleClass.IsSingleChirotope E →\n                      (PlanarAngleClass.classChirotopes E).ncard = 4 ∧\n                        (∀ P ∈ E, PlanarAngleClass.hullSize P = 3) ∧\n                          (∃! m : Fin 5, ∃ (χ_B : Fin 5 → Fin 5 → Fin 5 → ℤ), (∃ P ∈ E, ∀ (i j k : Fin 5), i ≠ m → j ≠ m → k ≠ m → χ_B i j k = PlanarAngleClass.chirotopeOf P i j k) ∧ (∀ P ∈ E, ∀ (i j k : Fin 5), i ≠ m → j ≠ m → k ≠ m → PlanarAngleClass.chirotopeOf P i j k = χ_B i j k) ∧ (∀ (i j : Fin 5), i ≠ m → j ≠ m → i ≠ j → (∃ P ∈ E, PlanarAngleClass.chirotopeOf P m i j = 1) ∧ ∃ Q ∈ E, PlanarAngleClass.chirotopeOf Q m i j = -1) ∧ (∀ P ∈ E, (PlanarAngleClass.hullSize fun (r : Fin 4) => P (if ↑r < ↑m then ⟨↑r, ⋯⟩ else ⟨↑r + 1, ⋯⟩)) = 4) ∧ ↑(PlanarAngleClass.classAffineHull E) = PlanarAngleClass.W_class5 m χ_B ∧ (PlanarAngleClass.eqMatrix5 m χ_B).rank = 13 ∧ Module.finrank ℝ ↥(PlanarAngleClass.classTransSpace E) = 17 ∧ PlanarAngleClass.classTransSpace E = Submodule.span ℝ {v : PlanarAngleClass.AngleVec 5 | ∃ χ ∈ PlanarAngleClass.classChirotopes E, ∃ (a : Fin 5) (b : Fin 5), a ≠ b ∧ v = PlanarAngleClass.edgeRotVec χ a b}) ∧\n                            (∃ (π : Equiv.Perm (Fin 5)),\n                                E = PlanarAngleClass.relabelClass π (PlanarAngleClass.equivClassOf PlanarAngleClass.P5_rep) ∧\n                                  have X := fun (i : Fin 5) => PlanarAngleClass.squarePyramid5 ((Equiv.symm π) i);\n                                  PlanarAngleClass.IsSpatialWitness X ∧ PlanarAngleClass.angleVec3 X ∈ ↑(PlanarAngleClass.classAffineHull E) ∩ PlanarAngleClass.SineSet 5 ∧ ¬PlanarAngleClass.IsRealizable (PlanarAngleClass.angleVec3 X) ∧ {s : PlanarAngleClass.Slot 5 | PlanarAngleClass.angleVec3 X s = Real.pi / 2}.card = 6 ∧ {s : PlanarAngleClass.Slot 5 | PlanarAngleClass.angleVec3 X s = Real.pi / 4}.card = 12 ∧ {s : PlanarAngleClass.Slot 5 | PlanarAngleClass.angleVec3 X s = Real.pi / 3}.card = 12) ∧\n                              (fun (x : PlanarAngleClass.Slot 5) => Real.pi / 3) ∉ ↑(PlanarAngleClass.classAffineHull E)) ∧\n                  (∀ (m : Fin 5) (χ_B : Fin 4 → Fin 4 → Fin 4 → ℤ),\n                      (∃ (Q : Fin 4 → PlanarAngleClass.Pt2), PlanarAngleClass.IsConfig Q ∧ PlanarAngleClass.hullSize Q = 4 ∧ PlanarAngleClass.chirotopeOf Q = χ_B) →\n                        ∃! E : Set (Fin 5 → PlanarAngleClass.Pt2),\n                          E ∈ PlanarAngleClass.EquivClasses 5 ∧\n                            ¬PlanarAngleClass.IsSingleChirotope E ∧\n                              ∀ P ∈ E,\n                                ∀ (i j k : Fin 4),\n                                  have emb := fun (r : Fin 4) => if ↑r < ↑m then ⟨↑r, ⋯⟩ else ⟨↑r + 1, ⋯⟩;\n                                  PlanarAngleClass.chirotopeOf P (emb i) (emb j) (emb k) = χ_B i j k) ∧\n                    ∀ E ∈ PlanarAngleClass.EquivClasses 5, (PlanarAngleClass.ClassConj1 E ↔ PlanarAngleClass.ClassConj2 E) ∧ (PlanarAngleClass.ClassConj2 E ↔ PlanarAngleClass.IsSingleChirotope E) ∧ (PlanarAngleClass.IsSingleChirotope E ↔ ∀ P ∈ E, 4 ≤ PlanarAngleClass.hullSize P)",
+      "statement_sha256": "cc849759e30721d07a0195a0008a63844badef21d9bd5a8ee1818d98f10175f7",
+      "statement_typed": "(PlanarAngleClass.RealizableChirotopes 5).ncard = 264 ∧\n  (PlanarAngleClass.EquivClasses 5).ncard = 174 ∧\n    {E : Set (Fin 5 → PlanarAngleClass.Pt2) | E ∈ PlanarAngleClass.EquivClasses 5 ∧ PlanarAngleClass.IsSingleChirotope E}.ncard = 144 ∧\n      {E : Set (Fin 5 → PlanarAngleClass.Pt2) | E ∈ PlanarAngleClass.EquivClasses 5 ∧ PlanarAngleClass.IsSingleChirotope E ∧ ∀ P ∈ E, PlanarAngleClass.hullSize P = 4}.ncard = 120 ∧\n        {E : Set (Fin 5 → PlanarAngleClass.Pt2) | E ∈ PlanarAngleClass.EquivClasses 5 ∧ PlanarAngleClass.IsSingleChirotope E ∧ ∀ P ∈ E, PlanarAngleClass.hullSize P = 5}.ncard = 24 ∧\n          {E : Set (Fin 5 → PlanarAngleClass.Pt2) | E ∈ PlanarAngleClass.EquivClasses 5 ∧ ¬PlanarAngleClass.IsSingleChirotope E}.ncard = 30 ∧\n            PlanarAngleClass.IsConfig PlanarAngleClass.P5_rep ∧\n              {E : Set (Fin 5 → PlanarAngleClass.Pt2) | E ∈ PlanarAngleClass.EquivClasses 5 ∧ ¬PlanarAngleClass.IsSingleChirotope E} = {E : Set (Fin 5 → PlanarAngleClass.Pt2) | ∃ (π : Equiv.Perm (Fin 5)), E = PlanarAngleClass.relabelClass π (PlanarAngleClass.equivClassOf PlanarAngleClass.P5_rep)} ∧\n                (∀ E ∈ PlanarAngleClass.EquivClasses 5,\n                    ¬PlanarAngleClass.IsSingleChirotope E →\n                      (PlanarAngleClass.classChirotopes E).ncard = 4 ∧\n                        (∀ P ∈ E, PlanarAngleClass.hullSize P = 3) ∧\n                          (∃! m : Fin 5, ∃ (χ_B : Fin 5 → Fin 5 → Fin 5 → ℤ), (∃ P ∈ E, ∀ (i j k : Fin 5), i ≠ m → j ≠ m → k ≠ m → χ_B i j k = PlanarAngleClass.chirotopeOf P i j k) ∧ (∀ P ∈ E, ∀ (i j k : Fin 5), i ≠ m → j ≠ m → k ≠ m → PlanarAngleClass.chirotopeOf P i j k = χ_B i j k) ∧ (∀ (i j : Fin 5), i ≠ m → j ≠ m → i ≠ j → (∃ P ∈ E, PlanarAngleClass.chirotopeOf P m i j = 1) ∧ ∃ Q ∈ E, PlanarAngleClass.chirotopeOf Q m i j = -1) ∧ (∀ P ∈ E, (PlanarAngleClass.hullSize fun (r : Fin 4) => P (if (↑r : ℕ) < (↑m : ℕ) then ⟨(↑r : ℕ), ⋯⟩ else ⟨(↑r : ℕ) + 1, ⋯⟩)) = 4) ∧ (↑(PlanarAngleClass.classAffineHull E) : Set (PlanarAngleClass.AngleVec 5)) = PlanarAngleClass.W_class5 m χ_B ∧ (PlanarAngleClass.eqMatrix5 m χ_B).rank = 13 ∧ Module.finrank ℝ ↥(PlanarAngleClass.classTransSpace E) = 17 ∧ PlanarAngleClass.classTransSpace E = Submodule.span ℝ {v : PlanarAngleClass.AngleVec 5 | ∃ χ ∈ PlanarAngleClass.classChirotopes E, ∃ (a : Fin 5) (b : Fin 5), a ≠ b ∧ v = PlanarAngleClass.edgeRotVec χ a b}) ∧\n                            (∃ (π : Equiv.Perm (Fin 5)),\n                                E = PlanarAngleClass.relabelClass π (PlanarAngleClass.equivClassOf PlanarAngleClass.P5_rep) ∧\n                                  have X := fun (i : Fin 5) => PlanarAngleClass.squarePyramid5 ((Equiv.symm π : Fin 5 → Fin 5) i);\n                                  PlanarAngleClass.IsSpatialWitness X ∧ PlanarAngleClass.angleVec3 X ∈ (↑(PlanarAngleClass.classAffineHull E) : Set (PlanarAngleClass.AngleVec 5)) ∩ PlanarAngleClass.SineSet 5 ∧ ¬PlanarAngleClass.IsRealizable (PlanarAngleClass.angleVec3 X) ∧ {s : PlanarAngleClass.Slot 5 | PlanarAngleClass.angleVec3 X s = Real.pi / 2}.card = 6 ∧ {s : PlanarAngleClass.Slot 5 | PlanarAngleClass.angleVec3 X s = Real.pi / 4}.card = 12 ∧ {s : PlanarAngleClass.Slot 5 | PlanarAngleClass.angleVec3 X s = Real.pi / 3}.card = 12) ∧\n                              (fun (x : PlanarAngleClass.Slot 5) => Real.pi / 3) ∉ (↑(PlanarAngleClass.classAffineHull E) : Set (PlanarAngleClass.AngleVec 5))) ∧\n                  (∀ (m : Fin 5) (χ_B : Fin 4 → Fin 4 → Fin 4 → ℤ),\n                      (∃ (Q : Fin 4 → PlanarAngleClass.Pt2), PlanarAngleClass.IsConfig Q ∧ PlanarAngleClass.hullSize Q = 4 ∧ PlanarAngleClass.chirotopeOf Q = χ_B) →\n                        ∃! E : Set (Fin 5 → PlanarAngleClass.Pt2),\n                          E ∈ PlanarAngleClass.EquivClasses 5 ∧\n                            ¬PlanarAngleClass.IsSingleChirotope E ∧\n                              ∀ P ∈ E,\n                                ∀ (i j k : Fin 4),\n                                  have emb := fun (r : Fin 4) => if (↑r : ℕ) < (↑m : ℕ) then ⟨(↑r : ℕ), ⋯⟩ else ⟨(↑r : ℕ) + 1, ⋯⟩;\n                                  PlanarAngleClass.chirotopeOf P (emb i) (emb j) (emb k) = χ_B i j k) ∧\n                    ∀ E ∈ PlanarAngleClass.EquivClasses 5, (PlanarAngleClass.ClassConj1 E ↔ PlanarAngleClass.ClassConj2 E) ∧ (PlanarAngleClass.ClassConj2 E ↔ PlanarAngleClass.IsSingleChirotope E) ∧ (PlanarAngleClass.IsSingleChirotope E ↔ ∀ P ∈ E, 4 ≤ PlanarAngleClass.hullSize P)"
+    },
+    {
+      "name": "PlanarAngleClass.theorem6_hull_ge_four",
+      "statement": "∀ {N : ℕ} (hN : 4 ≤ N) (E : Set (Fin N → PlanarAngleClass.Pt2)), PlanarAngleClass.IsEquivClass E → ((∃ P ∈ E, 4 ≤ PlanarAngleClass.hullSize P) → PlanarAngleClass.IsSingleChirotope E ∧ (∀ P ∈ E, ∀ Q ∈ E, PlanarAngleClass.hullSize P = PlanarAngleClass.hullSize Q) ∧ PlanarAngleClass.ClassConj1 E ∧ PlanarAngleClass.ClassConj2 E ∧ ∀ P ∈ E, ∀ (θ : PlanarAngleClass.AngleVec N), PlanarAngleClass.InOpenCube θ → PlanarAngleClass.SatisfiesS (PlanarAngleClass.chirotopeOf P) θ → PlanarAngleClass.SatisfiesT θ → PlanarAngleClass.SatisfiesHubSine hN θ → ∃ Q ∈ E, PlanarAngleClass.chirotopeOf Q = PlanarAngleClass.chirotopeOf P ∧ PlanarAngleClass.angleVec Q = θ) ∧ (¬PlanarAngleClass.ClassConj1 E → ∀ P ∈ E, PlanarAngleClass.hullSize P = 3)",
+      "statement_sha256": "2b0a8317d0207889833c9ee412754220281ad08b47a6b6c7121e4d30fc52e62a"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ"
+      ],
+      "name": "PlanarAngleClass.theorem9_one_edge_flip",
+      "statement": "∀ {N : ℕ},\n  4 ≤ N →\n    ∀ (E : Set (Fin N → PlanarAngleClass.Pt2)),\n      PlanarAngleClass.IsEquivClass E →\n        ∀ (P P' : Fin N → PlanarAngleClass.Pt2),\n          P ∈ E →\n            P' ∈ E →\n              ∀ (u v : Fin N),\n                PlanarAngleClass.DiffersByEdgeFlip (PlanarAngleClass.chirotopeOf P) (PlanarAngleClass.chirotopeOf P') u v →\n                  have χ := PlanarAngleClass.chirotopeOf P;\n                  have χ' := PlanarAngleClass.chirotopeOf P';\n                  (∀ (w : Fin N), w ≠ u → w ≠ v → PlanarAngleClass.edgeRotVec χ u w - PlanarAngleClass.edgeRotVec χ' u w = (2 * ↑(χ u v w)) • (PlanarAngleClass.slotBasis u v w - PlanarAngleClass.slotBasis w u v) ∧ PlanarAngleClass.edgeRotVec χ v w - PlanarAngleClass.edgeRotVec χ' v w = (2 * ↑(χ v u w)) • (PlanarAngleClass.slotBasis v u w - PlanarAngleClass.slotBasis w u v) ∧ PlanarAngleClass.facePlane u v w ≤ PlanarAngleClass.classTransSpace E) ∧\n                    (∀ R ∈ E,\n                        (∃ (ε0 : ℝ), 0 < ε0 ∧ ∀ (w : Fin N), w ≠ u → w ≠ v → ε0 ≤ min (PlanarAngleClass.dist2 (R u) (R w) + PlanarAngleClass.dist2 (R v) (R w) - PlanarAngleClass.dist2 (R u) (R v)) (PlanarAngleClass.dist2 (R u) (R v) - |PlanarAngleClass.dist2 (R u) (R w) - PlanarAngleClass.dist2 (R v) (R w)|)) ∧\n                          (∀ (ε : ℝ), (∀ (w : Fin N), w ≠ u → w ≠ v → |ε| < min (PlanarAngleClass.dist2 (R u) (R w) + PlanarAngleClass.dist2 (R v) (R w) - PlanarAngleClass.dist2 (R u) (R v)) (PlanarAngleClass.dist2 (R u) (R v) - |PlanarAngleClass.dist2 (R u) (R w) - PlanarAngleClass.dist2 (R v) (R w)|)) → PlanarAngleClass.IsLengthArray (PlanarAngleClass.perturbedLengths R u v ε) ∧ PlanarAngleClass.angleVecOfLengths (PlanarAngleClass.perturbedLengths R u v ε) ∈ ↑(PlanarAngleClass.classAffineHull E) ∩ PlanarAngleClass.SineSet N) ∧\n                            Filter.Tendsto (fun (ε : ℝ) => PlanarAngleClass.angleVecOfLengths (PlanarAngleClass.perturbedLengths R u v ε)) (nhds 0) (nhds (PlanarAngleClass.angleVec R)) ∧\n                              (5 ≤ N → ∀ (ε : ℝ), 0 < |ε| → (∀ (w : Fin N), w ≠ u → w ≠ v → |ε| < min (PlanarAngleClass.dist2 (R u) (R w) + PlanarAngleClass.dist2 (R v) (R w) - PlanarAngleClass.dist2 (R u) (R v)) (PlanarAngleClass.dist2 (R u) (R v) - |PlanarAngleClass.dist2 (R u) (R w) - PlanarAngleClass.dist2 (R v) (R w)|)) → ¬PlanarAngleClass.IsRealizable (PlanarAngleClass.angleVecOfLengths (PlanarAngleClass.perturbedLengths R u v ε))) ∧\n                                ∀ (x y : Fin N),\n                                  N = 4 →\n                                    x ≠ u →\n                                      x ≠ v →\n                                        y ≠ u →\n                                          y ≠ v →\n                                            x ≠ y →\n                                              have εstar := PlanarAngleClass.dist2 (R u) (PlanarAngleClass.reflectAcrossLine (R x) (R y) (R v)) - PlanarAngleClass.dist2 (R u) (R v);\n                                              εstar ≠ 0 ∧ ∀ (ε : ℝ), 0 < |ε| → ε ≠ εstar → (∀ (w : Fin N), w ≠ u → w ≠ v → |ε| < min (PlanarAngleClass.dist2 (R u) (R w) + PlanarAngleClass.dist2 (R v) (R w) - PlanarAngleClass.dist2 (R u) (R v)) (PlanarAngleClass.dist2 (R u) (R v) - |PlanarAngleClass.dist2 (R u) (R w) - PlanarAngleClass.dist2 (R v) (R w)|)) → ¬PlanarAngleClass.IsRealizable (PlanarAngleClass.angleVecOfLengths (PlanarAngleClass.perturbedLengths R u v ε))) ∧\n                      ¬PlanarAngleClass.ClassConj1 E ∧ ¬PlanarAngleClass.ClassConj2 E",
+      "statement_sha256": "b96646475d3fdda0f84fe63d40516f15861965faa021295f391efd79f373e5e1",
+      "statement_typed": "∀ {N : ℕ},\n  4 ≤ N →\n    ∀ (E : Set (Fin N → PlanarAngleClass.Pt2)),\n      PlanarAngleClass.IsEquivClass E →\n        ∀ (P P' : Fin N → PlanarAngleClass.Pt2),\n          P ∈ E →\n            P' ∈ E →\n              ∀ (u v : Fin N),\n                PlanarAngleClass.DiffersByEdgeFlip (PlanarAngleClass.chirotopeOf P) (PlanarAngleClass.chirotopeOf P') u v →\n                  have χ := PlanarAngleClass.chirotopeOf P;\n                  have χ' := PlanarAngleClass.chirotopeOf P';\n                  (∀ (w : Fin N), w ≠ u → w ≠ v → PlanarAngleClass.edgeRotVec χ u w - PlanarAngleClass.edgeRotVec χ' u w = (2 * (↑(χ u v w) : ℝ)) • (PlanarAngleClass.slotBasis u v w - PlanarAngleClass.slotBasis w u v) ∧ PlanarAngleClass.edgeRotVec χ v w - PlanarAngleClass.edgeRotVec χ' v w = (2 * (↑(χ v u w) : ℝ)) • (PlanarAngleClass.slotBasis v u w - PlanarAngleClass.slotBasis w u v) ∧ PlanarAngleClass.facePlane u v w ≤ PlanarAngleClass.classTransSpace E) ∧\n                    (∀ R ∈ E,\n                        (∃ (ε0 : ℝ), 0 < ε0 ∧ ∀ (w : Fin N), w ≠ u → w ≠ v → ε0 ≤ min (PlanarAngleClass.dist2 (R u) (R w) + PlanarAngleClass.dist2 (R v) (R w) - PlanarAngleClass.dist2 (R u) (R v)) (PlanarAngleClass.dist2 (R u) (R v) - |PlanarAngleClass.dist2 (R u) (R w) - PlanarAngleClass.dist2 (R v) (R w)|)) ∧\n                          (∀ (ε : ℝ), (∀ (w : Fin N), w ≠ u → w ≠ v → |ε| < min (PlanarAngleClass.dist2 (R u) (R w) + PlanarAngleClass.dist2 (R v) (R w) - PlanarAngleClass.dist2 (R u) (R v)) (PlanarAngleClass.dist2 (R u) (R v) - |PlanarAngleClass.dist2 (R u) (R w) - PlanarAngleClass.dist2 (R v) (R w)|)) → PlanarAngleClass.IsLengthArray (PlanarAngleClass.perturbedLengths R u v ε) ∧ PlanarAngleClass.angleVecOfLengths (PlanarAngleClass.perturbedLengths R u v ε) ∈ (↑(PlanarAngleClass.classAffineHull E) : Set (PlanarAngleClass.AngleVec N)) ∩ PlanarAngleClass.SineSet N) ∧\n                            Filter.Tendsto (fun (ε : ℝ) => PlanarAngleClass.angleVecOfLengths (PlanarAngleClass.perturbedLengths R u v ε)) (nhds 0) (nhds (PlanarAngleClass.angleVec R)) ∧\n                              (5 ≤ N → ∀ (ε : ℝ), 0 < |ε| → (∀ (w : Fin N), w ≠ u → w ≠ v → |ε| < min (PlanarAngleClass.dist2 (R u) (R w) + PlanarAngleClass.dist2 (R v) (R w) - PlanarAngleClass.dist2 (R u) (R v)) (PlanarAngleClass.dist2 (R u) (R v) - |PlanarAngleClass.dist2 (R u) (R w) - PlanarAngleClass.dist2 (R v) (R w)|)) → ¬PlanarAngleClass.IsRealizable (PlanarAngleClass.angleVecOfLengths (PlanarAngleClass.perturbedLengths R u v ε))) ∧\n                                ∀ (x y : Fin N),\n                                  N = 4 →\n                                    x ≠ u →\n                                      x ≠ v →\n                                        y ≠ u →\n                                          y ≠ v →\n                                            x ≠ y →\n                                              have εstar := PlanarAngleClass.dist2 (R u) (PlanarAngleClass.reflectAcrossLine (R x) (R y) (R v)) - PlanarAngleClass.dist2 (R u) (R v);\n                                              εstar ≠ 0 ∧ ∀ (ε : ℝ), 0 < |ε| → ε ≠ εstar → (∀ (w : Fin N), w ≠ u → w ≠ v → |ε| < min (PlanarAngleClass.dist2 (R u) (R w) + PlanarAngleClass.dist2 (R v) (R w) - PlanarAngleClass.dist2 (R u) (R v)) (PlanarAngleClass.dist2 (R u) (R v) - |PlanarAngleClass.dist2 (R u) (R w) - PlanarAngleClass.dist2 (R v) (R w)|)) → ¬PlanarAngleClass.IsRealizable (PlanarAngleClass.angleVecOfLengths (PlanarAngleClass.perturbedLengths R u v ε))) ∧\n                      ¬PlanarAngleClass.ClassConj1 E ∧ ¬PlanarAngleClass.ClassConj2 E"
+    }
+  ]
+}
