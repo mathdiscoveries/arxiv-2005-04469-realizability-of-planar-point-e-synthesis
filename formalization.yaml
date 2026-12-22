@@ -92,6 +92,14 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Related work on extremal counts of points realizing prescribed subtended angles in R^d identified during prior-work screening; metadata and abstract checked, full text not read."
+  - title: "Enumerating Order Types for Small Point Sets with Applications"
+    authors: ["Oswin Aichholzer", "Franz Aurenhammer", "Hannes Krasser"]
+    id: "doi:10.1023/A:1021231927255"
+    type: paper
+    location: "https://doi.org/10.1023/A:1021231927255"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Order 19(3), 2002, 265-281. Enumerates order types of small point sets; the labelled chirotope counts in C7, C8 and C15 are labelled order-type counts, while the radial-fibre counts and the angle-test results are computed here. Metadata checked, full text not read."
   - title: "OEIS A006247: Number of simple arrangements of n pseudolines / abstract order types"
     id: "OEIS:A006247"
     type: paper
@@ -222,7 +230,7 @@ alignment:
     - name: "theorem12_classification_N6"
       informal: "At N = 6 there are 11904 realizable chirotopes and 9048 equivalency classes (7344 of size 1, 840 of size 2, 720 of size 3, 144 of size 5), with 1584 multi-chirotope classes having a one-edge flip and the remaining 120 forming the single symmetry orbit of E_pin, so Conjecture 1 <=> Conjecture 2 <=> single-chirotope."
     - name: "theorem13_pinwheel_class"
-      informal: "Geometry of the flip-free two-chirotope class E_pin at N = 6, including exact chirotopes chi_+, chi_-, 38 equations of rank 34 defining the 26-dimensional affine hull Lambda(E_pin) and rank-25 edge-rotation span with separating functional ell, non-realizable length-array witness on Delta with negative Cayley-Menger minors, explicit non-Euclidean family U(t) (t > 2), globally realizable angle vector theta(D') outside R(E_pin), and witnesses refuting both conjectures in all 120 orbit classes."
+      informal: "Geometry of the flip-free two-chirotope class E_pin at N = 6, including exact chirotopes chi_+, chi_-, 38 equations of rank 34 defining the 26-dimensional affine hull Lambda(E_pin) and rank-25 edge-rotation span with separating functional ell, non-realizable length-array witness on Delta with negative Cayley-Menger minors, explicit family of length arrays d(t) (t > 2; from the configuration U(t) with d_23 replaced by sqrt(t^2 + 1)), none Euclidean up to scale in any dimension, globally realizable angle vector theta(D') outside R(E_pin), and, in each of the 120 orbit classes, transported witnesses (an existential length array with the block and Cayley-Menger properties, the relabelled d(t) and D') refuting both conjectures."
     - name: "theorem14_length_form"
       informal: "For all N >= 3, (T) and all ordered sine tests in (0, pi)^M characterize angle vectors of length arrays unique up to positive scale via the explicit sine-ratio formula, realizability equals planarity up to scale, Lambda(E) cap Sigma consists of angle vectors of length arrays in Lambda(E), and common chirotope restrictions on subsets of size >= 4 force planar metric realization on those subsets."
     - name: "corollary11_summary"

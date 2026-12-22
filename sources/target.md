@@ -174,7 +174,7 @@ Let d(t) agree with its distances except that d_{23}(t) = √(t² + 1). Then d(t
 
 (c) *A globally realizable vector outside the class image.* D′ = ((3,1), (−1,−2), (−4,−3), (1,−4), (4,−2), (−2,1)) is a configuration with χ_{D′} ∉ {χ₊, χ₋} and −χ_{D′} ∉ {χ₊, χ₋}. Its angle vector θ(D′) lies in Λ(E_pin) ∩ Σ and is realizable, but θ(D′) ∉ R(E_pin).
 
-(d) Under relabelling and reflection, (o), (a), (b), (b′) and (c) transfer to each of the 120 classes of Theorem 12(b); class-wide Conjectures 1 and 2 fail for each of them.
+(d) Let E′ be one of the 120 classes of Theorem 12(b), the image of E_pin under a relabelling π, possibly followed by reflection. Then (o), (a), (b′) and (c) hold for E′ with the transformed configurations P₊, P₋, D′, the transformed arrays d(t) and the transformed functional ℓ. Part (b) holds for E′ in existential form: there is a length array d such that each relabelled block π(S) is realized with the chirotope of the transformed P₊ restricted to it, θ(d) ∈ Λ(E′) ∩ Σ, CM_{π(2)π(3)π(4)π(6)}(d) < 0 and CM_{π(1)π(2)π(3)π(4)}(d) < 0, and θ(d) is not realizable. The interval for a* and the formula for d through Δ are stated for E_pin only. Class-wide Conjectures 1 and 2 fail for each E′.
 
 **Theorem 14 (length form of the test, all N ≥ 3).**
 

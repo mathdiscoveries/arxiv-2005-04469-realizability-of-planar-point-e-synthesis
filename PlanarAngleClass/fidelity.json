@@ -178,7 +178,7 @@
     },
     {
       "claim_id": "C16",
-      "informal_statement": "Theorem 13 (`E_pin` at `N = 6`): (o) `P₊, P₋` lie in one equivalency class `E_pin` whose chirotopes are exactly `χ₊, χ₋` with the exact printed signs, differing exactly on the `8` transversal triples (`+1` on `χ₊`, `-1` on `χ₋`), agreeing on all blocks, flip-free, and triangular (hulls `{3,4,6}` and `{1,2,5}`); (a) `Λ(E_pin)` is cut out by the `38` equations (`20` `(T)`, `12` block `(S_{χ_E})`, `6` Kawasaki) of rank `34` (`dim = 26`), while the `30` indexed rotations have `27` distinct vectors (matching at `{1,6},{2,3},{4,5}`), rank `25`, and are annihilated by `ℓ` with `ℓ(θ(P)) = -3π` on `χ₊` and `+π` on `χ₋`; (b) on `Δ`, there exist `a*, b*, c* > 0` with `15807105787/5000000000 ≤ a* ≤ 1264568463/400000000` yielding a length array `d` realizing each block with chirotope `χ_E`, `θ(d) ∈ Λ(E_pin) ∩ Σ`, `CM_{2346}(d) < 0`, `CM_{1234}(d) < 0`, and non-realizable `θ(d)`; (b') for all `t > 2`, `U(t)` with `d_{23}(t) = √(t² + 1)` yields a length array `d(t)` with `θ(d(t)) ∈ Λ(E_pin) ∩ Σ`, pairwise distinct as `t` varies, and no positive multiple Euclidean in any dimension; (c) `D'` gives a realizable vector `θ(D') ∈ (Λ(E_pin) ∩ Σ) \\ R(E_pin)` with `±χ_{D'} ∉ {χ₊, χ₋}`; (d) all `120` classes in the orbit of `E_pin` inherit these properties and fail both conjectures.",
+      "informal_statement": "Theorem 13 (`E_pin` at `N = 6`): (o) `P₊, P₋` lie in one equivalency class `E_pin` whose chirotopes are exactly `χ₊, χ₋` with the exact printed signs, differing exactly on the `8` transversal triples (`+1` on `χ₊`, `-1` on `χ₋`), agreeing on all blocks, flip-free, and triangular (hulls `{3,4,6}` and `{1,2,5}`); (a) `Λ(E_pin)` is cut out by the `38` equations (`20` `(T)`, `12` block `(S_{χ_E})`, `6` Kawasaki) of rank `34` (`dim = 26`), while the `30` indexed rotations have `27` distinct vectors (matching at `{1,6},{2,3},{4,5}`), rank `25`, and are annihilated by `ℓ` with `ℓ(θ(P)) = -3π` on `χ₊` and `+π` on `χ₋`; (b) on `Δ`, there exist `a*, b*, c* > 0` with `15807105787/5000000000 ≤ a* ≤ 1264568463/400000000` yielding a length array `d` realizing each block with chirotope `χ_E`, `θ(d) ∈ Λ(E_pin) ∩ Σ`, `CM_{2346}(d) < 0`, `CM_{1234}(d) < 0`, and non-realizable `θ(d)`; (b') for all `t > 2`, `U(t)` with `d_{23}(t) = √(t² + 1)` yields a length array `d(t)` with `θ(d(t)) ∈ Λ(E_pin) ∩ Σ`, pairwise distinct as `t` varies, and no positive multiple Euclidean in any dimension; (c) `D'` gives a realizable vector `θ(D') ∈ (Λ(E_pin) ∩ Σ) \\ R(E_pin)` with `±χ_{D'} ∉ {χ₊, χ₋}`; (d) every class `E'` in the relabelling-and-reflection orbit of `E_pin` (the `120` classes of C15) is the image of `E_pin` under a relabelling `π`, possibly followed by reflection, and for it: (o), (a), (b′) and (c) hold for the transformed configurations, arrays and functional; (b) holds in existential form, namely some length array `d` realizes each relabelled block with the transformed chirotope and has `θ(d) ∈ Λ(E') ∩ Σ`, `CM_{π(2)π(3)π(4)π(6)}(d) < 0`, `CM_{π(1)π(2)π(3)π(4)}(d) < 0` and non-realizable `θ(d)` (the interval for `a*` and the `Δ` distance formula are stated for `E_pin` only); and both class-wide conjectures fail for `E'`.",
       "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": true,
@@ -396,16 +396,16 @@
     {
       "decl": "PlanarAngleClass.AngleVec",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, angle vector θ ∈ ℝ^M indexed by slots",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), angle set θ; slot indexing θ_i(j,k) fixed in sources/target.md §2",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the paper's definition, as restated in sources/target.md §2, under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.ClassConj1",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, Conjecture 1 (§4.4), class-wide form",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), Conjecture 1 (§4.4), quoted in sources/target.md §1; the class-wide form is fixed in sources/target.md §1 (Scope) and §2",
       "restrictions": [
         "class-wide formulation only: Λ(E) = aff R(E) of the whole class intersected with all ordered sine tests (5); finite-sample training and fixed single-sector subsets are out of scope"
       ],
@@ -423,7 +423,7 @@
     {
       "decl": "PlanarAngleClass.ClassConj2",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, Conjecture 2 (§4.4), class-wide form",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), Conjecture 2 (§4.4), quoted in sources/target.md §1; the class-wide form is fixed in sources/target.md §1 (Scope) and §2",
       "restrictions": [
         "class-wide formulation only: Λ(E) = aff R(E) of the whole class intersected with all ordered sine tests (5); finite-sample training and fixed single-sector subsets are out of scope"
       ],
@@ -450,65 +450,65 @@
     {
       "decl": "PlanarAngleClass.D'_pin",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, explicit witness / equation system in §4.4 analysis",
+      "canonical_reference": "sources/target.md Theorem 13(c) (D′); sources/proof.md §16(c) (package construction, not in arXiv:2005.04469)",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.Delta_pin",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, explicit witness / equation system in §4.4 analysis",
+      "canonical_reference": "sources/target.md Theorem 13(b) (Δ); sources/proof.md §16(b) (package construction, not in arXiv:2005.04469)",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.DiffersByEdgeFlip",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "canonical_reference": "Standard notation fixed in sources/target.md §2 (Definitions); not taken from arXiv:2005.04469",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md §2 under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.E_pin",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, explicit witness / equation system in §4.4 analysis",
+      "canonical_reference": "sources/target.md Theorem 13 (class E_pin); sources/proof.md §16 (package construction, not in arXiv:2005.04469)",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.EquivClasses",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3.1 equivalency classes; restated in sources/target.md §2",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the paper's definition, as restated in sources/target.md §2, under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.HasOneEdgeFlip",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "canonical_reference": "Standard notation fixed in sources/target.md §2 (Definitions); not taken from arXiv:2005.04469",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md §2 under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.InOpenCube",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "canonical_reference": "Standard notation fixed in sources/target.md §2 (Definitions); not taken from arXiv:2005.04469",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md §2 under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.IsAltSign",
@@ -522,29 +522,29 @@
     {
       "decl": "PlanarAngleClass.IsConfig",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3.1 non-degenerate configurations",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3.1 non-degenerate configurations; restated in sources/target.md §2",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the paper's definition, as restated in sources/target.md §2, under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.IsEquivClass",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3.1 equivalency class; restated in sources/target.md §2",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the paper's definition, as restated in sources/target.md §2, under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.IsEuclideanUpToScale",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "canonical_reference": "Standard notation fixed in sources/target.md §2 (Definitions); not taken from arXiv:2005.04469",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "No injectivity required; positivity of d forces distinct points, so this equals the source notion."
+      "notes": "No injectivity required; positivity of d forces distinct points, so this equals the notion in sources/target.md §2."
     },
     {
       "decl": "PlanarAngleClass.IsHullVertex",
@@ -585,20 +585,20 @@
     {
       "decl": "PlanarAngleClass.IsPlanarUpToScale",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "canonical_reference": "Standard notation fixed in sources/target.md §2 (Definitions); not taken from arXiv:2005.04469",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md §2 under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.IsRealizable",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, Definition 1",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), Definition 1; restated in sources/target.md §2",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the paper's definition, as restated in sources/target.md §2, under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.IsSimilar",
@@ -612,11 +612,11 @@
     {
       "decl": "PlanarAngleClass.IsSingleChirotope",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "canonical_reference": "Standard notation fixed in sources/target.md §2 (Definitions); not taken from arXiv:2005.04469",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md §2 under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.IsSpatialWitness",
@@ -630,88 +630,88 @@
     {
       "decl": "PlanarAngleClass.P4_plus",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, explicit witness / equation system in §4.4 analysis",
+      "canonical_reference": "sources/target.md Theorem 4 (class C+); sources/proof.md §6 (package construction, not in arXiv:2005.04469)",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.P5_rep",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, explicit witness / equation system in §4.4 analysis",
+      "canonical_reference": "sources/target.md Theorem 5 (representative P_0 of E_0); sources/proof.md §7 (package construction, not in arXiv:2005.04469)",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.P6_witness",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, explicit witness / equation system in §4.4 analysis",
+      "canonical_reference": "sources/target.md Proposition 7 (P6); sources/proof.md §11 (package construction, not in arXiv:2005.04469)",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.P7_witness",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, explicit witness / equation system in §4.4 analysis",
+      "canonical_reference": "sources/target.md Proposition 8 (N = 7 example); sources/proof.md §11 (package construction, not in arXiv:2005.04469)",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.P_pin_minus",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, explicit witness / equation system in §4.4 analysis",
+      "canonical_reference": "sources/target.md Theorem 13 (P₋); sources/proof.md §16 (package construction, not in arXiv:2005.04469)",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.P_pin_plus",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, explicit witness / equation system in §4.4 analysis",
+      "canonical_reference": "sources/target.md Theorem 13 (P₊); sources/proof.md §16 (package construction, not in arXiv:2005.04469)",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.Pt2",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "canonical_reference": "Standard notation fixed in sources/target.md §2 (Definitions); not taken from arXiv:2005.04469",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md §2 under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.Pt3",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "canonical_reference": "Standard notation fixed in sources/target.md §2 (Definitions); not taken from arXiv:2005.04469",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md §2 under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.RealizableChirotopes",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "canonical_reference": "Standard notation fixed in sources/target.md §2 (Definitions); not taken from arXiv:2005.04469",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md §2 under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.SameRadialSystem",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3.1 radial system / equivalency class",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3.1 radial system (clockwise order at each node); restated in sources/target.md §2",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
@@ -720,7 +720,7 @@
     {
       "decl": "PlanarAngleClass.SatisfiesHubSine",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, eq. (5) with hub (1, 2)",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), eq. (5) with (a,b) = (1,2); the hub family H_jk is defined in sources/target.md §2",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
@@ -738,61 +738,61 @@
     {
       "decl": "PlanarAngleClass.SatisfiesOrderedSine",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, eq. (5)",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), eq. (5) (§4.3); restated in sources/target.md §2",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the paper's definition, as restated in sources/target.md §2, under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.SatisfiesS",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §4.1 signed sector relations",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §4.1 sector relations; the signed form (S_χ) for an arbitrary alternating sign function is the one stated in sources/target.md §2",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the paper's definition, as restated in sources/target.md §2, under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.SatisfiesT",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §4.1 triangle angle-sum relations",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §4.1 triangle angle-sum relations; restated in sources/target.md §2 as (T)",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the paper's definition, as restated in sources/target.md §2, under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.SineSet",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, eq. (5) over all ordered quadruples",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), eq. (5); the set Σ of all 24 ordered assignments per 4-set is the choice fixed in sources/target.md §1 (Scope) and §2",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the paper's definition, as restated in sources/target.md §2, under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.Slot",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "canonical_reference": "Standard notation fixed in sources/target.md §2 (Definitions); not taken from arXiv:2005.04469",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md §2 under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.U_pin",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, explicit witness / equation system in §4.4 analysis",
+      "canonical_reference": "sources/target.md Theorem 13(b′) (configuration U(t)); sources/proof.md §16(b′) (package construction, not in arXiv:2005.04469)",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.W_class5",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, explicit witness / equation system in §4.4 analysis",
+      "canonical_reference": "sources/target.md Theorem 5(c) (W_E); sources/proof.md §7 (package construction, not in arXiv:2005.04469)",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
@@ -801,56 +801,56 @@
     {
       "decl": "PlanarAngleClass.angle2",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "canonical_reference": "Standard notation fixed in sources/target.md §2 (Definitions); not taken from arXiv:2005.04469",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md §2 under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.angle3",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "canonical_reference": "Standard notation fixed in sources/target.md §2 (Definitions); not taken from arXiv:2005.04469",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md §2 under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.angleImage",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "canonical_reference": "Standard notation fixed in sources/target.md §2 (Definitions); not taken from arXiv:2005.04469",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md §2 under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.angleVec",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "canonical_reference": "Standard notation fixed in sources/target.md §2 (Definitions); not taken from arXiv:2005.04469",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md §2 under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.angleVec3",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "canonical_reference": "Standard notation fixed in sources/target.md §2 (Definitions); not taken from arXiv:2005.04469",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md §2 under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.angleVecOfLengths",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "canonical_reference": "Standard notation fixed in sources/target.md §2 (Definitions); not taken from arXiv:2005.04469",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md §2 under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.cayleyMenger4",
@@ -873,20 +873,20 @@
     {
       "decl": "PlanarAngleClass.classAffineHull",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §4.4 Λ(E) = aff R(E)",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §4.2 linear constraints of a class; the class-wide choice Λ(E) = aff R(E) is fixed in sources/target.md §1 (Scope) and §2",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the paper's definition, as restated in sources/target.md §2, under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.classChirotopes",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "canonical_reference": "Standard notation fixed in sources/target.md §2 (Definitions); not taken from arXiv:2005.04469",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md §2 under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.classTransSpace",
@@ -900,97 +900,97 @@
     {
       "decl": "PlanarAngleClass.d_pin",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, explicit witness / equation system in §4.4 analysis",
+      "canonical_reference": "sources/target.md Theorem 13(b′) (length array d(t)); sources/proof.md §16(b′) (package construction, not in arXiv:2005.04469)",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Overrides 0-based entry {1, 2} (source d_{23})."
+      "notes": "Overrides 0-based entry {1, 2} (d_{23} in sources/target.md)."
     },
     {
       "decl": "PlanarAngleClass.dist2",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "canonical_reference": "Standard notation fixed in sources/target.md §2 (Definitions); not taken from arXiv:2005.04469",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md §2 under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.dist3",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "canonical_reference": "Standard notation fixed in sources/target.md §2 (Definitions); not taken from arXiv:2005.04469",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md §2 under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.distEuclid",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "canonical_reference": "Standard notation fixed in sources/target.md §2 (Definitions); not taken from arXiv:2005.04469",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md §2 under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.edgeRotVec",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "canonical_reference": "Standard notation fixed in sources/target.md §2 (Definitions); not taken from arXiv:2005.04469",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md §2 under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.ellPin",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, explicit witness / equation system in §4.4 analysis",
+      "canonical_reference": "sources/target.md Theorem 13(a) (functional ℓ); sources/proof.md §16(a) (package construction, not in arXiv:2005.04469)",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.eqMatrix5",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, explicit witness / equation system in §4.4 analysis",
+      "canonical_reference": "sources/target.md Theorem 5(c) (equations of W_E); sources/proof.md §7-8 (package construction, not in arXiv:2005.04469)",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.eqMatrixPin",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, explicit witness / equation system in §4.4 analysis",
+      "canonical_reference": "sources/target.md Theorem 13(a) (the 38 equations); sources/proof.md §16(a) (package construction, not in arXiv:2005.04469)",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.eqRhsPin",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, explicit witness / equation system in §4.4 analysis",
+      "canonical_reference": "sources/target.md Theorem 13(a) (the 38 equations); sources/proof.md §16(a) (package construction, not in arXiv:2005.04469)",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.equivClassOf",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3.1 equivalency class of a configuration; restated in sources/target.md §2",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the paper's definition, as restated in sources/target.md §2, under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.facePlane",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "canonical_reference": "Standard notation fixed in sources/target.md §2 (Definitions); not taken from arXiv:2005.04469",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
@@ -999,11 +999,11 @@
     {
       "decl": "PlanarAngleClass.hullSize",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "canonical_reference": "Standard notation fixed in sources/target.md §2 (Definitions); not taken from arXiv:2005.04469",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md §2 under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.lawOfCosinesAngle",
@@ -1026,7 +1026,7 @@
     {
       "decl": "PlanarAngleClass.parabolaChain",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, explicit witness / equation system in §4.4 analysis",
+      "canonical_reference": "sources/target.md Proposition 10 (parabola chains Q^(c)); sources/proof.md §13 (package construction, not in arXiv:2005.04469)",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
@@ -1035,25 +1035,25 @@
     {
       "decl": "PlanarAngleClass.perturbedLengths",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "canonical_reference": "sources/target.md Theorem 9 (edge-length perturbation); sources/proof.md §12 (package construction, not in arXiv:2005.04469)",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.rayAngle",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "canonical_reference": "Standard notation fixed in sources/target.md §2 (Definitions); not taken from arXiv:2005.04469",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md §2 under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.reflectAcrossLine",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "canonical_reference": "Standard notation fixed in sources/target.md §2 (Definitions); not taken from arXiv:2005.04469",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
@@ -1062,70 +1062,70 @@
     {
       "decl": "PlanarAngleClass.reflectClass",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "canonical_reference": "Standard notation fixed in sources/target.md §2 (Definitions); not taken from arXiv:2005.04469",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md §2 under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.reflectConfig",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "canonical_reference": "Standard notation fixed in sources/target.md §2 (Definitions); not taken from arXiv:2005.04469",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md §2 under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.regTet",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, explicit witness / equation system in §4.4 analysis",
+      "canonical_reference": "sources/target.md Theorem 4(b) (regular tetrahedron); sources/proof.md §6 (package construction, not in arXiv:2005.04469)",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.relabelClass",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "canonical_reference": "Standard notation fixed in sources/target.md §2 (Definitions); not taken from arXiv:2005.04469",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md §2 under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.relabelConfig",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "canonical_reference": "Standard notation fixed in sources/target.md §2 (Definitions); not taken from arXiv:2005.04469",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md §2 under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.sRhs",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §4.1 signed sector right-hand side 2πε",
+      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §4.1 sector right-hand side; the value 2πε is as stated in sources/target.md §2",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the paper's definition, as restated in sources/target.md §2, under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.signR",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "canonical_reference": "Standard notation fixed in sources/target.md §2 (Definitions); not taken from arXiv:2005.04469",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md §2 under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.slotBasis",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "canonical_reference": "Standard notation fixed in sources/target.md §2 (Definitions); not taken from arXiv:2005.04469",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
@@ -1134,29 +1134,29 @@
     {
       "decl": "PlanarAngleClass.slotVal",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "canonical_reference": "Standard notation fixed in sources/target.md §2 (Definitions); not taken from arXiv:2005.04469",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md §2 under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.squarePyramid5",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, explicit witness / equation system in §4.4 analysis",
+      "canonical_reference": "sources/target.md Theorem 5(d) (square pyramid X_E); sources/proof.md §7 (package construction, not in arXiv:2005.04469)",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md under 0-based labels."
     },
     {
       "decl": "PlanarAngleClass.symmOrbitClass",
       "discipline": "pure-math",
-      "canonical_reference": "Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020), §3-4, §3-4 notation",
+      "canonical_reference": "Standard notation fixed in sources/target.md §2 (Definitions); not taken from arXiv:2005.04469",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matches the source definition under 0-based labels."
+      "notes": "Matches the definition in sources/target.md §2 under 0-based labels."
     }
   ],
   "shipped_source_files": 13
