@@ -6,8 +6,8 @@
       "path": ".zenodo.json",
       "source_sha256": "1fbe0f1c6a557bbb23e8f75c73f129613f5561218c627d8c663a35105aa5e218",
       "source_lines": 59,
-      "reader_sha256": "a388c4ea1cb7907e79939745bb3cedcd929f87dc3e333740634061e9b16e6340",
-      "reader_lines": 79,
+      "reader_sha256": "304a4bb10ead0506780810c5c810a9f175d2c8b583a2ade6a08fbbece98440e9",
+      "reader_lines": 84,
       "summary": "standalone reader metadata export"
     },
     {
@@ -46,7 +46,7 @@
       "path": "formalization.yaml",
       "source_sha256": "b1f2af40c1475a1757091e78f6b03ec9f945cbbcc53edafa4d687e090f0bf1e9",
       "source_lines": 239,
-      "reader_sha256": "96a26c9005eb6fa8e60eb51451a995da46d794c0b1d6a5f53277496378c24b2a",
+      "reader_sha256": "5dc58f7865886915610c9c02e7168fdd8107d26f561d41357f860e2544cb650c",
       "reader_lines": 239,
       "summary": "standalone reader metadata export"
     },
