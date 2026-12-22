@@ -6,7 +6,7 @@ Notation and definitions are those of `target.md`. Configurations are labelled a
 - Σ is the set of θ ∈ (0,π)^M satisfying all ordered sine tests (5).
 - H_{jk} is the hub sine constraint, (5) with (a,b,c,d) = (1,2,j,k).
 
-The finite facts are recomputed by reported external computations (not included in this standalone package), which is standalone, exits 0 and runs in a few seconds. That script uses 0-based labels: label i there is label i+1 here. Every rank used below is exact, coming from integer determinants or rational elimination. The numerical enclosure certificate (Theorem 13(b)) uses outward-rounded interval arithmetic. Floating point is used only in consistency checks and in printed diagnostics. §8 gives the map of reported external computations (not included in this standalone package).
+The finite facts are checked in the archived Lean Solution (`PlanarAngleClass`), in pure-kernel Lean with exact integer and rational arithmetic. Where this text names a Lean module or theorem, that check is the basis of the step. Every rank used below is exact: it comes from an exact integer inverse certificate in Lean. The enclosure of Theorem 13(b) is checked in Lean with exact rational interval arithmetic and no floating point. A separate Python script, reported external computations (not included in this standalone package) in the mathdisc repository, is not part of this package. It recomputes many of the same facts by other routes as an external consistency check, and no step of the proof depends on it. It uses 0-based labels: label i there is label i+1 here. §8 lists the Lean checks and the sections of that script.
 
 The classification for 4 ≤ N ≤ 6 has two parts. A single chirotope gives signed equations for reconstruction (§3). When signs vary, a flip of one edge permits a perturbation of its length (§12). At six labels the 120 remaining ambiguous classes require a different argument. In §16 the affine hull splits the constraints into equations on three four-point blocks and equations on triples meeting all three pairs. This allows incompatible distances even though each block is planar. The explicit family in §16(b′) proves this independently of the interval calculation in §16(b).
 
@@ -144,18 +144,34 @@ Let A be the M × |𝓔| matrix whose row at slot s = (i; {j,k}) has entry +χ(i
 
  θ(Q) = c + A ψ(Q) for all Q ∈ U, with c ∈ πℤ^M.   (2)
 
-**Step 3 (full affine hull of ψ).** Let w ∈ ℝ^𝓔 with w·ψ constant on U, and fix an edge {j,k}. Among the ψ_e, only ψ_{jk} depends on both q_j and q_k. So the mixed second derivative ∂²(w·ψ)/∂q_j∂q_k equals −w_{jk} Hess arg(q_k − q_j), where
+**Step 3 (part (a): four configurations).** This is the argument checked in Lean (`EdgeRotations.lean`, `edgeRotVec_mem_classTransSpace`). The column of A at the edge {a,b} has entry χ(a,x,b) in row (a; {x,b}) and χ(b,x,a) in row (b; {x,a}), for x ∉ {a,b}, and 0 elsewhere, so A e_{ab} = δ^{ab}(χ). Shrink U so that for every Q ∈ U and every edge {x,y} the ratio (q_y − q_x)/(p_y − p_x), read as a complex number, lies within 1/4 of 1. Then the branch in Step 2 may be taken as ψ_{xy}(Q) = arg((q_y − q_x)/(p_y − p_x)) with the principal argument, so ψ(P) = 0, c = θ(P), and (2) reads θ(Q) − θ(P) = Σ_e ψ_e(Q) δ^e(χ) (Lean: `local_angle_lift`).
+
+Fix the edge {a,b}, write points as complex numbers, put d = p_b − p_a and pick s ∈ (0, 1/2] so small that moves of size s|d| stay in U. Define four configurations:
+- Q^{00} = P;
+- Q^{10}: move p_a to p_a − i s d (a perpendicular move);
+- Q^{01}: move p_b to p_b + s d (a move along the edge);
+- Q^{11}: make both moves.
+
+All four lie in U ⊆ E. Consider the alternating combination Δψ_e = ψ_e(Q^{11}) − ψ_e(Q^{10}) − ψ_e(Q^{01}) + ψ_e(Q^{00}).
+- An edge meeting neither a nor b has the same ψ in all four, so Δψ_e = 0.
+- An edge {a,x} with x ≠ b sees only q_a and q_x. Q^{11} and Q^{10} share q_a, and so do Q^{01} and Q^{00}, so the terms cancel in pairs.
+- An edge {b,x} with x ≠ a cancels in the same way, pairing Q^{11} with Q^{01} and Q^{10} with Q^{00}.
+- On the edge {a,b} the ratio (q_b − q_a)/d equals 1 + s + is, 1 + is, 1 + s and 1 in the four configurations. So Δψ_{ab} = κ := arctan(s/(1+s)) − arctan s, and κ ≠ 0 because 0 < s/(1+s) < s.
+
+By (2), θ(Q^{11}) − θ(Q^{10}) − θ(Q^{01}) + θ(Q^{00}) = κ δ^{ab}(χ). The left side is a combination of four points of R(E) with coefficients summing to 0, so it lies in T(E). Hence δ^{ab}(χ) ∈ T(E), and θ(P) + tδ^{ab}(χ) ∈ Λ(E) for every t. This holds for every class, including classes with several chirotopes. No second derivative is used.
+
+**Step 4 (homogeneous relations).** Each δ^{ab}(χ) satisfies the homogeneous form of every relation (T) and every relation (S_χ) (`EdgeRotations.lean`, `edgeRotVec_satisfiesT_hom` and `edgeRotVec_satisfiesS_hom`). For (T) on {a,b,x}, the two nonzero entries are χ(a,x,b) and χ(b,x,a) = −χ(a,x,b). For (S_χ) at node a with a triple containing b, the two affected terms are χ(a,b,k)χ(a,k,b) = −1 and χ(a,l,b)χ(a,l,b) = 1. The other cases involve no nonzero entry.
+
+*A separate analytic proof of (a) (not the argument checked in Lean).* One can also show that aff ψ(U) = ℝ^𝓔. Let w ∈ ℝ^𝓔 with w·ψ constant on U, and fix an edge {j,k}. Among the ψ_e, only ψ_{jk} depends on both q_j and q_k. So the mixed second derivative ∂²(w·ψ)/∂q_j∂q_k equals −w_{jk} Hess arg(q_k − q_j), where
 
  Hess arg (x, y) = (1/r⁴) [[2xy, y² − x²], [y² − x², −2xy]], r² = x² + y².
 
-Its squared Frobenius norm is (8x²y² + 2(y² − x²)²)/r⁸ = 2/r⁴ ≠ 0 (symbolic check in reported external computations (not included in this standalone package), D). So w_{jk} = 0, hence w = 0, and aff ψ(U) = ℝ^𝓔.
-
-**Step 4 (part (a)).** An affine map sends affine hulls to affine hulls. By (2) and Step 3, aff θ(U) = c + col(A) ⊆ aff R(E) = Λ(E), so col(A) ⊆ T(E). The column of A at the edge {a,b} has entry χ(a,x,b) in row (a; {x,b}) and χ(b,x,a) in row (b; {x,a}), for x ∉ {a,b}, and 0 elsewhere. So A e_{ab} = δ^{ab}(χ) ∈ T(E), and θ(P) + tδ^{ab}(χ) ∈ Λ(E) for every t. This holds for every class, including classes with several chirotopes.
+Its squared Frobenius norm is (8x²y² + 2(y² − x²)²)/r⁸ = 2/r⁴ ≠ 0. So w_{jk} = 0, hence w = 0. An affine map sends affine hulls to affine hulls, so by (2) aff θ(U) = c + col(A) ⊆ Λ(E), which again gives col(A) ⊆ T(E).
 
 **Step 5 (part (b)).** Let 3 ≤ j < k ≤ N, δ = δ^{jk}(χ), 0 < |t| < τ, and θ′ = θ(P) + tδ.
 - θ′ ∈ Λ(E) by (a).
 - θ′ ∈ (0,π)^M. An unaffected coordinate is unchanged. An affected coordinate θ_s(P) moves by ±t, and |t| < τ ≤ min(θ_s(P), π − θ_s(P)).
-- θ′ satisfies every (S_χ) and (T). These are affine relations that hold on θ(U), hence on aff θ(U) = c + col(A), which contains θ′.
+- θ′ satisfies every (S_χ) and (T). They hold at θ(P) by Lemma 1, and δ satisfies their homogeneous forms (Step 4).
 
 τ is used only as a sufficient symmetric margin that keeps every coordinate of θ′ in (0,π). θ′ is a formal vector of Λ(E), not claimed to be the angle vector of any configuration, and nothing is asserted for |t| ≥ τ.
 
@@ -171,7 +187,7 @@ By Lemma 3, θ′ is not realizable.
 
 **Part (c).** If E has the single chirotope χ, the vector θ′ of (b) shows that the conclusion of Theorem 1(b) fails when H_{jk} alone is removed, in either form of the hypothesis. This is irredundancy within the hub family only. Nothing is claimed about replacing H_{jk} by sine tests outside that family. ∎
 
-Reported external computations (not included in this standalone package) (section D) re-checks (2), the full affine hull of ψ, the support and coefficients of δ^{jk}, and the behaviour of the hub constraints for t ∈ {±τ/2, 0.999τ}, on 30 cases with N = 4, 5, 6. This is a consistency check of the argument, not part of it.
+The external script reported external computations (not included in this standalone package) (section D) re-checks (2), the full affine hull of ψ, the support and coefficients of δ^{jk}, and the behaviour of the hub constraints for t ∈ {±τ/2, 0.999τ}, on 30 cases with N = 4, 5, 6. This is a consistency check outside the Lean package, not part of the argument.
 
 ## 5. Proof of Proposition 3 (spatial witnesses)
 
@@ -191,9 +207,9 @@ So θ(X) ∈ Λ(E) ∩ Σ is not realizable, and both class-wide conjectures fai
 
  D_{234} − D_{134} + D_{124} − D_{123} = 0   (P4)
 
-(symbolic check, reported external computations (not included in this standalone package), A). This excludes exactly (+,−,+,−) and (−,+,−,+). Each of the other 14 sign vectors is realized by an integer configuration, checked with exact integer determinants. So there are exactly 14 realizable chirotopes.
+(a polynomial identity; in Lean it is the filter `validP4_4`, proved for every configuration in `ClassN4.lean`). This excludes exactly (+,−,+,−) and (−,+,−,+). In Lean every one of the other 14 sign vectors lies in the orbit, under relabelling and reflection, of one of two integer configurations, a convex quadrilateral and a triangle with an interior point (`validP4_4_reachable`). So all 14 are realizable, and there are exactly 14 realizable chirotopes (`realizableChirotopes_4_ncard`).
 
-**Classes.** By Lemma 2 each class is a union of chirotope fibres. The radial system of each chirotope is computed exactly by the majority rule and cross-checked against the sorted rays of its witness. The 14 chirotopes have 8 radial systems (reported external computations (not included in this standalone package), B). Hull sizes come from Lemma 2″.
+**Classes.** By Lemma 2 each class is a union of chirotope fibres. The radial system of each chirotope is computed exactly by the majority rule. The 14 chirotopes have 8 radial systems (`ClassN4.lean`, `equivClasses_4_ncard`). Hull sizes come from Lemma 2″.
 
 | class | chirotopes | hull |
 |---|---|---|
@@ -210,11 +226,11 @@ The configuration of `target.md` has chirotope (−,+,−,−) ∈ C+, with D_{1
 - inside a block, edges are in lexicographic order 12, 13, 14, 23, 24, 34;
 - rows are the slots in the order (1;23), (1;24), (1;34), (2;13), (2;14), (2;34), (3;12), (3;14), (3;24), (4;12), (4;13), (4;23).
 
-Take rows 0, 1, 2, 3, 4, 5, 7, 8 and columns 0, 1, 2, 3, 4, 6, 7, 10 (0-based). The columns are δ^{12}, δ^{13}, δ^{14}, δ^{23}, δ^{24} of χ^(1) and δ^{12}, δ^{13}, δ^{24} of χ^(2). This 8 × 8 integer minor has determinant 8 (reported external computations (not included in this standalone package), B, exact). So dim T(C+) ≥ 8.
+Take rows 0, 1, 2, 3, 4, 5, 7, 8 and columns 0, 1, 2, 3, 4, 6, 7, 10 (0-based). The columns are δ^{12}, δ^{13}, δ^{14}, δ^{23}, δ^{24} of χ^(1) and δ^{12}, δ^{13}, δ^{24} of χ^(2). This 8 × 8 integer minor has determinant 8, so dim T(C+) ≥ 8. The Lean Solution certifies the same bound with its own choice of eight rotation vectors and eight slots: an exact integer matrix S with S·B = 2·I for the 8 × 8 integer block B (`ClassN4.lean`, `rot4_inv_int` and `Cplus_affineHull_and_rotSpan`). The determinant-8 minor above is recomputed only by the external script reported external computations (not included in this standalone package) (B).
 
-With the upper bound, dim Λ(C+) = 8 = dim F, so Λ(C+) = F, and T(C+) is spanned by the 24 vectors (their exact rank is 8). C− is the reflection of C+, so R(C−) = R(C+) and Λ(C−) = Λ(C+). Alternatively, δ^{ab}(−χ) = −δ^{ab}(χ), so the same 8 × 8 minor for C− is (−1)^8 · 8 = 8, and reported external computations (not included in this standalone package) checks this too.
+With the upper bound, dim Λ(C+) = 8 = dim F, so Λ(C+) = F, and T(C+) is spanned by the 24 vectors (their exact rank is 8). C− is the reflection of C+, so R(C−) = R(C+) and Λ(C−) = Λ(C+). Alternatively, δ^{ab}(−χ) = −δ^{ab}(χ), so the same 8 × 8 minor for C− is (−1)^8 · 8 = 8.
 
-*Remark, not used in the proof.* For every node i and triple of other labels, the sign pattern (χ(i,j,k), χ(i,k,l), χ(i,l,j)) takes more than one value on C± (reported external computations (not included in this standalone package), B). So no individual relation (S) of Lemma 1 holds class-wide. This alone does not exclude other affine identities on R(C±). The exact minor above is what proves Λ(C±) = F.
+*Remark, not used in the proof.* For every node i and triple of other labels, the sign pattern (χ(i,j,k), χ(i,k,l), χ(i,l,j)) takes more than one value on C± (external check, reported external computations (not included in this standalone package), B). So no individual relation (S) of Lemma 1 holds class-wide. This alone does not exclude other affine identities on R(C±). The exact minor above is what proves Λ(C±) = F.
 
 **(b) Every tetrahedron is a witness.** If X ⊂ ℝ³ is a non-coplanar 4-tuple, then no three of its points are collinear and θ(X) satisfies (T). So θ(X) ∈ F = Λ(C±), and Proposition 3 applies. For the regular tetrahedron ((1,1,1), (1,−1,−1), (−1,1,−1), (−1,−1,1)), all six squared distances equal 8 and every cosine is exactly 1/2, so θ(X) = θ*. A direct check: if θ* = θ(Q), normalize q_1 = (0,0) and q_2 = (1,0). Then {q_3, q_4} = {(1/2, ±√3/2)}, and θ_1(3,4) = 2π/3 ≠ π/3.
 
@@ -222,7 +238,7 @@ With the upper bound, dim Λ(C+) = 8 = dim F, so Λ(C+) = F, and T(C+) is spanne
 
  Q^(1) = (O, T, R, L), Q^(2) = (T, O, L, R), Q^(3) = (T, R, O, L), Q^(4) = (T, L, R, O)
 
-(listing p_1, …, p_4), so that label c sits at the centroid in Q^(c). Their chirotopes are the four chirotopes of C+ (reported external computations (not included in this standalone package), B). In each Q^(c):
+(listing p_1, …, p_4), so that label c sits at the centroid in Q^(c). Their chirotopes are the four chirotopes of C+. The Lean Solution checks the average with four relabelled copies of one centroid configuration (`ClassN4.lean`, `v4_centroid_Cplus`). In each Q^(c):
 - at the centroid, the angle between two vertices is 2π/3;
 - at a vertex, the angle between the other two vertices is π/3;
 - at a vertex, the angle between a vertex and the centroid is π/6.
@@ -235,15 +251,15 @@ Class-wide Conjectures 1 and 2 hold for the six convex classes and fail for C+ a
 
 **(a) Chirotopes and classes.** A chirotope on 5 labels is determined by its 10 signs on the triples a < b < c. Every realizable chirotope satisfies two filters:
 - (P4) on every 4-subset;
-- (GP3): D_{abc}D_{ade} − D_{abd}D_{ace} + D_{abe}D_{acd} = 0 for every label a and 4-subset {b,c,d,e} of the others (symbolic check, reported external computations (not included in this standalone package), A). So the three terms do not all have one sign.
+- (GP3): D_{abc}D_{ade} − D_{abd}D_{ace} + D_{abe}D_{acd} = 0 for every label a and 4-subset {b,c,d,e} of the others (a polynomial identity, proved in `ClassN5.lean` §1). So the three terms do not all have one sign.
 
-Exactly 264 sign vectors pass both filters, and each is realized by an integer configuration checked with exact determinants. So there are exactly 264 realizable chirotopes.
+Exactly 264 sign vectors pass both filters. In Lean every one of them lies in the orbit, under relabelling and reflection, of one of three integer configurations, found by extending the N = 4 census by one label (`ClassN5.lean`, `valid5_in_seed_orbit`). So each is realizable, and there are exactly 264 realizable chirotopes.
 
-The classes are the fibres of the radial-system map. It is computed exactly by the majority rule and cross-checked against sorted rays. There are 174 classes (reported external computations (not included in this standalone package), E):
+The classes are the fibres of the radial-system map. It is computed exactly by the majority rule. There are 174 classes (`ClassN5.lean` §4):
 - 144 single-chirotope classes, 120 of hull size 4 and 24 of hull size 5 (Lemma 2″);
 - 30 classes with exactly 4 chirotopes, all of hull size 3.
 
-**(b) Structure of the 30 classes.** For each four-chirotope class, reported external computations (not included in this standalone package) (E) checks that the triples of constant sign on the class are exactly the four triples avoiding one label m, and that χ_B has hull size 4. There are 6 convex chirotopes on four labels, and the 30 classes give 30 distinct pairs (m, χ_B) out of 5 · 6 = 30, so E ↦ (m, χ_B) is a bijection. Applying all 120 permutations to E_0, the class of P_0 = ((0,0), (4,0), (3,1), (1,1), (2,3)), yields exactly the 30 classes. E_0 has m = 5, all four χ_B-signs +1, and the four chirotopes listed in `target.md`.
+**(b) Structure of the 30 classes.** For each four-chirotope class, the triples of constant sign on the class are exactly the four triples avoiding one label m, and χ_B has hull size 4. For E_0 this is read off its four chirotopes in `target.md`. It transfers to every class by relabelling, since the 30 classes are exactly the images of E_0 under the 120 relabellings (`ClassN5.lean` §4). The external script reported external computations (not included in this standalone package) (E) also checks each class directly. There are 6 convex chirotopes on four labels, and the 30 classes give 30 distinct pairs (m, χ_B) out of 5 · 6 = 30, so E ↦ (m, χ_B) is a bijection. Applying all 120 permutations to E_0, the class of P_0 = ((0,0), (4,0), (3,1), (1,1), (2,3)), yields exactly the 30 classes. E_0 has m = 5, all four χ_B-signs +1, and the four chirotopes listed in `target.md`.
 
 **(c) Λ(E) = W_E.** Consider E_0 first.
 
@@ -259,14 +275,14 @@ So Λ(E_0) ⊆ W_{E_0}. The 14 rows have exact rational rank 13 (the (T) rows al
 - inside a block, edges are in lexicographic order 12, 13, 14, 15, 23, 24, 25, 34, 35, 45;
 - slots are ordered by node and then lexicographically by pair.
 
-Take rows 0, 1, 2, 4, 5, 6, 7, 8, 10, 11, 13, 14, 16, 17, 20, 22, 23 and columns 0, 1, 2, 3, 4, 5, 6, 7, 8, 12, 13, 15, 16, 17, 21, 23, 24 (0-based). This 17 × 17 integer minor has determinant −256 (reported external computations (not included in this standalone package), F, exact). So dim T(E_0) ≥ 17. Hence Λ(E_0) = W_{E_0}, of dimension 17, and T(E_0) is spanned by the 40 rotation vectors.
+Take rows 0, 1, 2, 4, 5, 6, 7, 8, 10, 11, 13, 14, 16, 17, 20, 22, 23 and columns 0, 1, 2, 3, 4, 5, 6, 7, 8, 12, 13, 15, 16, 17, 21, 23, 24 (0-based). This 17 × 17 integer minor has determinant −256, so dim T(E_0) ≥ 17. The Lean Solution certifies both bounds with exact integer inverse certificates of its own (`ClassN5.lean` §5). For the upper bound it uses a unimodular inverse for a 13 × 13 block of the 14 rows (`eq5_inv_int`). For the lower bound it uses S·B = 2·I for a 17 × 17 block of rotation vectors (`rot5_inv_int`). The determinant −256 minor above is recomputed only by the external script reported external computations (not included in this standalone package) (F). Hence Λ(E_0) = W_{E_0}, of dimension 17, and T(E_0) is spanned by the 40 rotation vectors.
 
 *All 30 classes.* Let E = πE_0.
 - Λ(πE_0) = π_*Λ(E_0) = π_*W_{E_0}.
 - π_* maps (T) rows to (T) rows, and the (S_{χ_B}) relation at a with B ∖ {a} to the (S_{χ′_{B′}}) relation at πa with π(B ∖ {a}).
 - So π_*W_{E_0} = W_{πE_0}.
 
-As an independent exact check, reported external computations (not included in this standalone package) (F) recomputes for each of the 30 classes that the defining rows of W_E have rank 13 and that the 40 rotation vectors have rank 17.
+The Lean Solution obtains all 30 classes by this relabelling transfer and makes no separate rank computation for each class. The external script reported external computations (not included in this standalone package) (F) recomputes, for each of the 30 classes, that the defining rows of W_E have rank 13 and that the 40 rotation vectors have rank 17. This is a consistency check outside the Lean package.
 
 The upper bound uses only relations that hold class-wide. The lower bound uses only vectors in T(E). Neither step relies on sampling.
 
@@ -285,11 +301,11 @@ So all eight edges have length 1, and the faces through the apex and a base side
   - Adjacent base vertices: π/3, four times.
   - Opposite base vertices: π/2, twice (the right angle just mentioned).
 
-Totals: π/2 six times (four base corners and two at the apex), π/4 twelve times (three per base vertex), and π/3 twelve times (two per base vertex and four at the apex). Reported external computations (not included in this standalone package) (F) computes all 30 slots exactly from rational squared cosines and the signs of the inner products. Every angle lies in (0,π), so no three points are collinear.
+Totals: π/2 six times (four base corners and two at the apex), π/4 twelve times (three per base vertex), and π/3 twelve times (two per base vertex and four at the apex). The Lean Solution proves these exact angles (`ClassN5.lean` §6). The external script reported external computations (not included in this standalone package) (F) recomputes all 30 slots from rational squared cosines and the signs of the inner products. Every angle lies in (0,π), so no three points are collinear.
 
 *Membership in Λ(E_0).* The ten (T) relations hold, since every triangle in ℝ³ has angle sum π. The four (S_{χ_B}) relations involve only the base, where the angles are those of a planar square with chirotope χ_B (Lemma 1). All 14 rows are checked exactly in units of π/12.
 
-*θ(X_{E_0}) ∈ Σ.* This follows from Lemma 3. It is also checked exactly: for all 120 ordered assignments, both sides of (5), squared, agree as rationals.
+*θ(X_{E_0}) ∈ Σ.* This follows from Lemma 3. The external script reported external computations (not included in this standalone package) (F) also checks it: for all 120 ordered assignments, both sides of (5), squared, agree as rationals.
 
 *Not realizable.* The Gram determinant of x_2 − x_1, x_3 − x_1, x_5 − x_1 is non-zero, so Proposition 3 applies. A direct check: a planar Q with these angles has all distances scaled by one λ (Lemma 4). So q_1q_2q_3q_4 would be a square of side λ with q_5 at distance λ from q_1, q_2, q_3. But the only planar point equidistant from three vertices of a square is its centre, at distance λ/√2.
 
@@ -301,23 +317,23 @@ Totals: π/2 six times (four base corners and two at the apex), π/4 twelve time
 
 *Remark (fixed signed sectors).* For every chirotope χ of a four-chirotope class E, θ(X_E) violates some relation (S_χ). Otherwise it would satisfy (S_χ), (T) and the hub constraints (it lies in Σ), and Theorem 1′(a), which needs no single-chirotope hypothesis, would make it realizable, contradicting (d). A system of all (S_χ) and (T) rows of one reference chirotope therefore excludes the witness, but such a system is not valid class-wide. By Theorem 1′(c), every member P′ of E with χ_{P′} ≠ χ violates one of its rows: if all held, Theorem 1′(a) would give P with χ_P = χ and θ(P) = θ(P′); equal angles force similarity (Lemmas 4–5), so χ_{P′} = −χ, and reversal changes the radial system for N ≥ 4 (Lemma 2′), which is impossible inside one class. So Proposition 1 of the paper would fail for those members. This is the distinction drawn in Remark (ii) of `target.md`.
 
-## 8. Exact steps and the map of reported external computations (not included in this standalone package)
+## 8. Exact steps, the Lean checks, and the external script
 
-Every rank bound used above is exact:
+Every rank bound used above is exact and checked in Lean (`PlanarAngleClass`):
 
-| claim | upper bound | lower bound |
-|---|---|---|
-| Theorem 4(a), C+ | rank 4 of (T), so dim ≤ 8 | 8 × 8 rotation minor, det 8 |
-| Theorem 4(a), C− | same | reflection (R(C−) = R(C+)); also det 8 directly |
-| Theorem 5(c), E_0 | rank 13 of the W rows, so dim ≤ 17 | 17 × 17 rotation minor, det −256 |
-| Theorem 5(c), all 30 classes | relabelling, plus exact rank 13 per class | relabelling, plus exact rank 17 per class |
-| Theorem 13(a), E_pin | rank 34 of the 38 rows H, so dim ≤ 26 | rotation rank 25, plus θ(P₋) − θ(P₊) separated by ℓ |
+| claim | upper bound | lower bound | Lean check |
+|---|---|---|---|
+| Theorem 4(a), C+ | rank 4 of (T), so dim ≤ 8 | eight rotation vectors of rank 8 | `ClassN4.lean`: `T4_mat_rank_ge`; `rot4_inv_int` (S·B = 2·I) |
+| Theorem 4(a), C− | same | reflection (R(C−) = R(C+)) | `ClassN4.lean`, `theorem4_classification_N4` |
+| Theorem 5(c), E_0 | rank 13 of the W rows, so dim ≤ 17 | 17 rotation vectors of rank 17 | `ClassN5.lean`: `eq5_inv_int` (unimodular, 13 × 13); `rot5_inv_int` (S·B = 2·I, 17 × 17) |
+| Theorem 5(c), all 30 classes | relabelling | relabelling | `ClassN5.lean`, the S_5 orbit of E_0 |
+| Theorem 13(a), E_pin | rank 34 of the 38 rows H, so dim ≤ 26 | rotation rank 25, plus θ(P₋) − θ(P₊) separated by ℓ | `Pinwheel.lean`: `eqMatrixPin_rank_ge` (unimodular, 34 × 34); S·B = 2·I for 25 rotation vectors; `ellPin` |
 
-The census of Theorem 12 is exact: candidate sign vectors, orbit closure and the radial map are computed with integer determinants and sign arithmetic only. The certificate of Theorem 13(b) uses outward-rounded interval arithmetic (mpmath `iv`, 40 digits).
+The census of Theorem 12 is checked in Lean by pruned finite searches over exact sign data, symmetry orbits and orbit counting (§15). The enclosure of Theorem 13(b) is checked in Lean with exact rational interval arithmetic and the intermediate value theorem (§16(b)). No floating point enters either check.
 
-Reported external computations (not included in this standalone package) also prints one singular value of a sampled augmented angle matrix in each of sections B and F. These are diagnostics only. No proof step uses them, and no accuracy claim is made for them.
+*The external script.* Reported external computations (not included in this standalone package) in the mathdisc repository is not part of this Lean package, and no proof step depends on it. It recomputes many of the finite facts by other routes: exact integer and rational arithmetic for its checks, and floating-point interval arithmetic (mpmath `iv`, 40 digits) for its own recomputation of the Theorem 13(b) enclosure. It also prints one singular value of a sampled augmented angle matrix in each of sections B and F. These are diagnostics only, and no accuracy claim is made for them.
 
-*Map of reported external computations (not included in this standalone package)* (0-based labels):
+*Sections of reported external computations (not included in this standalone package)* (0-based labels):
 - **A:** symbolic identities (P4) and (GP3); exact enumeration of 14 and 264 chirotopes.
 - **B:** the N = 4 classes and the C± tables; the rotation columns equal δ^{ab} from the definition; minors of determinant 8 for C+ and C−; exact rotation rank 8; rotation columns satisfy homogeneous (T); the centroid average; no common (S) row (remark only); the regular tetrahedron.
 - **C:** the reconstruction of Theorem 1 run on 175 random configurations, 25 for each N = 3, …, 9 (150 for N = 4..9 and 25 at N = 3), plus 50 separate random triangles for the N = 3 statement. These are consistency checks on realized inputs only; general sufficiency is the analytic proof of §3.
@@ -329,7 +345,7 @@ Reported external computations (not included in this standalone package) also pr
 - **I:** parabola chains for m = 3..8 (one radial system, m distinct chirotopes, triangular, consecutive cuts flip exactly the edge {c+1, N}, rotation differences as in Theorem 9(a)); a one-edge-flip pair in each of the 32 multi-chirotope classes at N = 4, 5; and the perturbation θ^ε of Theorem 9 on 36 cases. For each case it checks θ^ε in (0,π)^M, support on uvw faces, zero face sums, all ordered sine tests, a non-zero Cayley–Menger determinant, and, at N = 5, membership in W_E (consistency).
 - **J:** the N = 6 census of Theorem 12: 11904 candidates; the 16 integer seeds and their relabelled and reflected images (exact determinants) realize all of them; 9048 classes and their sizes; 1584 classes with a one-edge-flip pair and 120 without; P₊ and P₋, their chirotopes as printed, their common class E_pin = {χ₊, χ₋}, the transversal difference, hull vertices; the 120 classes form the orbit of E_pin.
 - **K:** Theorem 13(a): the 12 class-wide (S) rows of E_pin all lie inside blocks and every block node carries one; the 38 rows H, rank 34 with and without the right-hand side (exact); rotation rank 25; ℓ annihilates all 30 indexed rotations in 60 coordinates (15 unordered edges per chirotope, 27 distinct vectors, coincidences at 16, 23 and 45) and is not in the row space of H; the two decompositions of ℓ with constants −3π and +π; Theorem 13(c): D′ is non-degenerate, has constant transversal sign, block chirotopes ±χ_E, and neither χ_{D′} nor −χ_{D′} is a chirotope of E_pin; H on θ(D′) (consistency).
-- **L:** Theorem 13(b): Δ is non-degenerate with constant transversal sign; the interval maps G_AB, G_BC, G_CA with all positivity and sign conditions certified on the whole bracket; F(lo) > 0 and F(hi) < 0; CM_{2346} < 0 and CM_{1234} < 0 certified over the enclosures of a*, b*, c*; the printed determinant estimates are midpoints of the two determinant enclosures. The consistency checks for triangle inequalities, H and all 360 ordered sine tests use the separate midpoints of I_A, I_B and I_C for the three internal distances.
+- **L:** Theorem 13(b): Δ is non-degenerate with constant transversal sign; the interval maps G_AB, G_BC, G_CA with all positivity and sign conditions checked on the whole bracket; F(lo) > 0 and F(hi) < 0; CM_{2346} < 0 and CM_{1234} < 0 checked over the enclosures of a*, b*, c*; the printed determinant estimates are midpoints of the two determinant enclosures. The consistency checks for triangle inequalities, H and all 360 ordered sine tests use the separate midpoints of I_A, I_B and I_C for the three internal distances.
 - **L′** checks the polynomials for the family of Theorem 13(b′), including all block distances, oriented signs and the squared distance obstruction for t > 2.
 - **M:** Theorem 14(a) reconstruction on 30 distance arrays of random points in ℝ², ℝ³ and ℝ⁵, N = 3..7 (consistency).
 
@@ -370,13 +386,15 @@ So E has the single chirotope χ_P, all members have the same hull size (Lemma 2
 2. P6 has integer coordinates, its chirotope is computed exactly, and no triple is collinear.
 3. Its radial system is carried by exactly one candidate, χ_{P6}.
 4. Every member of the class has a realizable chirotope with this radial system, so the class has the single chirotope χ_{P6}.
-5. Its hull size is 3 (Lemma 2″; reported external computations (not included in this standalone package), G). ∎
+5. Its hull size is 3 (Lemma 2″).
+
+In Lean (`ClassN6.lean`, `prop7_N6_triangular_single`), P6 is a relabelling of census seed 3, whose class has a single chirotope (§15), and its hull vertices are computed exactly. ∎
 
 **Proposition 8.** Let A, B, C be the hull vertices of P6 and Δ = the triangle ABC. All points of P_N other than A, B, C lie in the interior of Δ. For the three non-hull points of P6 this holds because they are interior to its hull. For the added points it holds by hypothesis. So P_N is triangular with hull Δ, and every x ∉ {A,B,C} lies in the open sector at A between the rays to B and C.
 
 Let Q be in the class of P_N. By Restriction, Q|_{1..6} is in the class of P6. That class has a single chirotope (Proposition 7), so χ_Q(A,B,C) = χ_{P6}(A,B,C) = χ_{P_N}(A,B,C). Lemma X(b) gives χ_Q = χ_{P_N}. So the class is a single-chirotope class, and Theorem 1 gives both conjectures.
 
-For N = 7 with the added point (5,−1), reported external computations (not included in this standalone package) (H) checks with exact integer determinants that no triple is collinear, that the hull vertices are those of P6, and that the radial system computed by the majority rule matches the sorted rays. ∎
+In Lean the argument above is `HullAndInsertion.lean`, `insertion_preserves_single_chirotope`, and the N = 7 example is the integer configuration `P7_witness` (`ClassN6.lean` §7). For N = 7 with the added point (5,−1), the external script reported external computations (not included in this standalone package) (H) also checks with exact integer determinants that no triple is collinear, that the hull vertices are those of P6, and that the radial system computed by the majority rule matches the sorted rays. ∎
 
 ## 12. Proof of Theorem 9 (one-edge flip)
 
@@ -445,13 +463,13 @@ It remains to show that consecutive cuts have the same radial system. By Lemma 2
 
 Any other ordering of a triple is a cyclic rotation (same majority) or a reversal (negated majority) of one of these. So every cyclic order at every node agrees, Q^(c) and Q^(c+1) lie in one class, and by induction all m configurations lie in one class E_N.
 
-Consecutive cuts give a one-edge-flip pair in E_N, so Theorem 9 applies: class-wide Conjectures 1 and 2 fail for the triangular class E_N, for every N ≥ 4. At N = 4 the class E_4 is triangular, and the three cuts exhibit three distinct chirotopes of it, so it is a multi-chirotope class and by Theorem 4 it is C+ or C−; these are three of the four chirotopes of E_4 (reported external computations (not included in this standalone package) checks containment, not that the cuts exhaust the class). At N = 5 it is triangular with four chirotopes, so it is one of the 30 classes of Theorem 5. Reported external computations (not included in this standalone package) (I) checks (a)–(c) exactly for m = 3, …, 8, and checks the identification for m = 3, 4. ∎
+Consecutive cuts give a one-edge-flip pair in E_N, so Theorem 9 applies: class-wide Conjectures 1 and 2 fail for the triangular class E_N, for every N ≥ 4. At N = 4 the class E_4 is triangular, and the three cuts exhibit three distinct chirotopes of it, so it is a multi-chirotope class and by Theorem 4 it is C+ or C−; these are three of the four chirotopes of E_4 (the cuts are not claimed to exhaust the class). At N = 5 it is triangular with four chirotopes, so it is one of the 30 classes of Theorem 5. The Lean Solution proves (a)–(c) for every m ≥ 3 (`EdgeRotations.lean`, `prop10_parabola_chains_general`) and the identification for m = 3, 4 (`ClassN4.lean`, `prop10_link_N4`; `ClassN5.lean`, `prop10_parabola_chains`). The external script reported external computations (not included in this standalone package) (I) recomputes (a)–(c) for m = 3, …, 8. ∎
 
 ## 14. Proof of Corollary 11 and the main classification
 
 (a) is Theorem 0.
 
-(b) The first chain of equivalences is Theorems 4 and 5(e). For the second statement, by Theorem 4 and Theorem 5(a) the multi-chirotope classes at N = 4, 5 are C±, the 30 four-chirotope classes, and nothing else. For each of these 32 classes, reported external computations (not included in this standalone package) (I) finds two of its chirotopes that differ exactly on the triples through one edge. This is a finite comparison of exact sign vectors. It also confirms the rotation differences of Theorem 9(a) for every such pair.
+(b) The first chain of equivalences is Theorems 4 and 5(e). For the second statement, by Theorem 4 and Theorem 5(a) the multi-chirotope classes at N = 4, 5 are C±, the 30 four-chirotope classes, and nothing else. Each of these 32 classes has two chirotopes that differ exactly on the triples through one edge (`ClassN4.lean`, `N4_Cplus_hasOneEdgeFlip`; `ClassN5.lean`, `N5_multi_hasOneEdgeFlip`). This is a finite comparison of exact sign vectors. The rotation differences of Theorem 9(a) hold for every such pair by `EdgeRotations.lean` §2.
 
 (c) Theorems 1, 6, 9 and Proposition 10.
 
@@ -468,11 +486,14 @@ Parts (b) and (e) cover exactly 4 ≤ N ≤ 6. Having one chirotope is exactly c
 ## 15. Proof of Theorem 12 (N = 6)
 
 **(a)** 
-1. *Candidates.* Every realizable chirotope on 6 labels satisfies the filters (P4) and (GP3) (§11, Proposition 7, item 1), and exactly 11904 sign vectors pass them (reported external computations (not included in this standalone package), A/G/J). So there are at most 11904 realizable chirotopes.
-2. *Realization.* Reported external computations (not included in this standalone package) (J) takes 16 integer configurations, applies every relabelling π ∈ S_6 and the reflection (x,y) ↦ (−x,y), and evaluates all 20 orientation determinants of each of the 16 · 720 · 2 images in integer arithmetic. All are non-zero, so each image is a configuration, and the set of their chirotopes equals the set of 11904 candidates. So every candidate is realizable, and there are exactly 11904 realizable chirotopes.
-3. *Classes.* By Lemma 2 the radial system of a configuration is the majority-rule function of its chirotope, so the nonempty classes correspond to the distinct values of this function on realizable chirotopes, and the chirotopes of a class are the corresponding fibre. Reported external computations (not included in this standalone package) (G/J) computes the function exactly on all 11904 chirotopes (and cross-checks it against sorted rays on each seed): it takes 9048 values, with fibre sizes 1 (7344 times), 2 (840), 3 (720) and 5 (144).
+The census is checked in Lean in `ClassN6.lean`.
+1. *Reduction to 16 seeds.* Every realizable chirotope on 6 labels satisfies the filters (P4) and (GP3) (§11, Proposition 7, item 1). Its restriction to labels 1–5 passes the N = 5 filters, so after a relabelling it extends one of the three seeds of the N = 5 census (§7(a)). A pruned depth-first search over the 10 signs of the triples containing label 6, cutting a branch as soon as (P4) or (GP3) fails, visits 2,721 nodes over the three seeds. Each of its 140 survivors is matched, by an explicit relabelling and reflection, to one of 16 integer configurations (`seed6Int`). So every sign vector passing the filters lies in the orbit of one of the 16 seeds under the 720 relabellings and the reflection (x,y) ↦ (−x,y) (`valid6_in_seed_orbit`). The image of a configuration is a configuration, so every such sign vector is realizable.
+2. *Count.* An invariant unchanged by relabelling and reflection takes 16 different values on the seeds, so the 16 orbits are disjoint (`seed6Orbit_disjoint`). A search for the stabilizer of each seed, pruned by an edge-split invariant (770 nodes over the 16 seeds), gives the stabilizer orders. Orbit–stabilizer then gives orbit sizes summing to 11904 (`seed6Orbit_card`, `realizableChirotopes_6_ncard`). So there are exactly 11904 realizable chirotopes.
+3. *Classes.* By Lemma 2 the radial system of a configuration is the majority-rule function of its chirotope, so the nonempty classes correspond to the distinct values of this function on realizable chirotopes, and the chirotopes of a class are the corresponding fibre. For each seed, a pruned search lists every filtered sign vector with the radial system of the seed (2,998 nodes over the 16 seeds). This gives the fibre size of the seed's class (`seed6_class_fibre_card`). Relabelling and reflection preserve fibre sizes. Double counting, with each class of fibre size k holding k realizable chirotopes (`ncard_classes_mul_fibre`), gives 9048 classes, with fibre sizes 1 (7344 times), 2 (840), 3 (720) and 5 (144).
 
-**(b)** Whether two sign vectors differ by a one-edge flip is a finite comparison. Reported external computations (not included in this standalone package) (J) finds such a pair in exactly 1584 of the 1704 multi-chirotope classes. For the other 120 it checks that they are exactly the images of E_pin = {χ₊, χ₋} under the 720 relabellings and the reflection (Relabelling, §1: both act on classes, and on chirotopes by π_* and by negation). E_pin has two chirotopes, so each of the 120 has two.
+The external script reported external computations (not included in this standalone package) (A/G/J) recomputes these numbers by another route. It enumerates the filtered sign vectors directly and evaluates all 20 orientation determinants of the 16 · 720 · 2 seed images in integer arithmetic. This is a consistency check outside the Lean package.
+
+**(b)** Whether two sign vectors differ by a one-edge flip is a finite comparison. Five of the 16 seeds have a class with more than one chirotope; their orbits hold the 1704 multi-chirotope classes. For four of them the radial fibre contains a one-edge-flip pair (`ClassN6.lean`, `seed6_hasOneEdgeFlip`), and their orbits hold 1584 classes. The fifth seed lies in the orbit of E_pin = {χ₊, χ₋} (`seed9_in_symmOrbitClass_E_pin`), which has no one-edge-flip pair (`Pinwheel.lean`, `E_pin_not_hasOneEdgeFlip`). So the other 120 classes are exactly the images of E_pin under the 720 relabellings and the reflection (Relabelling, §1: both act on classes, and on chirotopes by π_* and by negation). E_pin has two chirotopes, so each of the 120 has two.
 
 **(c)** A single-chirotope class satisfies both conjectures by Theorem 1. A class with a one-edge-flip pair fails both by Theorem 9. Each of the other 120 classes fails Conjecture 1 by Theorem 13(b) or (b′), transferred by (d). Failure of Conjecture 1 implies failure of Conjecture 2, because R(E) consists of realizable vectors. Since (a) and (b) leave no other kind of class, the three conditions are equivalent. ∎
 
@@ -480,7 +501,7 @@ Parts (b) and (e) cover exactly 4 ≤ N ≤ 6. Having one chirotope is exactly c
 
 Labels are 1-based. A = {1,6}, B = {2,3}, C = {4,5}.
 
-**(o)** P₊ and P₋ have integer coordinates. Reported external computations (not included in this standalone package) (J) computes their chirotopes exactly (no zero determinant), confirms the two sign strings printed in `target.md`, and confirms that the majority-rule radial systems coincide and agree with the sorted rays of both configurations. So P₊ and P₋ lie in one class, and by the census (Theorem 12) its chirotope fibre is exactly {χ₊, χ₋}. Comparing the strings, they differ exactly on the 8 transversal triples 124, 125, 134, 135, 246, 256, 346, 356, where χ₊ is + and χ₋ is −. A one-edge flip of {u,v} changes exactly the 4 triples containing {u,v}, so this is not a one-edge flip. Every triple not transversal has two labels in one pair and so lies in a block; on these triples χ₊ = χ₋ =: χ_E. Hull vertices are read off with Lemma 2″ (reported external computations (not included in this standalone package), J).
+**(o)** P₊ and P₋ have integer coordinates. In Lean (`Pinwheel.lean`) their chirotopes are computed with exact integer determinants (no zero determinant) and equal the two sign strings printed in `target.md`. Their majority-rule radial systems coincide, so they lie in one class, and its chirotope fibre is exactly {χ₊, χ₋} (`classChirotopes_E_pin`, by a search over the 256 transversal sign patterns). Comparing the strings, they differ exactly on the 8 transversal triples 124, 125, 134, 135, 246, 256, 346, 356, where χ₊ is + and χ₋ is −. A one-edge flip of {u,v} changes exactly the 4 triples containing {u,v}, so this is not a one-edge flip. Every triple not transversal has two labels in one pair and so lies in a block; on these triples χ₊ = χ₋ =: χ_E. Hull vertices are read off with Lemma 2″.
 
 **Lemma K (Kawasaki relation).** Let P be a configuration whose chirotope has constant transversal sign for (A,B,C). Then θ(P) satisfies the Kawasaki relation at each of the 6 nodes.
 
@@ -494,38 +515,38 @@ Since α_x(z,y) = −α_x(y,z), this is σ [θ_x(y_0,z_0) − θ_x(y_1,z_0) + θ
 
 *H holds on Λ(E_pin).* Let P ∈ E_pin, so χ_P ∈ {χ₊, χ₋}. (T) holds by Lemma 1. A block relation at node i involves only the signs of triples inside the block, where χ_P = χ_E, so it holds on θ(P) by the remark after Lemma 1. χ₊ and χ₋ both have constant transversal sign, so the Kawasaki relations hold by Lemma K. Thus R(E_pin) lies in the affine space {θ : Hθ = h}, and so does its affine hull Λ(E_pin).
 
-*Upper bound.* Reported external computations (not included in this standalone package) (K) computes exactly (rational elimination) that the 38 × 60 coefficient matrix has rank 34, as does the augmented matrix. So {Hθ = h} is an affine space of dimension 60 − 34 = 26, and dim Λ(E_pin) ≤ 26. (M = 6 · 5 · 4 / 2 = 60.)
+*Upper bound.* The 38 × 60 coefficient matrix has rank at least 34, certified in Lean by an exact unimodular integer inverse for a 34 × 34 block (`Pinwheel.lean`, `eqMatrixPin_rank_ge`). The system is consistent, since it holds on the non-empty set R(E_pin). So {Hθ = h} is an affine space of dimension at most 60 − 34 = 26, and dim Λ(E_pin) ≤ 26. (M = 6 · 5 · 4 / 2 = 60.)
 
 *The functional ℓ.* Write out (S_χ) at node 1 with the ordered triple (2,4,6), at node 2 with (1,3,4), at node 4 with (1,2,5), and (T) for {1,2,4}. From the sign strings:
 - for χ₊: (χ(1,2,4), χ(1,4,6), χ(1,6,2)) = (+,+,+), (χ(2,1,3), χ(2,3,4), χ(2,4,1)) = (+,+,+), (χ(4,1,2), χ(4,2,5), χ(4,5,1)) = (+,−,−). The three relations read θ_1(2,4) + θ_1(4,6) + θ_1(2,6) = 2π, θ_2(1,3) + θ_2(3,4) + θ_2(1,4) = 2π, θ_4(1,2) − θ_4(2,5) − θ_4(1,5) = 0;
 - for χ₋: the signs are (−,+,+), (+,+,−), (−,−,−), and the relations read −θ_1(2,4) + θ_1(4,6) + θ_1(2,6) = 0, θ_2(1,3) + θ_2(3,4) − θ_2(1,4) = 0, −θ_4(1,2) − θ_4(2,5) − θ_4(1,5) = −2π.
 
-With (T): θ_1(2,4) + θ_2(1,4) + θ_4(1,2) = π, minus the three relations plus (T) gives, for χ₊, ℓ(θ) = −2π − 2π − 0 + π = −3π; minus the three relations minus (T) gives, for χ₋, ℓ(θ) = 0 + 0 + 2π − π = π. (Expanding each combination yields exactly the six terms of ℓ; reported external computations (not included in this standalone package), K, checks both decompositions coefficientwise.) By Lemma 1 these relations hold on θ(P) whenever χ_P = χ₊, respectively χ₋, which gives the two values of ℓ in (a).
+With (T): θ_1(2,4) + θ_2(1,4) + θ_4(1,2) = π, minus the three relations plus (T) gives, for χ₊, ℓ(θ) = −2π − 2π − 0 + π = −3π; minus the three relations minus (T) gives, for χ₋, ℓ(θ) = 0 + 0 + 2π − π = π. (Expanding each combination yields exactly the six terms of ℓ; in Lean, `ellPin_on_chiP` and `ellPin_on_chiM`.) By Lemma 1 these relations hold on θ(P) whenever χ_P = χ₊, respectively χ₋, which gives the two values of ℓ in (a).
 
-*ℓ vanishes on the rotation vectors.* Fix χ ∈ {χ₊, χ₋}, P ∈ E_pin with χ_P = χ, and the ball U of §4, Step 1. Every relation (S_χ) and (T) holds on θ(U) by Lemma 1, hence on aff θ(U) = c + col(A) (§4, Step 4), so their linear parts vanish on col(A), which contains every δ^{ab}(χ). ℓ is the linear part of a combination of such relations for χ (above), so ℓ(δ^{ab}(χ)) = 0. Reported external computations (not included in this standalone package) (K) checks these 30 zero values and computes rank 25 over the rationals. Indeed, each chirotope gives 15 unordered edges, each indexing one vector in 60 coordinates. The two endpoint labels are exactly the nodes with nonzero slots, so distinct edges give different vectors. For the same edge the two vectors agree precisely when no transversal contains it, since the chirotopes differ exactly on transversal triples. This happens just for 16, 23 and 45. Section K also compares the vectors directly and counts 30 − 3 = 27 distinct ones.
+*ℓ vanishes on the rotation vectors.* Fix χ ∈ {χ₊, χ₋}. By §4, Step 4, every δ^{ab}(χ) satisfies the homogeneous form of every relation (S_χ) and (T). ℓ is the linear part of a combination of such relations for χ (above), so ℓ(δ^{ab}(χ)) = 0. The rotation vectors have rank 25: in Lean the lower bound is an a reported external computation (not included in this standalone package) S·B = 2·I for 25 of them (`Pinwheel.lean` §4). The external script reported external computations (not included in this standalone package) (K) also checks the 30 zero values and the rank. Indeed, each chirotope gives 15 unordered edges, each indexing one vector in 60 coordinates. The two endpoint labels are exactly the nodes with nonzero slots, so distinct edges give different vectors. For the same edge the two vectors agree precisely when no transversal contains it, since the chirotopes differ exactly on transversal triples. This happens just for 16, 23 and 45. The external script also compares the vectors directly and counts 30 − 3 = 27 distinct ones.
 
 *Lower bound.* By Proposition 2(a), applied to P₊ and to P₋, all 30 indexed rotation vectors lie in T(E_pin). They span a space of dimension 25 on which ℓ vanishes. The vector u = θ(P₋) − θ(P₊) also lies in T(E_pin), and ℓ(u) = π − (−3π) = 4π ≠ 0, so u is not in that span. Hence dim T(E_pin) ≥ 26.
 
-So Λ(E_pin) ⊆ {Hθ = h}, both of dimension 26, and Λ(E_pin) = {Hθ = h}. This proves (a).
+So Λ(E_pin) ⊆ {Hθ = h}, with 26 ≤ dim Λ(E_pin) ≤ dim {Hθ = h} ≤ 26. Hence Λ(E_pin) = {Hθ = h}, of dimension 26. This proves (a).
 
 **(b)** *The certificate.* For x > 0 and two labels X = {x_0, x_1} forming one pair and Y = {y_0, y_1} forming the next pair, let G_{XY}(x) be computed as follows: put p_{x_0} = (0,0), p_{x_1} = (x,0); for y ∈ Y put p_y at distance |Δ_{x_0} Δ_y| from p_{x_0} and |Δ_{x_1} Δ_y| from p_{x_1}, on the side of sign χ_E(x_0,x_1,y), that is p_y = (u, χ_E(x_0,x_1,y) √(h²)) with u = (|Δ_{x_0}Δ_y|² − |Δ_{x_1}Δ_y|² + x²)/(2x) and h² = |Δ_{x_0}Δ_y|² − u²; and return |p_{y_0} p_{y_1}|. Put F(a) = G_{CA}(G_{BC}(G_{AB}(a))) − a, where AB uses (X,Y) = (A,B), BC uses (B,C), CA uses (C,A).
 
-Reported external computations (not included in this standalone package) (L) evaluates this in outward-rounded interval arithmetic over the whole bracket I = [lo, hi] (enclosed by I_A), lo = 15807105787/5000000000, hi = 1264568463/400000000, and certifies:
+The Lean Solution (`Pinwheel.lean` §5, `E_pin_part_b`) evaluates this in exact rational interval arithmetic. Interval endpoints are exact rationals, and each operation is proved to enclose the true real value. Each square root is enclosed by a rational witness interval, checked against its radicand; there are nine such witnesses for the three block steps. Over the whole bracket I = [lo, hi], lo = 15807105787/5000000000, hi = 1264568463/400000000, it checks:
 1. every h² that occurs has a positive lower bound, so each step is defined and continuous on I (and the intermediate lengths b = G_{AB}(a) ∈ I_B, c = G_{BC}(b) ∈ I_C are positive);
 2. in each of the three placed blocks, all four triples have the strict sign χ_E (the determinant enclosure excludes 0 on the correct side);
-3. F(lo) > 0 and F(hi) < 0, using separately outward-rounded enclosures of the two rational endpoints.
+3. F(lo) > 0 and F(hi) < 0, evaluating F at the two rational endpoints as point intervals.
 
-By continuity and the intermediate value theorem there is a* ∈ I with F(a*) = 0. Put b* = G_{AB}(a*) and c* = G_{BC}(b*). Then G_{CA}(c*) = a*.
+By continuity and the intermediate value theorem (Mathlib's `intermediate_value_Icc'`) there is a* ∈ I with F(a*) = 0. Put b* = G_{AB}(a*) and c* = G_{BC}(b*). Then G_{CA}(c*) = a*.
 
 *Blocks.* The placement for G_{AB}(a*) is a set of four points on the labels {1,6,2,3} with |p_1p_6| = a*, cross distances those of Δ, and |p_2p_3| = b*; by item 2 its chirotope is χ_E on this block, so it is a configuration. The same holds for {2,3,4,5} (with b*, Δ cross distances, c*) and {4,5,1,6} (with c*, Δ cross distances, G_{CA}(c*) = a*). These are exactly the restrictions of d to the three blocks.
 
-*d is a length array.* d is symmetric and positive. A triple with two labels in one pair lies in a block, and its three lengths are side lengths of a non-degenerate triangle of the block configuration, so they satisfy the strict triangle inequalities. A transversal triple has all three lengths from Δ, which is a configuration (reported external computations (not included in this standalone package), L).
+*d is a length array.* d is symmetric and positive. A triple with two labels in one pair lies in a block, and its three lengths are side lengths of a non-degenerate triangle of the block configuration, so they satisfy the strict triangle inequalities. A transversal triple has all three lengths from Δ, which is a configuration with integer coordinates (`Pinwheel.lean`, `isConfig_Delta_pin`).
 
-*θ(d) ∈ Λ(E_pin) ∩ Σ.* θ(d) ∈ (0,π)^60. It satisfies (T) (angle sums of triangles). The angles at slots inside a block are those of the block configuration, which has chirotope χ_E there, so the block relations (S_{χ_E}) hold by Lemma 1. The angles at transversal slots are those of Δ, and every Kawasaki relation uses only transversal slots; Δ has constant transversal sign (reported external computations (not included in this standalone package), L), so Lemma K applied to Δ gives the Kawasaki relations. By (a), θ(d) ∈ Λ(E_pin). By the last sentence of Lemma 3, θ(d) ∈ Σ.
+*θ(d) ∈ Λ(E_pin) ∩ Σ.* θ(d) ∈ (0,π)^60. It satisfies (T) (angle sums of triangles). The angles at slots inside a block are those of the block configuration, which has chirotope χ_E there, so the block relations (S_{χ_E}) hold by Lemma 1. The angles at transversal slots are those of Δ, and every Kawasaki relation uses only transversal slots; Δ has constant transversal sign (`Pinwheel.lean`, `chirotopeOf_Delta_pin`), so Lemma K applied to Δ gives the Kawasaki relations. By (a), θ(d) ∈ Λ(E_pin). By the last sentence of Lemma 3, θ(d) ∈ Σ.
 
 *Not realizable.* For points x_0, …, x_3 in a Euclidean space let G be the Gram matrix of x_i − x_0, i = 1, 2, 3. In the bordered Cayley–Menger matrix, subtract the row of x_0 from the rows of x_1, x_2, x_3 and then the column of x_0 from their columns. The entry at (x_i, x_j), i, j ≥ 1, becomes |x_ix_j|² − |x_ix_0|² − |x_0x_j|² = −2G_{ij}; the border entries in those rows and columns become 0, while row and column x_0 keep the border entry 1. Expanding along the border row gives CM = −det(−2G) = 8 det G. If the four points lie in a plane, the three vectors x_i − x_0 are linearly dependent, so det G = 0 and CM = 0. (For any four points, det G ≥ 0, since G is a Gram matrix.)
 
-Suppose θ(d) = θ(Q) for a configuration Q. By Lemma 4, |q_xq_y| = λd_{xy} for all x ≠ y, with λ > 0. Then CM_{2346}(λd) = 0. Each entry d² scales by λ², and the bordered 5 × 5 determinant is homogeneous of degree 3 in these entries, so CM_{2346}(λd) = λ⁶ CM_{2346}(d). But reported external computations (not included in this standalone package) (L) evaluates CM_{2346} and CM_{1234} in interval arithmetic with d_{16}, d_{23}, d_{45} replaced by their enclosures a* ∈ I_A, b* ∈ I_B, c* ∈ I_C, and certifies both have negative upper bounds. So CM_{2346}(d) < 0, a contradiction. Hence θ(d) is not realizable, and class-wide Conjecture 1 (and so Conjecture 2) fails for E_pin. The negative upper bounds hold over the full enclosures. The printed values −287809.9 and −173292.8 are rounded midpoints of the determinant enclosures. A separate numerical check uses the three distance midpoints mid(I_A), mid(I_B), mid(I_C) independently in slots 16, 23, 45. Those midpoints need not solve the block equations. Neither diagnostic enters the proof.
+Suppose θ(d) = θ(Q) for a configuration Q. By Lemma 4, |q_xq_y| = λd_{xy} for all x ≠ y, with λ > 0. Then CM_{2346}(λd) = 0. Each entry d² scales by λ², and the bordered 5 × 5 determinant is homogeneous of degree 3 in these entries, so CM_{2346}(λd) = λ⁶ CM_{2346}(d). But in Lean CM is expanded exactly as a 22-term polynomial in the squared lengths (`cayleyMenger4_eq_poly`). It is evaluated in exact rational interval arithmetic with d_{16}, d_{23}, d_{45} replaced by their enclosures, and both CM_{2346} and CM_{1234} get negative upper bounds (0-based in Lean: `cayleyMenger4 d 1 2 3 5 < 0` and `cayleyMenger4 d 0 1 2 3 < 0`). So CM_{2346}(d) < 0, a contradiction. Hence θ(d) is not realizable, and class-wide Conjecture 1 (and so Conjecture 2) fails for E_pin. The negative upper bounds hold over the full enclosures. The external script reported external computations (not included in this standalone package) (L) repeats this computation in floating-point interval arithmetic and prints the rounded midpoints −287809.9 and −173292.8 of its determinant enclosures. A separate numerical check there uses the three distance midpoints mid(I_A), mid(I_B), mid(I_C) independently in slots 16, 23, 45. Those midpoints need not solve the block equations. Neither diagnostic enters the proof.
 
 **(b′) An explicit family without root isolation.** Fix t > 2. Start with U(t) as in the statement. Its eight transversal determinants D_{abc} in lexicographic product order (a,b,c) ∈ A × B × C, with each pair increasing, are
 
@@ -547,7 +568,7 @@ These strict signs show that every block triple is a nondegenerate triangle. The
 
 Suppose there is a Euclidean drawing of these distances in any dimension, rescaled to remove the common factor. Let O be the midpoint of 15, a segment of length 6. Points 2 and 3 each have equal distances to 1 and 5. By the midpoint identity their squared distances to O are respectively 9 + (t+3)² − 9 and 9 + 2² − 9. The reverse triangle inequality forces d_{23} ≥ (t+3) − 2 = t+1, but (t+1)² − d_{23}² = 2t > 0. This excludes every Euclidean drawing, and Lemma 4 excludes planar realization of the angles. Finally d_{15} is fixed and d_{23} strictly increases, so no two arrays are proportional. The law of sines in connected triples (Lemma 4 applied to arrays as in §17) makes their angle vectors distinct. ∎
 
-**(c)** D′ has integer coordinates; reported external computations (not included in this standalone package) (K) computes χ_{D′} exactly and checks that it has constant transversal sign, that on each block χ_{D′} equals +χ_E or −χ_E (+ on {1,2,3,6} and {2,3,4,5}, − on {1,4,5,6}), and that neither χ_{D′} nor −χ_{D′} is χ₊ or χ₋.
+**(c)** D′ has integer coordinates. In Lean (`Pinwheel.lean`, `E_pin_part_c`), χ_{D′} is computed with exact integer determinants, and it is checked that χ_{D′} has constant transversal sign, that on each block χ_{D′} equals +χ_E or −χ_E (+ on {1,2,3,6} and {2,3,4,5}, − on {1,4,5,6}), and that neither χ_{D′} nor −χ_{D′} is χ₊ or χ₋.
 - θ(D′) satisfies H: (T) by Lemma 1; a block relation (S_{χ_E}) at i holds on θ(D′) by Lemma 1 when χ_{D′} = χ_E on the block, and when χ_{D′} = −χ_E on the block it holds because the relation (S_{−χ_E}) at i, which holds by Lemma 1, is the negative of (S_{χ_E}) at i (all three coefficients and ε change sign); the Kawasaki relations by Lemma K. By (a), θ(D′) ∈ Λ(E_pin). By Lemma 3, θ(D′) ∈ Σ, and θ(D′) is realizable by D′ itself.
 - θ(D′) ∉ R(E_pin): if θ(Q) = θ(D′) then, by Lemmas 4 and 5, Q is a similarity image of D′, so χ_Q = ±χ_{D′}, which is neither χ₊ nor χ₋; so Q ∉ E_pin.
 
@@ -565,7 +586,7 @@ Let θ ∈ (0,π)^M and r(i;j,k) = sin θ_k(i,j) / sin θ_j(i,k) > 0 for distinc
 
 **(a)** *Necessity.* If θ = θ(d), the triangle angle sums give (T), and the last sentence of Lemma 3 gives every ordered sine test.
 
-*Sufficiency.* Assume (T) and all ordered sine tests. Define d_{12} = d_{21} = 1, d_{1j} = d_{j1} = r(1;j,2) for j ≥ 3, and d_{jk} = d_{1j} r(j;k,1) for distinct j, k ≥ 2. All entries are positive.
+*Sufficiency.* Assume (T) and all ordered sine tests. Define d_{xx} = 0 for every x, d_{12} = d_{21} = 1, d_{1j} = d_{j1} = r(1;j,2) for j ≥ 3, and d_{jk} = d_{1j} r(j;k,1) for distinct j, k ≥ 2. All off-diagonal entries are positive.
 
 *Step 1: d_{1j}/d_{1k} = r(1;j,k) for distinct j, k ≥ 2.* If j = 2 this is 1/r(1;k,2) = r(1;2,k), and k = 2 is the reciprocal case. If j, k ≥ 3, then d_{1j}/d_{1k} = r(1;j,2) r(1;2,k), which equals 1/r(1;k,j) = r(1;j,k) by (C) at node 1 with corners (1,j,2,k).
 
@@ -578,7 +599,7 @@ Let θ ∈ (0,π)^M and r(i;j,k) = sin θ_k(i,j) / sin θ_j(i,k) > 0 for distinc
 
 *Step 4: triangles.* Fix a triple {i,j,k}. By Step 3, d_{ij} : d_{ik} : d_{jk} = sin θ_k(i,j) : sin θ_j(i,k) : sin θ_i(j,k). By (T) the three angles are positive and sum to π, so there is a non-degenerate triangle with these angles, and by the law of sines its sides are proportional to the sines of the opposite angles. So (d_{ij}, d_{ik}, d_{jk}) is a positive multiple of its side lengths: the strict triangle inequalities hold, and the law of cosines returns the angles θ_i(j,k), θ_j(i,k), θ_k(i,j). Hence d is a length array and θ(d) = θ.
 
-*Uniqueness.* If θ(d) = θ(d′), the argument of Lemma 4 applied to the two arrays (the law of sines holds in each triangle of each) gives d′ = λd with λ > 0.
+*Uniqueness.* If θ(d) = θ(d′), the argument of Lemma 4 applied to the two arrays (the law of sines holds in each triangle of each) gives d′_{xy} = λd_{xy} for all x ≠ y, with λ > 0. Both arrays have zero diagonal, so d′ = λd entrywise.
 
 **(b)** If θ(d) = θ(Q) for a configuration Q, Lemma 4 gives |q_xq_y| = λd_{xy}, so d is planar up to scale. Conversely, if |q_xq_y| = λd_{xy}, each triangle of Q is similar to the corresponding triangle of d, so θ(Q) = θ(d).
 

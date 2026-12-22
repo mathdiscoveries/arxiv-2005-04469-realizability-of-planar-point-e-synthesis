@@ -27,7 +27,7 @@ All 18 compared theorems (`C1`–`C18`) are proved unconditionally in `Solution.
 | **C5** | `PlanarAngleClass.prop2_edge_rotations` | Proposition 5 (`N ≥ 4`): edge-rotation vectors lie in `T(E)` and witness irredundancy of each hub sine constraint within the hub family. |
 | **C6** | `PlanarAngleClass.prop3_spatial_witness` | Proposition 4: any non-coplanar spatial witness `X` in `ℝ³` with `θ(X) ∈ Λ(E)` lies in `Λ(E) ∩ Σ`, is non-realizable, and refutes both conjectures for `E`. |
 | **C7** | `PlanarAngleClass.theorem4_classification_N4` | Theorem 8 (`N = 4`): exact census (`14` chirotopes, `8` classes: `6` convex single-chirotope and `2` triangular four-chirotope `C⁺, C⁻`), rank/span of `Λ(C±)`, tetrahedron spatial witnesses, and regular-tetrahedron average. |
-| **C8** | `PlanarAngleClass.theorem5_classification_N5` | Theorem 9 (`N = 5`): exact census (`264` chirotopes, `174` classes: `144` single-chirotope and `30` triangular four-chirotope in one `S₅` orbit), rank-13 `Λ(E) = W_E`, unit square pyramid witness, and equivalence with hull size `≥ 4`. |
+| **C8** | `PlanarAngleClass.theorem5_classification_N5` | Theorem 9 (`N = 5`): exact census (`264` chirotopes, `174` classes: `144` single-chirotope and `30` triangular four-chirotope in one `S₅` orbit), `Λ(E) = W_E` cut out by defining equations of coefficient rank `13`, so of dimension `17`, unit square pyramid witness, and equivalence with hull size `≥ 4`. |
 | **C9** | `PlanarAngleClass.lemmaX_extreme_vertex` | Lemma 10: shared radial system plus agreement on triples incident to one vertex (or an extreme sector triple) forces equality of chirotopes. |
 | **C10** | `PlanarAngleClass.theorem6_hull_ge_four` | Theorem 11 (`N ≥ 4`): hull size `≥ 4` implies single-chirotope and both conjectures already under the hub sine constraints. |
 | **C11** | `PlanarAngleClass.prop7_N6_triangular_single` | Proposition 12 (`N = 6`): explicit integer configuration `P₆` is triangular and generates a single-chirotope class. |
@@ -55,7 +55,7 @@ All 18 compared theorems (`C1`–`C18`) are proved unconditionally in `Solution.
 - `PlanarAngleClass/Pinwheel.lean`: Geometry of `E_pin` and proof of **C16** (`theorem13_pinwheel_class`).
 - `PlanarAngleClass/ClassN6.lean`: Exact `N = 6` classification, triangular single-chirotope insertion, and proofs of **C1**, **C11**, **C12**, **C15**, and **C18**.
 - `PlanarAngleClass/Sanity.lean`: All 9 exact outer-binder `∃ binders, True` hypothesis-satisfiability / binder-inhabitation witnesses (`*_hyp_sat`) for quantified compared theorems, 6 deeper inner premise-set witnesses (`*_inner_premise_set`), and affirmative and negative tests covering every testable definition in `Challenge.lean`.
-- `PlanarAngleClass/Verify.lean`: Explicit `#check` and `#print axioms` audit covering all 375 explicitly listed public declarations in `PlanarAngleClass/Verify.lean`.
+- `PlanarAngleClass/Verify.lean`: Explicit `#check` and `#print axioms` audit: 375 `#print axioms` queries, namely the 18 compared theorems and 357 supporting theorems. Definitions such as `Slot` and `IsLengthArray` are not part of this count.
 
 ## Prior Work
 

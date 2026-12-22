@@ -206,7 +206,7 @@ alignment:
     - name: "theorem4_classification_N4"
       informal: "At N = 4 there are 14 realizable chirotopes and 8 equivalency classes (6 convex single-chirotope passing both conjectures, and 2 triangular four-chirotope classes C+ and C- sharing the 8-dimensional (T) flat, witnessing spatial tetrahedra and the regular tetrahedron pi/3 average, and failing both conjectures)."
     - name: "theorem5_classification_N5"
-      informal: "At N = 5 there are 264 realizable chirotopes and 174 equivalency classes (144 single-chirotope with hull size 4 or 5, and 30 triangular four-chirotope classes forming one S_5 orbit with rank-13 Lambda(E) = W_E and unit square pyramid spatial witness), so Conjecture 1 <=> Conjecture 2 <=> single-chirotope <=> hull size >= 4."
+      informal: "At N = 5 there are 264 realizable chirotopes and 174 equivalency classes (144 single-chirotope with hull size 4 or 5, and 30 triangular four-chirotope classes forming one S_5 orbit with Lambda(E) = W_E cut out by defining equations of coefficient rank 13, so of dimension 17, and unit square pyramid spatial witness), so Conjecture 1 <=> Conjecture 2 <=> single-chirotope <=> hull size >= 4."
     - name: "lemmaX_extreme_vertex"
       informal: "For configurations P, Q sharing a radial system, agreeing on all triples containing A forces chi_Q = chi_P, and if all other points lie in the open angular sector at p_A between p_B and p_C then chi_Q(A,B,C) = chi_P(A,B,C) forces chi_Q = chi_P."
     - name: "theorem6_hull_ge_four"

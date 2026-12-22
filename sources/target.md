@@ -35,7 +35,7 @@ Definition 1 asks for one planar drawing realizing all labelled angles simultane
 - *Relabelling.* For a permutation π of V, the configuration Q = πP has q_{π(a)} = p_a.
 
 - *Kawasaki relation.* For three disjoint pairs A = {a_0,a_1}, B = {b_0,b_1}, C = {c_0,c_1} of labels and a node x in one pair, with the other two pairs written {y_0,y_1}, {z_0,z_1}, the Kawasaki relation at x is θ_x(y_0,z_0) − θ_x(y_0,z_1) + θ_x(y_1,z_1) − θ_x(y_1,z_0) = 0. A chirotope χ has *constant transversal sign* for (A,B,C) if χ(a,b,c) is the same for all a ∈ A, b ∈ B, c ∈ C.
-- *Angle vector of a length array.* A *length array* is d = (d_{xy}) with d_{xy} = d_{yx} > 0 for x ≠ y in V, satisfying the strict triangle inequalities d_{xy} < d_{xz} + d_{yz} for all distinct x, y, z. Its angle vector θ(d) ∈ (0,π)^M has coordinate θ_i(j,k) = the angle at i of the triangle with side lengths d_{ij}, d_{ik}, d_{jk} (law of cosines). d is *planar up to scale* if there are λ > 0 and a configuration Q with |q_x q_y| = λ d_{xy} for all x ≠ y. For four labels w, x, y, z, CM_{wxyz}(d) is the Cayley–Menger determinant det [[0,1,1,1,1],[1,0,d²_{wx},d²_{wy},d²_{wz}],[1,d²_{xw},0,d²_{xy},d²_{xz}],[1,d²_{yw},d²_{yx},0,d²_{yz}],[1,d²_{zw},d²_{zx},d²_{zy},0]].
+- *Angle vector of a length array.* A *length array* is d = (d_{xy})_{x,y ∈ V} with d_{xx} = 0 for every x ∈ V and d_{xy} = d_{yx} > 0 for x ≠ y in V (positivity is required only off the diagonal), satisfying the strict triangle inequalities d_{xy} < d_{xz} + d_{yz} for all distinct x, y, z. Its angle vector θ(d) ∈ (0,π)^M has coordinate θ_i(j,k) = the angle at i of the triangle with side lengths d_{ij}, d_{ik}, d_{jk} (law of cosines). d is *planar up to scale* if there are λ > 0 and a configuration Q with |q_x q_y| = λ d_{xy} for all x ≠ y. For four labels w, x, y, z, CM_{wxyz}(d) is the Cayley–Menger determinant det [[0,1,1,1,1],[1,0,d²_{wx},d²_{wy},d²_{wz}],[1,d²_{xw},0,d²_{xy},d²_{xz}],[1,d²_{yw},d²_{yx},0,d²_{yz}],[1,d²_{zw},d²_{zx},d²_{zy},0]].
 
 **Separate choices of linear constraints.**
 
@@ -178,7 +178,7 @@ Let d(t) agree with its distances except that d_{23}(t) = √(t² + 1). Then d(t
 
 **Theorem 14 (length form of the test, all N ≥ 3).**
 
-(a) For θ ∈ (0,π)^M the following are equivalent: θ satisfies every relation (T) and every ordered sine test (5); θ = θ(d) for a length array d. The array d is unique up to a positive factor, and one choice is: with r(i;j,k) := sin θ_k(i,j) / sin θ_j(i,k), put d_{12} = 1, d_{1j} = r(1;j,2) for j ≥ 3, and d_{jk} = d_{1j} r(j;k,1) for distinct j, k ≥ 2.
+(a) For θ ∈ (0,π)^M the following are equivalent: θ satisfies every relation (T) and every ordered sine test (5); θ = θ(d) for a length array d. The array d is unique up to a positive factor, and one choice is: with r(i;j,k) := sin θ_k(i,j) / sin θ_j(i,k), put d_{xx} = 0 for every x, d_{12} = d_{21} = 1, d_{1j} = d_{j1} = r(1;j,2) for j ≥ 3, and d_{jk} = d_{1j} r(j;k,1) for distinct j, k ≥ 2.
 
 (b) For a length array d, θ(d) is realizable iff d is planar up to scale.
 
