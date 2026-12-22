@@ -11,6 +11,14 @@
       "summary": "standalone reader metadata export"
     },
     {
+      "path": "CITATION.cff",
+      "source_sha256": "8bec5d1653326e75fd8b783c446bdb67b0f301896c1bbb2d9e78c0f85e2dc195",
+      "source_lines": 10,
+      "reader_sha256": "27c4a9c2f81940d5f359d2d6d9ebff5649950e219b373715f60d22b06d0d4985",
+      "reader_lines": 11,
+      "summary": "standalone reader metadata export"
+    },
+    {
       "path": "PlanarAngleClass/fidelity-packet-record.json",
       "source_sha256": "bc6e781f4c58be4edc19eadc257cf67c8eea21d676cd63697788d78ab07f3fd4",
       "source_lines": 263,
