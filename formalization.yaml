@@ -132,6 +132,15 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Algorithmic recovery of compatible order types from a radial system."
+  - title: "A Solution to Two Old Problems by Menger Concerning Angle Spaces"
+    authors:
+      - "Luis Felipe Prieto-Martínez"
+    id: "doi:10.1007/s00009-022-02092-5"
+    type: paper
+    location: "Mediterr. J. Math. 19(4) (2022), Art. 194; preprint https://arxiv.org/abs/2011.12152, version 3 (2021), Lemma 5, Theorem 6, Proposition 7 and Theorem 9 with its proof"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Theorem 6 shows that an angle space with four or more points, not all of them collinear, has a Euclidean-compatible distance exactly when all its four-point subspaces have one, and that this distance is then unique up to scale. For three noncollinear points the triangle sum is the whole test (Proposition 7(a)). Proposition 7(c) tests four points without collinear triples by triangle sums and sine identities, and (EC3) is the ordered sine test used here. The first and third statements of C17 (theorem14_length_form), that the triangle sums and the ordered sine tests characterize the angles of length arrays, unique up to positive scale, are this result for angles in (0, pi). The proof in GeneralTheory.lean is our own. The planarity statement of C17, that the angles are realizable in the plane exactly when the distances are, is in the proof of his Theorem 9, which also states a planar test by unsigned angle sums at each vertex. The statements of C17 on classes are not in that paper. The full preprint was read; the journal PDF was not."
 
 related_formalizations: []
 
