@@ -772,7 +772,7 @@
       "path": "sources/proof.md",
       "source_sha256": "b2b62aef19d6186b6934ebfe25021a54683c1613d7619b14c025670fda128b1a",
       "source_lines": 634,
-      "reader_sha256": "e7ae4e16e88242f8d48721049cfb9187776c2e8d85e04e8c4f0ec2bb7330fa8a",
+      "reader_sha256": "17474ed61713ea367dd1bcb1392d89f36d2f56a01b5fad678c19dbe640345581",
       "reader_lines": 636,
       "summary": "standalone reader metadata export"
     }
