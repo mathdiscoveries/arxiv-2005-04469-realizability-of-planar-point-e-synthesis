@@ -8,6 +8,7 @@ module
 public import PlanarAngleClass.Defs
 public import PlanarAngleClass.Basic
 public import PlanarAngleClass.GeneralTheory
+public import PlanarAngleClass.FiniteTraining
 public import PlanarAngleClass.EdgeRotations
 public import PlanarAngleClass.HullAndInsertion
 public import PlanarAngleClass.CertHelpers

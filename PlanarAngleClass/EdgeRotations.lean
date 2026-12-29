@@ -6,6 +6,8 @@ Authors: Tyler B. Hughes
 module
 
 public import PlanarAngleClass.GeneralTheory
+public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 
 /-!
 # Formal Edge Rotations, One-Edge Flips, and Parabola Chains
@@ -13,6 +15,9 @@ public import PlanarAngleClass.GeneralTheory
 Proves:
 - `prop2_edge_rotations` (Proposition 5, all `N ≥ 4`) via an elementary four-corner
   `Complex.arg` + `Real.arctan` perturbation identity requiring no multivariable calculus
+- `affineSpan_edge_args_eq_top` and `affineSpan_angleVec_image_eq` (used for Proposition 5): near a
+  configuration the edge arguments affinely span `ℝ^𝓔`, so the angle vectors have affine hull
+  `θ(P)` plus the span of the edge-rotation vectors
 - `theorem9_one_edge_flip` (Theorem 6, all `N ≥ 4`)
 - `prop10_parabola_chains_general` (general `m ≥ 3` core of Proposition 7)
 -/
@@ -417,234 +422,245 @@ theorem local_angle_lift {N : ℕ} {P Q : Fin N → Pt2} (hP : IsConfig P) (hQ :
       ring
   rw [hv_ij, hv_ik]; ring
 
-/-- **Proposition 5:** Every edge-rotation vector `δ^{ab}(χ_P)` lies in `T(E)` (proved
-directly by the four-corner perturbation identity). -/
-theorem edgeRotVec_mem_classTransSpace {N : ℕ} {E : Set (Fin N → Pt2)} (hE : IsEquivClass E)
-    {P : Fin N → Pt2} (hP : P ∈ E) {a b : Fin N} (hab : a ≠ b) :
-    edgeRotVec (chirotopeOf P) a b ∈ classTransSpace E := by
-  rcases hE with ⟨P0, hP0, rfl⟩
-  have hPcfg : IsConfig P := hP.1
-  -- Find a small radius δ > 0 so any perturbation within δ preserves chirotope and satisfies hnear
-  have hrad_exists : ∃ δ : ℝ, 0 < δ ∧
+/-- **Chamber radius (Proposition 5, Step 1):** around a non-degenerate configuration `P` there is
+a radius `δ > 0` such that every tuple within `δ` of `P` pointwise is a configuration with the
+chirotope of `P`, and every edge ratio to `P` lies within `1/4` of `1`. -/
+theorem exists_chamber_radius {N : ℕ} {P : Fin N → Pt2} (hPcfg : IsConfig P) :
+    ∃ δ : ℝ, 0 < δ ∧
       ∀ Q : Fin N → Pt2, (∀ i : Fin N, dist2 (Q i) (P i) < δ) →
         IsConfig Q ∧ chirotopeOf Q = chirotopeOf P ∧
-        (∀ x y : Fin N, x ≠ y → ‖(toC (Q y) - toC (Q x)) / (toC (P y) - toC (P x)) - 1‖ < 1 / 4) := by
-    -- Positive lower bound on pairwise distances
-    have hmin_d : ∃ md : ℝ, 0 < md ∧ ∀ x y : Fin N, x ≠ y → md ≤ dist2 (P x) (P y) := by
-      let S := Finset.univ.filter (fun p : Fin N × Fin N => p.1 ≠ p.2)
-      have hSne : S.Nonempty := ⟨(a, b), by simp [S, hab]⟩
-      refine ⟨S.inf' hSne (fun p => dist2 (P p.1) (P p.2)), ?_, ?_⟩
-      · rw [Finset.lt_inf'_iff]; intro p hp
-        simp only [S, Finset.mem_filter, Finset.mem_univ, true_and] at hp
-        exact dist2_pos_of_ne (fun h => hp (hPcfg.1 h))
-      · intro x y hxy
-        exact Finset.inf'_le (fun p : Fin N × Fin N => dist2 (P p.1) (P p.2))
-          (Finset.mem_filter.mpr ⟨Finset.mem_univ (x, y), hxy⟩)
-    rcases hmin_d with ⟨md, hmd, hmd_le⟩
-    -- Positive lower bound on |orientDet| over distinct triples, and upper bound on |P_i - P_j|
-    have hmax_d : ∃ MD : ℝ, 0 < MD ∧ ∀ x y : Fin N, dist2 (P x) (P y) ≤ MD := by
-      let S := (Finset.univ : Finset (Fin N × Fin N))
-      have hSne : S.Nonempty := ⟨(a, b), Finset.mem_univ _⟩
-      refine ⟨S.sup' hSne (fun p => dist2 (P p.1) (P p.2)) + 1, ?_, ?_⟩
-      · have h0 : 0 ≤ S.sup' hSne (fun p => dist2 (P p.1) (P p.2)) :=
-          le_trans (dist2_nonneg _ _) (Finset.le_sup' (fun p : Fin N × Fin N => dist2 (P p.1) (P p.2)) (Finset.mem_univ (a, b)))
-        linarith
-      · intro x y
-        have hle := Finset.le_sup' (fun p : Fin N × Fin N => dist2 (P p.1) (P p.2)) (Finset.mem_univ (x, y))
-        linarith
-    rcases hmax_d with ⟨MD, hMD, hMD_ge⟩
-    have hmin_det : ∃ mdet : ℝ, 0 < mdet ∧
-        ∀ i j k : Fin N, i ≠ j → i ≠ k → j ≠ k → mdet ≤ |orientDet (P i) (P j) (P k)| := by
-      let T := Finset.univ.filter (fun t : Fin N × Fin N × Fin N =>
-        t.1 ≠ t.2.1 ∧ t.1 ≠ t.2.2 ∧ t.2.1 ≠ t.2.2)
-      by_cases hTne : T.Nonempty
-      · refine ⟨T.inf' hTne (fun t => |orientDet (P t.1) (P t.2.1) (P t.2.2)|), ?_, ?_⟩
-        · rw [Finset.lt_inf'_iff]; intro t ht
-          simp only [T, Finset.mem_filter, Finset.mem_univ, true_and] at ht
-          exact abs_pos.mpr (hPcfg.2 t.1 t.2.1 t.2.2 ht.1 ht.2.1 ht.2.2)
-        · intro i j k hij hik hjk
-          exact Finset.inf'_le (fun t : Fin N × Fin N × Fin N => |orientDet (P t.1) (P t.2.1) (P t.2.2)|)
-            (Finset.mem_filter.mpr ⟨Finset.mem_univ (i, j, k), hij, hik, hjk⟩)
-      · refine ⟨1, one_pos, fun i j k hij hik hjk => ?_⟩
-        exfalso; exact hTne ⟨(i, j, k), Finset.mem_filter.mpr ⟨Finset.mem_univ (i, j, k), hij, hik, hjk⟩⟩
-    rcases hmin_det with ⟨mdet, hmdet, hmdet_le⟩
-    -- Pick δ = min (md / 16) (mdet / (16 * (MD + 1)))
-    set δ := min (md / 16) (mdet / (16 * (MD + 1)))
-    have hδ : 0 < δ := lt_min (by positivity) (by positivity)
-    refine ⟨δ, hδ, fun Q hQ => ?_⟩
-    have hδ1 : δ ≤ md / 16 := min_le_left _ _
-    have hδ2 : δ ≤ mdet / (16 * (MD + 1)) := min_le_right _ _
-    -- First show hnear
-    have hnear : ∀ x y : Fin N, x ≠ y →
-        ‖(toC (Q y) - toC (Q x)) / (toC (P y) - toC (P x)) - 1‖ < 1 / 4 := by
-      intro x y hxy
-      have hne : toC (P y) - toC (P x) ≠ 0 := toC_sub_ne_zero (fun h => hxy (hPcfg.1 h))
-      have heq : (toC (Q y) - toC (Q x)) / (toC (P y) - toC (P x)) - 1 =
-          ((toC (Q y) - toC (P y)) - (toC (Q x) - toC (P x))) / (toC (P y) - toC (P x)) := by
-        field_simp; ring
-      rw [heq, norm_div, norm_toC_sub]
-      have hnum : ‖(toC (Q y) - toC (P y)) - (toC (Q x) - toC (P x))‖ < 2 * δ := by
-        have h1 : ‖toC (Q y) - toC (P y)‖ < δ := by rw [norm_toC_sub, dist2_symm]; exact hQ y
-        have h2 : ‖toC (Q x) - toC (P x)‖ < δ := by rw [norm_toC_sub, dist2_symm]; exact hQ x
-        have htri := norm_sub_le (toC (Q y) - toC (P y)) (toC (Q x) - toC (P x))
-        linarith
-      have hden : 0 < dist2 (P x) (P y) := dist2_pos_of_ne (fun h => hxy (hPcfg.1 h))
-      have hmdxy := hmd_le x y hxy
-      rw [div_lt_iff₀ hden]
-      linarith
-    -- Next show |orientDet Q - orientDet P| < mdet for distinct i, j, k
-    have hdet_near : ∀ i j k : Fin N, i ≠ j → i ≠ k → j ≠ k →
-        |orientDet (Q i) (Q j) (Q k) - orientDet (P i) (P j) (P k)| < |orientDet (P i) (P j) (P k)| := by
-      intro i j k hij hik hjk
-      have hcoord : ∀ x : Fin N, |(Q x).1 - (P x).1| ≤ δ ∧ |(Q x).2 - (P x).2| ≤ δ := by
-        intro x
-        have hd := le_of_lt (hQ x)
-        have hsq : ((Q x).1 - (P x).1) ^ 2 + ((Q x).2 - (P x).2) ^ 2 ≤ δ ^ 2 := by
-          have := dist2_sq (Q x) (P x)
-          have h1 : ((P x).1 - (Q x).1) ^ 2 + ((P x).2 - (Q x).2) ^ 2 =
-              ((Q x).1 - (P x).1) ^ 2 + ((Q x).2 - (P x).2) ^ 2 := by ring
-          rw [h1] at this; rw [← this]; nlinarith [dist2_nonneg (Q x) (P x)]
-        constructor
-        · have : ((Q x).1 - (P x).1) ^ 2 ≤ δ ^ 2 := by nlinarith [sq_nonneg ((Q x).2 - (P x).2)]
-          rw [← sq_abs] at this; nlinarith [abs_nonneg ((Q x).1 - (P x).1)]
-        · have : ((Q x).2 - (P x).2) ^ 2 ≤ δ ^ 2 := by nlinarith [sq_nonneg ((Q x).1 - (P x).1)]
-          rw [← sq_abs] at this; nlinarith [abs_nonneg ((Q x).2 - (P x).2)]
-      have hPcoord : ∀ x y : Fin N, |(P y).1 - (P x).1| ≤ MD ∧ |(P y).2 - (P x).2| ≤ MD := by
-        intro x y
-        have hd := hMD_ge x y
-        have hsq : ((P y).1 - (P x).1) ^ 2 + ((P y).2 - (P x).2) ^ 2 ≤ MD ^ 2 := by
-          rw [← dist2_sq]; nlinarith [dist2_nonneg (P x) (P y)]
-        constructor
-        · have : ((P y).1 - (P x).1) ^ 2 ≤ MD ^ 2 := by nlinarith [sq_nonneg ((P y).2 - (P x).2)]
-          rw [← sq_abs] at this; nlinarith [abs_nonneg ((P y).1 - (P x).1)]
-        · have : ((P y).2 - (P x).2) ^ 2 ≤ MD ^ 2 := by nlinarith [sq_nonneg ((P y).1 - (P x).1)]
-          rw [← sq_abs] at this; nlinarith [abs_nonneg ((P y).2 - (P x).2)]
-      set ux := (P j).1 - (P i).1; set uy := (P j).2 - (P i).2
-      set vx := (P k).1 - (P i).1; set vy := (P k).2 - (P i).2
-      set dux := ((Q j).1 - (P j).1) - ((Q i).1 - (P i).1)
-      set duy := ((Q j).2 - (P j).2) - ((Q i).2 - (P i).2)
-      set dvx := ((Q k).1 - (P k).1) - ((Q i).1 - (P i).1)
-      set dvy := ((Q k).2 - (P k).2) - ((Q i).2 - (P i).2)
-      have hdux : |dux| ≤ 2 * δ := by
-        calc |dux| ≤ |(Q j).1 - (P j).1| + |(Q i).1 - (P i).1| := abs_sub _ _
-          _ ≤ 2 * δ := by linarith [(hcoord j).1, (hcoord i).1]
-      have hduy : |duy| ≤ 2 * δ := by
-        calc |duy| ≤ |(Q j).2 - (P j).2| + |(Q i).2 - (P i).2| := abs_sub _ _
-          _ ≤ 2 * δ := by linarith [(hcoord j).2, (hcoord i).2]
-      have hdvx : |dvx| ≤ 2 * δ := by
-        calc |dvx| ≤ |(Q k).1 - (P k).1| + |(Q i).1 - (P i).1| := abs_sub _ _
-          _ ≤ 2 * δ := by linarith [(hcoord k).1, (hcoord i).1]
-      have hdvy : |dvy| ≤ 2 * δ := by
-        calc |dvy| ≤ |(Q k).2 - (P k).2| + |(Q i).2 - (P i).2| := abs_sub _ _
-          _ ≤ 2 * δ := by linarith [(hcoord k).2, (hcoord i).2]
-      have hdiff_eq : orientDet (Q i) (Q j) (Q k) - orientDet (P i) (P j) (P k) =
-          ux * dvy + dux * vy + dux * dvy - (uy * dvx + duy * vx + duy * dvx) := by
-        unfold orientDet; dsimp only [ux, uy, vx, vy, dux, duy, dvx, dvy]; ring
-      have hδ_le_MD : δ ≤ MD := by
-        have h1 := hmd_le a b hab
-        have h2 := hMD_ge a b
-        linarith
-      have hbound : |orientDet (Q i) (Q j) (Q k) - orientDet (P i) (P j) (P k)| ≤
-          8 * MD * δ + 8 * δ ^ 2 := by
-        rw [hdiff_eq]
-        have h1 : |ux * dvy| ≤ MD * (2 * δ) := by
-          rw [abs_mul]; exact mul_le_mul (hPcoord i j).1 hdvy (abs_nonneg _) (le_of_lt hMD)
-        have h2 : |dux * vy| ≤ (2 * δ) * MD := by
-          rw [abs_mul]; exact mul_le_mul hdux (hPcoord i k).2 (abs_nonneg _) (by linarith)
-        have h3 : |dux * dvy| ≤ (2 * δ) * (2 * δ) := by
-          rw [abs_mul]; exact mul_le_mul hdux hdvy (abs_nonneg _) (by linarith)
-        have h4 : |uy * dvx| ≤ MD * (2 * δ) := by
-          rw [abs_mul]; exact mul_le_mul (hPcoord i j).2 hdvx (abs_nonneg _) (le_of_lt hMD)
-        have h5 : |duy * vx| ≤ (2 * δ) * MD := by
-          rw [abs_mul]; exact mul_le_mul hduy (hPcoord i k).1 (abs_nonneg _) (by linarith)
-        have h6 : |duy * dvx| ≤ (2 * δ) * (2 * δ) := by
-          rw [abs_mul]; exact mul_le_mul hduy hdvx (abs_nonneg _) (by linarith)
-        have htri := abs_sub (ux * dvy + dux * vy + dux * dvy) (uy * dvx + duy * vx + duy * dvx)
-        have ha1 := abs_add_le (ux * dvy + dux * vy) (dux * dvy)
-        have ha2 := abs_add_le (ux * dvy) (dux * vy)
-        have hb1 := abs_add_le (uy * dvx + duy * vx) (duy * dvx)
-        have hb2 := abs_add_le (uy * dvx) (duy * vx)
-        linarith
-      have h16 : 8 * MD * δ + 8 * δ ^ 2 < mdet := by
-        have hle : δ * (16 * (MD + 1)) ≤ mdet := by
-          have hpos : 0 < 16 * (MD + 1) := by positivity
-          exact (le_div_iff₀ hpos).mp hδ2
-        have h8 : 8 * δ ^ 2 ≤ 8 * MD * δ := by nlinarith
-        nlinarith
-      exact lt_of_le_of_lt hbound (lt_of_lt_of_le h16 (hmdet_le i j k hij hik hjk))
-    -- Deduce IsConfig Q and chirotopeOf Q = chirotopeOf P
-    have hQinj : Function.Injective Q := by
-      intro x y hxy
-      by_contra hne
-      have h1 := hnear x y hne
-      rw [hxy, sub_self, zero_div, zero_sub, norm_neg, norm_one] at h1
-      linarith
-    have hQdet : ∀ i j k : Fin N, i ≠ j → i ≠ k → j ≠ k →
-        orientDet (Q i) (Q j) (Q k) ≠ 0 ∧ signR (orientDet (Q i) (Q j) (Q k)) = signR (orientDet (P i) (P j) (P k)) := by
-      intro i j k hij hik hjk
-      have hdn := hdet_near i j k hij hik hjk
-      rcases lt_or_gt_of_ne (hPcfg.2 i j k hij hik hjk) with hneg | hpos
-      · rw [abs_of_neg hneg] at hdn
-        have hQn : orientDet (Q i) (Q j) (Q k) < 0 := by linarith [(abs_lt.mp hdn).2]
-        exact ⟨ne_of_lt hQn, by rw [signR_eq_neg_one_iff.mpr hQn, signR_eq_neg_one_iff.mpr hneg]⟩
-      · rw [abs_of_pos hpos] at hdn
-        have hQp : 0 < orientDet (Q i) (Q j) (Q k) := by linarith [(abs_lt.mp hdn).1]
-        exact ⟨ne_of_gt hQp, by rw [signR_eq_one_iff.mpr hQp, signR_eq_one_iff.mpr hpos]⟩
-    refine ⟨⟨hQinj, fun i j k hij hik hjk => (hQdet i j k hij hik hjk).1⟩, ?_, hnear⟩
+        (∀ x y : Fin N, x ≠ y →
+          ‖(toC (Q y) - toC (Q x)) / (toC (P y) - toC (P x)) - 1‖ < 1 / 4) := by
+  by_cases hex : ∃ a b : Fin N, a ≠ b
+  swap
+  · have hall : ∀ a b : Fin N, a = b := fun a b => by
+      by_contra h; exact hex ⟨a, b, h⟩
+    refine ⟨1, one_pos, fun Q _ => ⟨⟨fun x y _ => hall x y, fun i j _ hij => absurd (hall i j) hij⟩,
+      ?_, fun x y hxy => absurd (hall x y) hxy⟩⟩
     funext i j k
-    by_cases hij : i = j
-    · subst hij; simp [chirotopeOf, orientDet_self12]
-    · by_cases hik : i = k
-      · subst hik; simp [chirotopeOf, orientDet_self13]
-      · by_cases hjk : j = k
-        · subst hjk; simp [chirotopeOf, orientDet_self23]
-        · exact (hQdet i j k hij hik hjk).2
-  rcases hrad_exists with ⟨δ, hδ, hball⟩
-  -- Without loss of generality assume a < b (since edgeRotVec χ b a = edgeRotVec χ a b)
-  have hsym_rot : edgeRotVec (chirotopeOf P) a b = edgeRotVec (chirotopeOf P) b a := by
-    funext s; unfold edgeRotVec
-    simp only [hab, hab.symm, ↓reduceIte]
-    have h12 := ne_of_lt s.hp1_lt_p2
-    split_ifs <;> first | rfl | (exfalso; grind)
-  wlog hlt : a < b generalizing a b
-  · rw [hsym_rot]
-    exact this hab.symm hsym_rot.symm (lt_of_le_of_ne (not_lt.mp hlt) hab.symm)
+    rw [hall j i]; simp [chirotopeOf, orientDet_self12]
+  obtain ⟨a, b, hab⟩ := hex
+  -- Positive lower bound on pairwise distances
+  have hmin_d : ∃ md : ℝ, 0 < md ∧ ∀ x y : Fin N, x ≠ y → md ≤ dist2 (P x) (P y) := by
+    let S := Finset.univ.filter (fun p : Fin N × Fin N => p.1 ≠ p.2)
+    have hSne : S.Nonempty := ⟨(a, b), by simp [S, hab]⟩
+    refine ⟨S.inf' hSne (fun p => dist2 (P p.1) (P p.2)), ?_, ?_⟩
+    · rw [Finset.lt_inf'_iff]; intro p hp
+      simp only [S, Finset.mem_filter, Finset.mem_univ, true_and] at hp
+      exact dist2_pos_of_ne (fun h => hp (hPcfg.1 h))
+    · intro x y hxy
+      exact Finset.inf'_le (fun p : Fin N × Fin N => dist2 (P p.1) (P p.2))
+        (Finset.mem_filter.mpr ⟨Finset.mem_univ (x, y), hxy⟩)
+  rcases hmin_d with ⟨md, hmd, hmd_le⟩
+  -- Positive lower bound on |orientDet| over distinct triples, and upper bound on |P_i - P_j|
+  have hmax_d : ∃ MD : ℝ, 0 < MD ∧ ∀ x y : Fin N, dist2 (P x) (P y) ≤ MD := by
+    let S := (Finset.univ : Finset (Fin N × Fin N))
+    have hSne : S.Nonempty := ⟨(a, b), Finset.mem_univ _⟩
+    refine ⟨S.sup' hSne (fun p => dist2 (P p.1) (P p.2)) + 1, ?_, ?_⟩
+    · have h0 : 0 ≤ S.sup' hSne (fun p => dist2 (P p.1) (P p.2)) :=
+        le_trans (dist2_nonneg _ _) (Finset.le_sup' (fun p : Fin N × Fin N => dist2 (P p.1) (P p.2)) (Finset.mem_univ (a, b)))
+      linarith
+    · intro x y
+      have hle := Finset.le_sup' (fun p : Fin N × Fin N => dist2 (P p.1) (P p.2)) (Finset.mem_univ (x, y))
+      linarith
+  rcases hmax_d with ⟨MD, hMD, hMD_ge⟩
+  have hmin_det : ∃ mdet : ℝ, 0 < mdet ∧
+      ∀ i j k : Fin N, i ≠ j → i ≠ k → j ≠ k → mdet ≤ |orientDet (P i) (P j) (P k)| := by
+    let T := Finset.univ.filter (fun t : Fin N × Fin N × Fin N =>
+      t.1 ≠ t.2.1 ∧ t.1 ≠ t.2.2 ∧ t.2.1 ≠ t.2.2)
+    by_cases hTne : T.Nonempty
+    · refine ⟨T.inf' hTne (fun t => |orientDet (P t.1) (P t.2.1) (P t.2.2)|), ?_, ?_⟩
+      · rw [Finset.lt_inf'_iff]; intro t ht
+        simp only [T, Finset.mem_filter, Finset.mem_univ, true_and] at ht
+        exact abs_pos.mpr (hPcfg.2 t.1 t.2.1 t.2.2 ht.1 ht.2.1 ht.2.2)
+      · intro i j k hij hik hjk
+        exact Finset.inf'_le (fun t : Fin N × Fin N × Fin N => |orientDet (P t.1) (P t.2.1) (P t.2.2)|)
+          (Finset.mem_filter.mpr ⟨Finset.mem_univ (i, j, k), hij, hik, hjk⟩)
+    · refine ⟨1, one_pos, fun i j k hij hik hjk => ?_⟩
+      exfalso; exact hTne ⟨(i, j, k), Finset.mem_filter.mpr ⟨Finset.mem_univ (i, j, k), hij, hik, hjk⟩⟩
+  rcases hmin_det with ⟨mdet, hmdet, hmdet_le⟩
+  -- Pick δ = min (md / 16) (mdet / (16 * (MD + 1)))
+  set δ := min (md / 16) (mdet / (16 * (MD + 1)))
+  have hδ : 0 < δ := lt_min (by positivity) (by positivity)
+  refine ⟨δ, hδ, fun Q hQ => ?_⟩
+  have hδ1 : δ ≤ md / 16 := min_le_left _ _
+  have hδ2 : δ ≤ mdet / (16 * (MD + 1)) := min_le_right _ _
+  -- First show hnear
+  have hnear : ∀ x y : Fin N, x ≠ y →
+      ‖(toC (Q y) - toC (Q x)) / (toC (P y) - toC (P x)) - 1‖ < 1 / 4 := by
+    intro x y hxy
+    have hne : toC (P y) - toC (P x) ≠ 0 := toC_sub_ne_zero (fun h => hxy (hPcfg.1 h))
+    have heq : (toC (Q y) - toC (Q x)) / (toC (P y) - toC (P x)) - 1 =
+        ((toC (Q y) - toC (P y)) - (toC (Q x) - toC (P x))) / (toC (P y) - toC (P x)) := by
+      field_simp; ring
+    rw [heq, norm_div, norm_toC_sub]
+    have hnum : ‖(toC (Q y) - toC (P y)) - (toC (Q x) - toC (P x))‖ < 2 * δ := by
+      have h1 : ‖toC (Q y) - toC (P y)‖ < δ := by rw [norm_toC_sub, dist2_symm]; exact hQ y
+      have h2 : ‖toC (Q x) - toC (P x)‖ < δ := by rw [norm_toC_sub, dist2_symm]; exact hQ x
+      have htri := norm_sub_le (toC (Q y) - toC (P y)) (toC (Q x) - toC (P x))
+      linarith
+    have hden : 0 < dist2 (P x) (P y) := dist2_pos_of_ne (fun h => hxy (hPcfg.1 h))
+    have hmdxy := hmd_le x y hxy
+    rw [div_lt_iff₀ hden]
+    linarith
+  -- Next show |orientDet Q - orientDet P| < mdet for distinct i, j, k
+  have hdet_near : ∀ i j k : Fin N, i ≠ j → i ≠ k → j ≠ k →
+      |orientDet (Q i) (Q j) (Q k) - orientDet (P i) (P j) (P k)| < |orientDet (P i) (P j) (P k)| := by
+    intro i j k hij hik hjk
+    have hcoord : ∀ x : Fin N, |(Q x).1 - (P x).1| ≤ δ ∧ |(Q x).2 - (P x).2| ≤ δ := by
+      intro x
+      have hd := le_of_lt (hQ x)
+      have hsq : ((Q x).1 - (P x).1) ^ 2 + ((Q x).2 - (P x).2) ^ 2 ≤ δ ^ 2 := by
+        have := dist2_sq (Q x) (P x)
+        have h1 : ((P x).1 - (Q x).1) ^ 2 + ((P x).2 - (Q x).2) ^ 2 =
+            ((Q x).1 - (P x).1) ^ 2 + ((Q x).2 - (P x).2) ^ 2 := by ring
+        rw [h1] at this; rw [← this]; nlinarith [dist2_nonneg (Q x) (P x)]
+      constructor
+      · have : ((Q x).1 - (P x).1) ^ 2 ≤ δ ^ 2 := by nlinarith [sq_nonneg ((Q x).2 - (P x).2)]
+        rw [← sq_abs] at this; nlinarith [abs_nonneg ((Q x).1 - (P x).1)]
+      · have : ((Q x).2 - (P x).2) ^ 2 ≤ δ ^ 2 := by nlinarith [sq_nonneg ((Q x).1 - (P x).1)]
+        rw [← sq_abs] at this; nlinarith [abs_nonneg ((Q x).2 - (P x).2)]
+    have hPcoord : ∀ x y : Fin N, |(P y).1 - (P x).1| ≤ MD ∧ |(P y).2 - (P x).2| ≤ MD := by
+      intro x y
+      have hd := hMD_ge x y
+      have hsq : ((P y).1 - (P x).1) ^ 2 + ((P y).2 - (P x).2) ^ 2 ≤ MD ^ 2 := by
+        rw [← dist2_sq]; nlinarith [dist2_nonneg (P x) (P y)]
+      constructor
+      · have : ((P y).1 - (P x).1) ^ 2 ≤ MD ^ 2 := by nlinarith [sq_nonneg ((P y).2 - (P x).2)]
+        rw [← sq_abs] at this; nlinarith [abs_nonneg ((P y).1 - (P x).1)]
+      · have : ((P y).2 - (P x).2) ^ 2 ≤ MD ^ 2 := by nlinarith [sq_nonneg ((P y).1 - (P x).1)]
+        rw [← sq_abs] at this; nlinarith [abs_nonneg ((P y).2 - (P x).2)]
+    set ux := (P j).1 - (P i).1; set uy := (P j).2 - (P i).2
+    set vx := (P k).1 - (P i).1; set vy := (P k).2 - (P i).2
+    set dux := ((Q j).1 - (P j).1) - ((Q i).1 - (P i).1)
+    set duy := ((Q j).2 - (P j).2) - ((Q i).2 - (P i).2)
+    set dvx := ((Q k).1 - (P k).1) - ((Q i).1 - (P i).1)
+    set dvy := ((Q k).2 - (P k).2) - ((Q i).2 - (P i).2)
+    have hdux : |dux| ≤ 2 * δ := by
+      calc |dux| ≤ |(Q j).1 - (P j).1| + |(Q i).1 - (P i).1| := abs_sub _ _
+        _ ≤ 2 * δ := by linarith [(hcoord j).1, (hcoord i).1]
+    have hduy : |duy| ≤ 2 * δ := by
+      calc |duy| ≤ |(Q j).2 - (P j).2| + |(Q i).2 - (P i).2| := abs_sub _ _
+        _ ≤ 2 * δ := by linarith [(hcoord j).2, (hcoord i).2]
+    have hdvx : |dvx| ≤ 2 * δ := by
+      calc |dvx| ≤ |(Q k).1 - (P k).1| + |(Q i).1 - (P i).1| := abs_sub _ _
+        _ ≤ 2 * δ := by linarith [(hcoord k).1, (hcoord i).1]
+    have hdvy : |dvy| ≤ 2 * δ := by
+      calc |dvy| ≤ |(Q k).2 - (P k).2| + |(Q i).2 - (P i).2| := abs_sub _ _
+        _ ≤ 2 * δ := by linarith [(hcoord k).2, (hcoord i).2]
+    have hdiff_eq : orientDet (Q i) (Q j) (Q k) - orientDet (P i) (P j) (P k) =
+        ux * dvy + dux * vy + dux * dvy - (uy * dvx + duy * vx + duy * dvx) := by
+      unfold orientDet; dsimp only [ux, uy, vx, vy, dux, duy, dvx, dvy]; ring
+    have hδ_le_MD : δ ≤ MD := by
+      have h1 := hmd_le a b hab
+      have h2 := hMD_ge a b
+      linarith
+    have hbound : |orientDet (Q i) (Q j) (Q k) - orientDet (P i) (P j) (P k)| ≤
+        8 * MD * δ + 8 * δ ^ 2 := by
+      rw [hdiff_eq]
+      have h1 : |ux * dvy| ≤ MD * (2 * δ) := by
+        rw [abs_mul]; exact mul_le_mul (hPcoord i j).1 hdvy (abs_nonneg _) (le_of_lt hMD)
+      have h2 : |dux * vy| ≤ (2 * δ) * MD := by
+        rw [abs_mul]; exact mul_le_mul hdux (hPcoord i k).2 (abs_nonneg _) (by linarith)
+      have h3 : |dux * dvy| ≤ (2 * δ) * (2 * δ) := by
+        rw [abs_mul]; exact mul_le_mul hdux hdvy (abs_nonneg _) (by linarith)
+      have h4 : |uy * dvx| ≤ MD * (2 * δ) := by
+        rw [abs_mul]; exact mul_le_mul (hPcoord i j).2 hdvx (abs_nonneg _) (le_of_lt hMD)
+      have h5 : |duy * vx| ≤ (2 * δ) * MD := by
+        rw [abs_mul]; exact mul_le_mul hduy (hPcoord i k).1 (abs_nonneg _) (by linarith)
+      have h6 : |duy * dvx| ≤ (2 * δ) * (2 * δ) := by
+        rw [abs_mul]; exact mul_le_mul hduy hdvx (abs_nonneg _) (by linarith)
+      have htri := abs_sub (ux * dvy + dux * vy + dux * dvy) (uy * dvx + duy * vx + duy * dvx)
+      have ha1 := abs_add_le (ux * dvy + dux * vy) (dux * dvy)
+      have ha2 := abs_add_le (ux * dvy) (dux * vy)
+      have hb1 := abs_add_le (uy * dvx + duy * vx) (duy * dvx)
+      have hb2 := abs_add_le (uy * dvx) (duy * vx)
+      linarith
+    have h16 : 8 * MD * δ + 8 * δ ^ 2 < mdet := by
+      have hle : δ * (16 * (MD + 1)) ≤ mdet := by
+        have hpos : 0 < 16 * (MD + 1) := by positivity
+        exact (le_div_iff₀ hpos).mp hδ2
+      have h8 : 8 * δ ^ 2 ≤ 8 * MD * δ := by nlinarith
+      nlinarith
+    exact lt_of_le_of_lt hbound (lt_of_lt_of_le h16 (hmdet_le i j k hij hik hjk))
+  -- Deduce IsConfig Q and chirotopeOf Q = chirotopeOf P
+  have hQinj : Function.Injective Q := by
+    intro x y hxy
+    by_contra hne
+    have h1 := hnear x y hne
+    rw [hxy, sub_self, zero_div, zero_sub, norm_neg, norm_one] at h1
+    linarith
+  have hQdet : ∀ i j k : Fin N, i ≠ j → i ≠ k → j ≠ k →
+      orientDet (Q i) (Q j) (Q k) ≠ 0 ∧ signR (orientDet (Q i) (Q j) (Q k)) = signR (orientDet (P i) (P j) (P k)) := by
+    intro i j k hij hik hjk
+    have hdn := hdet_near i j k hij hik hjk
+    rcases lt_or_gt_of_ne (hPcfg.2 i j k hij hik hjk) with hneg | hpos
+    · rw [abs_of_neg hneg] at hdn
+      have hQn : orientDet (Q i) (Q j) (Q k) < 0 := by linarith [(abs_lt.mp hdn).2]
+      exact ⟨ne_of_lt hQn, by rw [signR_eq_neg_one_iff.mpr hQn, signR_eq_neg_one_iff.mpr hneg]⟩
+    · rw [abs_of_pos hpos] at hdn
+      have hQp : 0 < orientDet (Q i) (Q j) (Q k) := by linarith [(abs_lt.mp hdn).1]
+      exact ⟨ne_of_gt hQp, by rw [signR_eq_one_iff.mpr hQp, signR_eq_one_iff.mpr hpos]⟩
+  refine ⟨⟨hQinj, fun i j k hij hik hjk => (hQdet i j k hij hik hjk).1⟩, ?_, hnear⟩
+  funext i j k
+  by_cases hij : i = j
+  · subst hij; simp [chirotopeOf, orientDet_self12]
+  · by_cases hik : i = k
+    · subst hik; simp [chirotopeOf, orientDet_self13]
+    · by_cases hjk : j = k
+      · subst hjk; simp [chirotopeOf, orientDet_self23]
+      · exact (hQdet i j k hij hik hjk).2
+
+/-- **Four-corner edge identity (Proposition 5, Step 3):** For distinct points `P`, labels `a < b`
+and any radius `r > 0`, there are three tuples within `r` of `P` (move `p_a` perpendicularly to the
+edge, move `p_b` along it, make both moves) whose alternating combination of edge arguments relative
+to `P` vanishes on every edge except `{a, b}`, where it is a nonzero number `c`. -/
+theorem exists_four_corner_edge_args {N : ℕ} {P : Fin N → Pt2} (hP : Function.Injective P)
+    {a b : Fin N} (hlt : a < b) {r : ℝ} (hr : 0 < r) :
+    ∃ (Q11 Q10 Q01 : Fin N → Pt2) (c : ℝ), c ≠ 0 ∧
+      (∀ i, dist2 (Q11 i) (P i) < r) ∧ (∀ i, dist2 (Q10 i) (P i) < r) ∧
+      (∀ i, dist2 (Q01 i) (P i) < r) ∧
+      ∀ x y : Fin N, x < y →
+        Complex.arg ((toC (Q11 y) - toC (Q11 x)) / (toC (P y) - toC (P x))) -
+        Complex.arg ((toC (Q10 y) - toC (Q10 x)) / (toC (P y) - toC (P x))) -
+        (Complex.arg ((toC (Q01 y) - toC (Q01 x)) / (toC (P y) - toC (P x))) -
+         Complex.arg ((toC (P y) - toC (P x)) / (toC (P y) - toC (P x)))) =
+          if (x, y) = (a, b) then c else 0 := by
+  have hab : a ≠ b := ne_of_lt hlt
   -- Define four corners Q00, Q10, Q01, Q11 using d = P b - P a and d⊥ = (-d.2, d.1)
   set dx := (P b).1 - (P a).1
   set dy := (P b).2 - (P a).2
   set L := dist2 (P a) (P b)
-  have hL : 0 < L := dist2_pos_of_ne (fun h => hab (hPcfg.1 h))
-  set s := min (δ / (2 * L)) (1 / 2)
+  have hL : 0 < L := dist2_pos_of_ne (fun h => hab (hP h))
+  set s := min (r / (2 * L)) (1 / 2)
   have hs_pos : 0 < s := lt_min (by positivity) (by norm_num)
-  have hsL : s * L < δ := by
-    have h1 : s ≤ δ / (2 * L) := min_le_left _ _
-    have h2 : s * L ≤ δ / 2 := by
+  have hsL : s * L < r := by
+    have h1 : s ≤ r / (2 * L) := min_le_left _ _
+    have h2 : s * L ≤ r / 2 := by
       have := mul_le_mul_of_nonneg_right h1 (le_of_lt hL)
       rwa [div_mul_eq_mul_div, mul_div_mul_right _ _ (ne_of_gt hL)] at this
     linarith
-  let Q00 : Fin N → Pt2 := P
   let Q10 : Fin N → Pt2 := fun i => if i = a then ((P a).1 + s * dy, (P a).2 - s * dx) else P i
   let Q01 : Fin N → Pt2 := fun i => if i = b then ((P b).1 + s * dx, (P b).2 + s * dy) else P i
   let Q11 : Fin N → Pt2 := fun i =>
     if i = a then ((P a).1 + s * dy, (P a).2 - s * dx)
     else if i = b then ((P b).1 + s * dx, (P b).2 + s * dy)
     else P i
-  have hQ00_in : ∀ i, dist2 (Q00 i) (P i) < δ := fun i => by simp [Q00, dist2_self, hδ]
-  have hQ10_in : ∀ i, dist2 (Q10 i) (P i) < δ := by
+  have hQ10_in : ∀ i, dist2 (Q10 i) (P i) < r := by
     intro i; dsimp only [Q10]; split_ifs with hi
     · rw [hi]; unfold dist2
       have hsq : ((P a).1 - ((P a).1 + s * dy)) ^ 2 + ((P a).2 - ((P a).2 - s * dx)) ^ 2 = (s * L) ^ 2 := by
         rw [mul_pow, show L ^ 2 = dx ^ 2 + dy ^ 2 from dist2_sq (P a) (P b)]; ring
       rw [hsq, Real.sqrt_sq (le_of_lt (mul_pos hs_pos hL))]; exact hsL
-    · rw [dist2_self]; exact hδ
-  have hQ01_in : ∀ i, dist2 (Q01 i) (P i) < δ := by
+    · rw [dist2_self]; exact hr
+  have hQ01_in : ∀ i, dist2 (Q01 i) (P i) < r := by
     intro i; dsimp only [Q01]; split_ifs with hi
     · rw [hi]; unfold dist2
       have hsq : ((P b).1 - ((P b).1 + s * dx)) ^ 2 + ((P b).2 - ((P b).2 + s * dy)) ^ 2 = (s * L) ^ 2 := by
         rw [mul_pow, show L ^ 2 = dx ^ 2 + dy ^ 2 from dist2_sq (P a) (P b)]; ring
       rw [hsq, Real.sqrt_sq (le_of_lt (mul_pos hs_pos hL))]; exact hsL
-    · rw [dist2_self]; exact hδ
-  have hQ11_in : ∀ i, dist2 (Q11 i) (P i) < δ := by
+    · rw [dist2_self]; exact hr
+  have hQ11_in : ∀ i, dist2 (Q11 i) (P i) < r := by
     intro i; dsimp only [Q11]; split_ifs with hi1 hi2
     · rw [hi1]; unfold dist2
       have hsq : ((P a).1 - ((P a).1 + s * dy)) ^ 2 + ((P a).2 - ((P a).2 - s * dx)) ^ 2 = (s * L) ^ 2 := by
@@ -654,72 +670,12 @@ theorem edgeRotVec_mem_classTransSpace {N : ℕ} {E : Set (Fin N → Pt2)} (hE :
       have hsq : ((P b).1 - ((P b).1 + s * dx)) ^ 2 + ((P b).2 - ((P b).2 + s * dy)) ^ 2 = (s * L) ^ 2 := by
         rw [mul_pow, show L ^ 2 = dx ^ 2 + dy ^ 2 from dist2_sq (P a) (P b)]; ring
       rw [hsq, Real.sqrt_sq (le_of_lt (mul_pos hs_pos hL))]; exact hsL
-    · rw [dist2_self]; exact hδ
-  have hB00 := hball Q00 hQ00_in
-  have hB10 := hball Q10 hQ10_in
-  have hB01 := hball Q01 hQ01_in
-  have hB11 := hball Q11 hQ11_in
-  -- All four lie in equivClassOf P0!
-  have hmem_E : ∀ Q, IsConfig Q → chirotopeOf Q = chirotopeOf P → Q ∈ equivClassOf P0 := fun Q hQ hQχ =>
-    ⟨hQ, sameRadialSystem_trans hP.2 (sameRadialSystem_of_chirotope_eq hPcfg hQ hQχ.symm)⟩
-  have h00E := hmem_E Q00 hB00.1 hB00.2.1
-  have h10E := hmem_E Q10 hB10.1 hB10.2.1
-  have h01E := hmem_E Q01 hB01.1 hB01.2.1
-  have h11E := hmem_E Q11 hB11.1 hB11.2.1
-  -- Four-corner difference v = (θ(Q11) - θ(Q10)) - (θ(Q01) - θ(Q00)) lies in T(E)!
-  have hv_mem : (angleVec Q11 - angleVec Q10) - (angleVec Q01 - angleVec Q00) ∈
-      classTransSpace (equivClassOf P0) := by
-    apply Submodule.sub_mem
-    · exact vsub_mem_vectorSpan ℝ ⟨Q11, h11E, rfl⟩ ⟨Q10, h10E, rfl⟩
-    · exact vsub_mem_vectorSpan ℝ ⟨Q01, h01E, rfl⟩ ⟨Q00, h00E, rfl⟩
-  -- Rewrite via local_angle_lift: every edge except (a, b) cancels!
-  have hL11 := local_angle_lift hPcfg hB11.1 hB11.2.1 hB11.2.2
-  have hL10 := local_angle_lift hPcfg hB10.1 hB10.2.1 hB10.2.2
-  have hL01 := local_angle_lift hPcfg hB01.1 hB01.2.1 hB01.2.2
-  have hL00 := local_angle_lift hPcfg hB00.1 hB00.2.1 hB00.2.2
+    · rw [dist2_self]; exact hr
   let ψOf : (Fin N → Pt2) → Fin N → Fin N → ℝ :=
     fun Q x y => Complex.arg ((toC (Q y) - toC (Q x)) / (toC (P y) - toC (P x)))
-  have hv_eq : (angleVec Q11 - angleVec Q10) - (angleVec Q01 - angleVec Q00) =
-      (ψOf Q11 a b - ψOf Q10 a b - ψOf Q01 a b + ψOf Q00 a b) • edgeRotVec (chirotopeOf P) a b := by
-    have hrearr : (angleVec Q11 - angleVec Q10) - (angleVec Q01 - angleVec Q00) =
-        ((angleVec Q11 - angleVec P) - (angleVec Q10 - angleVec P)) -
-        ((angleVec Q01 - angleVec P) - (angleVec Q00 - angleVec P)) := by abel
-    rw [hrearr, hL11, hL10, hL01, hL00]
-    simp only [← Finset.sum_sub_distrib, ← sub_smul]
-    rw [Finset.sum_eq_single (a, b)]
-    · congr 1; ring
-    · intro e he hne
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at he
-      have hcoef0 : ψOf Q11 e.1 e.2 - ψOf Q10 e.1 e.2 - (ψOf Q01 e.1 e.2 - ψOf Q00 e.1 e.2) = 0 := by
-        by_cases ha_in : e.1 = a ∨ e.2 = a
-        · -- Then b ∉ {e.1, e.2} (since e ≠ (a, b) and e.1 < e.2 and a < b)
-          have hb1 : e.1 ≠ b := by
-            intro h; rcases ha_in with h' | h'
-            · exact hab (h'.symm.trans h)
-            · have : b < a := by rw [← h, ← h']; exact he
-              exact not_lt_of_gt hlt this
-          have hb2 : e.2 ≠ b := by
-            intro h; rcases ha_in with h' | h'
-            · exact hne (Prod.ext h' h)
-            · exact hab (h'.symm.trans h)
-          have h1 : Q11 e.1 = Q10 e.1 := by simp [Q11, Q10, hb1]
-          have h2 : Q11 e.2 = Q10 e.2 := by simp [Q11, Q10, hb2]
-          have h3 : Q01 e.1 = Q00 e.1 := by simp [Q01, Q00, hb1]
-          have h4 : Q01 e.2 = Q00 e.2 := by simp [Q01, Q00, hb2]
-          simp [ψOf, h1, h2, h3, h4]
-        · push_neg at ha_in
-          have h1 : Q11 e.1 = Q01 e.1 := by simp [Q11, Q01, ha_in.1]
-          have h2 : Q11 e.2 = Q01 e.2 := by simp [Q11, Q01, ha_in.2]
-          have h3 : Q10 e.1 = Q00 e.1 := by simp [Q10, Q00, ha_in.1]
-          have h4 : Q10 e.2 = Q00 e.2 := by simp [Q10, Q00, ha_in.2]
-          simp [ψOf, h1, h2, h3, h4]
-      rw [show (ψOf Q11 e.1 e.2 - ψOf Q10 e.1 e.2 - (ψOf Q01 e.1 e.2 - ψOf Q00 e.1 e.2)) = 0 from hcoef0,
-          zero_smul]
-    · intro h; exact absurd (by simp [hlt]) h
-  -- Compute the 4 values of ψOf _ a b explicitly!
-  have hd_ne : toC (P b) - toC (P a) ≠ 0 := toC_sub_ne_zero (fun h => hab (hPcfg.1 h))
-  have hψ00 : ψOf Q00 a b = 0 := by
-    dsimp only [ψOf, Q00]; rw [div_self hd_ne]; exact Complex.arg_one
+  have hd_ne : toC (P b) - toC (P a) ≠ 0 := toC_sub_ne_zero (fun h => hab (hP h))
+  have hψ00 : ψOf P a b = 0 := by
+    dsimp only [ψOf]; rw [div_self hd_ne]; exact Complex.arg_one
   have hψ01 : ψOf Q01 a b = 0 := by
     dsimp only [ψOf, Q01]
     simp only [↓reduceIte, hab]
@@ -743,16 +699,146 @@ theorem edgeRotVec_mem_classTransSpace {N : ℕ} {E : Set (Fin N → Pt2)} (hE :
         (⟨1 + s, s⟩ : ℂ) * (toC (P b) - toC (P a)) := by
       apply Complex.ext <;> simp [toC, dx, dy] <;> ring
     rw [hnum, mul_div_cancel_right₀ _ hd_ne, arg_of_pos_re (by linarith)]
-  set c := ψOf Q11 a b - ψOf Q10 a b - ψOf Q01 a b + ψOf Q00 a b
-  have hc_ne : c ≠ 0 := by
-    dsimp only [c]; rw [hψ11, hψ10, hψ01, hψ00]
-    have hlt_s : s / (1 + s) < s := by
+  refine ⟨Q11, Q10, Q01, Real.arctan (s / (1 + s)) - Real.arctan s, ?_, hQ11_in, hQ10_in, hQ01_in,
+    fun x y hxy => ?_⟩
+  · have hlt_s : s / (1 + s) < s := by
       rw [div_lt_iff₀ (by linarith)]; nlinarith
     have hlt_atan : Real.arctan (s / (1 + s)) < Real.arctan s := Real.arctan_strictMono hlt_s
     linarith
-  rw [hv_eq] at hv_mem
-  have hinv := Submodule.smul_mem _ c⁻¹ hv_mem
-  rwa [smul_smul, inv_mul_cancel₀ hc_ne, one_smul] at hinv
+  change ψOf Q11 x y - ψOf Q10 x y - (ψOf Q01 x y - ψOf P x y) = _
+  by_cases hne : (x, y) = (a, b)
+  · obtain ⟨rfl, rfl⟩ := Prod.mk.inj hne
+    rw [if_pos rfl, hψ11, hψ10, hψ01, hψ00]; ring
+  · rw [if_neg hne]
+    by_cases ha_in : x = a ∨ y = a
+    · -- Then b ∉ {x, y} (since e ≠ (a, b) and x < y and a < b)
+      have hb1 : x ≠ b := by
+        intro h; rcases ha_in with h' | h'
+        · exact hab (h'.symm.trans h)
+        · have : b < a := by rw [← h, ← h']; exact hxy
+          exact not_lt_of_gt hlt this
+      have hb2 : y ≠ b := by
+        intro h; rcases ha_in with h' | h'
+        · exact hne (Prod.ext h' h)
+        · exact hab (h'.symm.trans h)
+      have h1 : Q11 x = Q10 x := by simp [Q11, Q10, hb1]
+      have h2 : Q11 y = Q10 y := by simp [Q11, Q10, hb2]
+      have h3 : Q01 x = P x := by simp [Q01, hb1]
+      have h4 : Q01 y = P y := by simp [Q01, hb2]
+      simp [ψOf, h1, h2, h3, h4]
+    · push_neg at ha_in
+      have h1 : Q11 x = Q01 x := by simp [Q11, Q01, ha_in.1]
+      have h2 : Q11 y = Q01 y := by simp [Q11, Q01, ha_in.2]
+      have h3 : Q10 x = P x := by simp [Q10, ha_in.1]
+      have h4 : Q10 y = P y := by simp [Q10, ha_in.2]
+      simp [ψOf, h1, h2, h3, h4]
+
+/-- **Local span of the edge arguments (Proposition 5):** Let `P` have distinct points and let `U`
+contain every tuple within some `r > 0` of `P`. Then the vectors of edge arguments
+`(arg ((q_y - q_x) / (p_y - p_x)))_{x < y}`, for `Q ∈ U`, affinely span all of `ℝ^𝓔`, where `𝓔`
+is the set of the `N(N-1)/2` edges. -/
+theorem affineSpan_edge_args_eq_top {N : ℕ} {P : Fin N → Pt2} (hP : Function.Injective P)
+    {U : Set (Fin N → Pt2)} {r : ℝ} (hr : 0 < r)
+    (hU : ∀ Q : Fin N → Pt2, (∀ i, dist2 (Q i) (P i) < r) → Q ∈ U) :
+    affineSpan ℝ ((fun (Q : Fin N → Pt2) (e : {e : Fin N × Fin N // e.1 < e.2}) =>
+      Complex.arg ((toC (Q e.1.2) - toC (Q e.1.1)) / (toC (P e.1.2) - toC (P e.1.1)))) '' U) =
+      ⊤ := by
+  have hPU : P ∈ U := hU P (fun i => by rw [dist2_self]; exact hr)
+  set Ψ : (Fin N → Pt2) → {e : Fin N × Fin N // e.1 < e.2} → ℝ := fun Q e =>
+    Complex.arg ((toC (Q e.1.2) - toC (Q e.1.1)) / (toC (P e.1.2) - toC (P e.1.1))) with hΨ
+  have hne : (Ψ '' U).Nonempty := ⟨Ψ P, P, hPU, rfl⟩
+  rw [AffineSubspace.affineSpan_eq_top_iff_vectorSpan_eq_top_of_nonempty ℝ _ _ hne, eq_top_iff]
+  intro v _
+  rw [← Finset.univ_sum_single v]
+  refine Submodule.sum_mem _ fun e _ => ?_
+  obtain ⟨Q11, Q10, Q01, c, hc, h11, h10, h01, hcorner⟩ := exists_four_corner_edge_args hP e.2 hr
+  have hmem : (Ψ Q11 - Ψ Q10) - (Ψ Q01 - Ψ P) ∈ vectorSpan ℝ (Ψ '' U) :=
+    Submodule.sub_mem _
+      (vsub_mem_vectorSpan ℝ ⟨Q11, hU _ h11, rfl⟩ ⟨Q10, hU _ h10, rfl⟩)
+      (vsub_mem_vectorSpan ℝ ⟨Q01, hU _ h01, rfl⟩ ⟨P, hPU, rfl⟩)
+  have heq : Pi.single e (v e) = (v e * c⁻¹) • ((Ψ Q11 - Ψ Q10) - (Ψ Q01 - Ψ P)) := by
+    funext f
+    have hf := hcorner f.1.1 f.1.2 f.2
+    have hval : ((Ψ Q11 - Ψ Q10) - (Ψ Q01 - Ψ P)) f = if f = e then c else 0 := by
+      refine Eq.trans hf ?_
+      by_cases hfe : f = e
+      · subst hfe; simp
+      · rw [if_neg hfe, if_neg (fun h => hfe (Subtype.ext h))]
+    rw [Pi.smul_apply, hval, smul_eq_mul]
+    by_cases hfe : f = e
+    · subst hfe
+      rw [if_pos rfl, Pi.single_eq_same, mul_assoc, inv_mul_cancel₀ hc, mul_one]
+    · rw [if_neg hfe, mul_zero, Pi.single_eq_of_ne hfe]
+  rw [heq]
+  exact Submodule.smul_mem _ _ hmem
+
+/-- **Local affine hull of the angle vectors (Proposition 5):** Let `P` be a configuration with
+chirotope `χ`. Let `U` contain every tuple within some `r > 0` of `P`, and let every `Q ∈ U` be a
+configuration with chirotope `χ` and all edge ratios to `P` within `1/4` of `1`
+(by `exists_chamber_radius` every sufficiently small neighbourhood of `P` qualifies). Then the
+affine hull of `θ(U)` is `θ(P)` plus the span of the edge-rotation vectors `δ^{ab}(χ)`, `a < b`. -/
+theorem affineSpan_angleVec_image_eq {N : ℕ} {P : Fin N → Pt2} (hP : IsConfig P)
+    {U : Set (Fin N → Pt2)} {r : ℝ} (hr : 0 < r)
+    (hU : ∀ Q : Fin N → Pt2, (∀ i, dist2 (Q i) (P i) < r) → Q ∈ U)
+    (hUP : ∀ Q ∈ U, IsConfig Q ∧ chirotopeOf Q = chirotopeOf P ∧
+      ∀ x y : Fin N, x ≠ y →
+        ‖(toC (Q y) - toC (Q x)) / (toC (P y) - toC (P x)) - 1‖ < 1 / 4) :
+    affineSpan ℝ (angleVec '' U) =
+      AffineSubspace.mk' (angleVec P)
+        (Submodule.span ℝ (Set.range fun e : {e : Fin N × Fin N // e.1 < e.2} =>
+          edgeRotVec (chirotopeOf P) e.1.1 e.1.2)) := by
+  set rot : {e : Fin N × Fin N // e.1 < e.2} → AngleVec N :=
+    fun e => edgeRotVec (chirotopeOf P) e.1.1 e.1.2 with hrot
+  set Ψ : (Fin N → Pt2) → {e : Fin N × Fin N // e.1 < e.2} → ℝ := fun Q e =>
+    Complex.arg ((toC (Q e.1.2) - toC (Q e.1.1)) / (toC (P e.1.2) - toC (P e.1.1))) with hΨ
+  let f : ({e : Fin N × Fin N // e.1 < e.2} → ℝ) →ᵃ[ℝ] AngleVec N :=
+    (Fintype.linearCombination ℝ rot).toAffineMap + AffineMap.const ℝ _ (angleVec P)
+  have hf : ∀ w, f w = (∑ e, w e • rot e) + angleVec P := fun w => rfl
+  have himage : angleVec '' U = f '' (Ψ '' U) := by
+    rw [Set.image_image]
+    refine Set.image_congr fun Q hQ => ?_
+    obtain ⟨hQc, hQχ, hQn⟩ := hUP Q hQ
+    have hlift := local_angle_lift hP hQc hQχ hQn
+    dsimp only at hlift
+    rw [hf, ← sub_eq_iff_eq_add, hlift]
+    exact Finset.sum_subtype _ (fun e => by simp) _
+  rw [himage, ← AffineSubspace.map_span, affineSpan_edge_args_eq_top hP.1 hr hU]
+  ext θ
+  rw [AffineSubspace.mem_mk', vsub_eq_sub, ← Fintype.range_linearCombination, LinearMap.mem_range]
+  constructor
+  · rintro ⟨w, _, rfl⟩
+    exact ⟨w, by rw [hf, add_sub_cancel_right, Fintype.linearCombination_apply]⟩
+  · rintro ⟨w, hw⟩
+    refine ⟨w, AffineSubspace.mem_top ℝ _ w, ?_⟩
+    rw [Fintype.linearCombination_apply] at hw
+    rw [hf, hw, sub_add_cancel]
+
+/-- **Proposition 5:** Every edge-rotation vector `δ^{ab}(χ_P)` lies in `T(E)` (the local affine
+hull at `P` already contains `θ(P) + δ^{ab}(χ_P)`). -/
+theorem edgeRotVec_mem_classTransSpace {N : ℕ} {E : Set (Fin N → Pt2)} (hE : IsEquivClass E)
+    {P : Fin N → Pt2} (hP : P ∈ E) {a b : Fin N} (hab : a ≠ b) :
+    edgeRotVec (chirotopeOf P) a b ∈ classTransSpace E := by
+  rcases hE with ⟨P0, hP0, rfl⟩
+  have hPcfg : IsConfig P := hP.1
+  -- Without loss of generality assume a < b (since edgeRotVec χ b a = edgeRotVec χ a b)
+  have hsym_rot : edgeRotVec (chirotopeOf P) a b = edgeRotVec (chirotopeOf P) b a := by
+    funext s; unfold edgeRotVec
+    simp only [hab, hab.symm, ↓reduceIte]
+    have h12 := ne_of_lt s.hp1_lt_p2
+    split_ifs <;> first | rfl | (exfalso; grind)
+  wlog hlt : a < b generalizing a b
+  · rw [hsym_rot]
+    exact this hab.symm hsym_rot.symm (lt_of_le_of_ne (not_lt.mp hlt) hab.symm)
+  obtain ⟨δ, hδ, hball⟩ := exists_chamber_radius hPcfg
+  let U : Set (Fin N → Pt2) := {Q | ∀ i, dist2 (Q i) (P i) < δ}
+  have hUE : U ⊆ equivClassOf P0 := fun Q hQ =>
+    ⟨(hball Q hQ).1, sameRadialSystem_trans hP.2
+      (sameRadialSystem_of_chirotope_eq hPcfg (hball Q hQ).1 (hball Q hQ).2.1.symm)⟩
+  have hspan := affineSpan_angleVec_image_eq hPcfg (U := U) hδ (fun Q hQ => hQ) hball
+  have hmem : edgeRotVec (chirotopeOf P) a b ∈ vectorSpan ℝ (angleVec '' U) := by
+    rw [← direction_affineSpan, hspan, AffineSubspace.direction_mk']
+    exact Submodule.subset_span ⟨⟨(a, b), hlt⟩, rfl⟩
+  exact vectorSpan_mono ℝ (Set.image_mono hUE) hmem
 
 /-- **C5 (Proposition 5, formal edge rotations and hub irredundancy, all `N ≥ 4`).** -/
 theorem prop2_edge_rotations {N : ℕ} (hN : 4 ≤ N)
@@ -1798,7 +1884,7 @@ theorem theorem9_one_edge_flip {N : ℕ} (hN : 4 ≤ N)
       rw [hQv_eq, dist2_symm (R v) (R u)] at hQ_u
       have : ε = 0 := by linarith
       simp [this] at hε0
-    -- N = 4 non-realizability for ε ≠ ε* ≠ 0
+    -- N = 4: ε* ≠ 0, and the angles are not realizable if ε ∉ {0, ε*} and |ε| is below every bound in C13
     have hN4 : ∀ x y : Fin N, N = 4 → x ≠ u → x ≠ v → y ≠ u → y ≠ v → x ≠ y →
         let εstar := dist2 (R u) (reflectAcrossLine (R x) (R y) (R v)) - dist2 (R u) (R v)
         εstar ≠ 0 ∧
@@ -1812,7 +1898,7 @@ theorem theorem9_one_edge_flip {N : ℕ} (hN : 4 ≤ N)
       have hεstar_ne : εstar ≠ 0 := by
         intro h0
         have hdeq : dist2 (R u) (reflectAcrossLine (R x) (R y) (R v)) = dist2 (R u) (R v) := by linarith
-        -- Compute |R u - refl(R v)|² - |R u - R v|² = -4 * det(R x, R y, R u) * det(R x, R y, R v) / |R y - R x|²!
+        -- Compute |R u - refl(R v)|² - |R u - R v|² = 4 * det(R x, R y, R u) * det(R x, R y, R v) / |R y - R x|²!
         set dx := (R y).1 - (R x).1; set dy := (R y).2 - (R x).2
         have hd2 : dx ^ 2 + dy ^ 2 ≠ 0 := by
           have := dist2_pos_of_ne (fun h => hxy (hR.1 h))
@@ -1924,7 +2010,7 @@ theorem chainPos_inj {m : ℕ} (c : Fin m) : Function.Injective (chainPos m c) :
 
 set_option maxHeartbeats 600000 in
 /-- General `m ≥ 3` core of Proposition 7: every parabola chain `Q^(c)` is a triangular
-configuration, all `m` cuts lie in one equivalency class `E_N` with `m` distinct chirotopes,
+configuration, all `m` cuts lie in one equivalency class `E_N` and have pairwise distinct chirotopes,
 consecutive cuts differ by a one-edge flip of `{c, m}`, and both conjectures fail for `E_N`. -/
 theorem prop10_parabola_chains_general (m : ℕ) (hm : 3 ≤ m) :
     let E_N := equivClassOf (parabolaChain m ⟨0, by omega⟩)
@@ -2563,7 +2649,8 @@ theorem prop10_parabola_chains_general (m : ℕ) (hm : 3 ≤ m) :
               have ha_in : apex = j ∨ apex = k ∨ apex = l := by rcases hboth.2 with h | h | h | h; exact absurd h.symm hia; tauto; tauto; tauto
               have hpm : ∀ a b : ℤ, (a = 1 ∨ a = -1) → (b = 1 ∨ b = -1) → (0 < a + a + b ↔ 0 < a + a + -b) := by
                 intro a b ha hb; rcases ha with rfl | rfl <;> rcases hb with rfl | rfl <;> omega
-              -- 6 orderings of (u, apex, third) at (j, k, l) — unified by a 4-line symmetric helper
+              -- Handle the six orderings of (u, apex, third) at (j, k, l) by reducing each to one of
+              -- the two equivalences in hcyc_one.
               have hbase_maj : ∀ (x y z : Fin (m + 1)),
                   (u = x ∨ u = y ∨ u = z) → (apex = x ∨ apex = y ∨ apex = z) →
                   hb.castSucc ≠ x → hb.castSucc ≠ y → hb.castSucc ≠ z →

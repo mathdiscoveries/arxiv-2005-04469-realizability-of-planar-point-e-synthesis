@@ -784,7 +784,8 @@ theorem N4_tri_fibre_info :
       hullSizeKey4 k = 3) := by
   decide
 
-/-- Both `C⁺` and `C⁻` contain a one-edge-flip pair (needed for Corollary 16). -/
+/-- `C⁺` contains a one-edge-flip pair (needed for Corollary 16). The case of `C⁻` follows by
+reflection in `N4_summary_equiv`. -/
 theorem N4_Cplus_hasOneEdgeFlip : HasOneEdgeFlip (equivClassOf P4_plus) := by
   refine ⟨relabelConfig (v4Perm 0) P4_plus, v4_mem_Cplus 0,
     relabelConfig (v4Perm 1) P4_plus, v4_mem_Cplus 1, 2, 3, by decide, ?_⟩
@@ -1060,6 +1061,99 @@ theorem N4_summary_equiv :
         ⟨fun _ => htr.1, fun _ => hcj.2⟩,
         ⟨fun _ P hP => le_of_eq (htr.2 P hP).symm, fun _ => htr.1⟩,
         fun h => absurd htr.1 h⟩
+
+/-- Step of `proof.md` §6 (remark after part (a)). -/
+theorem Cpm_no_common_sector_row
+    (E : Set (Fin 4 → Pt2))
+    (hE : E ∈ ({equivClassOf P4_plus, reflectClass (equivClassOf P4_plus)} : Set (Set (Fin 4 → Pt2))))
+    (i j k l : Fin 4) (hij : i ≠ j) (hik : i ≠ k) (hil : i ≠ l)
+    (hjk : j ≠ k) (hjl : j ≠ l) (hkl : k ≠ l) :
+    (∃ χ₁ ∈ classChirotopes E, ∃ χ₂ ∈ classChirotopes E,
+      (χ₁ i j k, χ₁ i k l, χ₁ i l j) ≠ (χ₂ i j k, χ₂ i k l, χ₂ i l j)) ∧
+    (∀ s₁ s₂ s₃ : ℤ, (s₁ = 1 ∨ s₁ = -1) → (s₂ = 1 ∨ s₂ = -1) → (s₃ = 1 ∨ s₃ = -1) →
+      ∃ P ∈ E,
+        (s₁ : ℝ) * slotVal (angleVec P) i j k +
+        (s₂ : ℝ) * slotVal (angleVec P) i k l +
+        (s₃ : ℝ) * slotVal (angleVec P) i l j ≠ sRhs s₁ s₂ s₃) := by
+  have hdec : ∀ a b c d : Fin 4, a ≠ b → a ≠ c → a ≠ d → b ≠ c → b ≠ d → c ≠ d →
+      (chiOfKey4 (relabelKey4 (v4Perm a) k_tri4) a b c,
+       chiOfKey4 (relabelKey4 (v4Perm a) k_tri4) a c d,
+       chiOfKey4 (relabelKey4 (v4Perm a) k_tri4) a d b) ≠
+      (chiOfKey4 (relabelKey4 (v4Perm b) k_tri4) a b c,
+       chiOfKey4 (relabelKey4 (v4Perm b) k_tri4) a c d,
+       chiOfKey4 (relabelKey4 (v4Perm b) k_tri4) a d b) := by
+    decide
+  have hv4_chi : ∀ r : Fin 4,
+      chirotopeOf (relabelConfig (v4Perm r) P4_plus) =
+        chiOfKey4 (relabelKey4 (v4Perm r) k_tri4) := fun r => by
+    rw [← chiOfKey4_key4Of (relabelConfig_isConfig _ isConfig_P4_plus),
+      key4Of_relabel isConfig_P4_plus, key4Of_P4_plus]
+  constructor
+  · have hne := hdec i j k l hij hik hil hjk hjl hkl
+    rcases hE with rfl | rfl
+    · refine ⟨chirotopeOf (relabelConfig (v4Perm i) P4_plus),
+        ⟨_, v4_mem_Cplus i, rfl⟩,
+        chirotopeOf (relabelConfig (v4Perm j) P4_plus),
+        ⟨_, v4_mem_Cplus j, rfl⟩, ?_⟩
+      rw [hv4_chi i, hv4_chi j]
+      exact hne
+    · refine ⟨chirotopeOf (reflectConfig (relabelConfig (v4Perm i) P4_plus)),
+        ⟨_, ⟨_, v4_mem_Cplus i, rfl⟩, rfl⟩,
+        chirotopeOf (reflectConfig (relabelConfig (v4Perm j) P4_plus)),
+        ⟨_, ⟨_, v4_mem_Cplus j, rfl⟩, rfl⟩, ?_⟩
+      intro heq
+      apply hne
+      simp only [reflectConfig_chirotope (relabelConfig_isConfig _ isConfig_P4_plus),
+        hv4_chi, Prod.mk.injEq, neg_inj] at heq
+      exact Prod.ext heq.1 (Prod.ext heq.2.1 heq.2.2)
+  · intro s₁ s₂ s₃ hs₁ hs₂ hs₃
+    by_contra hall
+    push Not at hall
+    have h4 := (theorem4_classification_N4).2.2.2.2.2.2.2.2.2.2.2 E hE
+    rcases h4.2.2.2.2.2.2.1 with ⟨Q1, Q2, Q3, Q4, hQ1, hQ2, hQ3, hQ4, havg⟩
+    have hconst : ∀ x y z : Fin 4, x ≠ y → x ≠ z → y ≠ z →
+        slotVal (fun _ : Slot 4 => Real.pi / 3) x y z = Real.pi / 3 := by
+      intro x y z hxy hxz hyz
+      rcases lt_trichotomy y z with hlt | heq | hgt
+      · rw [slotVal_eq_of_lt _ hxy hxz hlt]
+      · exact absurd heq hyz
+      · rw [slotVal_eq_of_gt _ hxy hxz hgt]
+    have hslot_avg : ∀ x y z : Fin 4, x ≠ y → x ≠ z → y ≠ z →
+        (1 / 4 : ℝ) * (slotVal (angleVec Q1) x y z + slotVal (angleVec Q2) x y z +
+          slotVal (angleVec Q3) x y z + slotVal (angleVec Q4) x y z) = Real.pi / 3 := by
+      intro x y z hxy hxz hyz
+      have h1 := congrArg (fun θ => slotVal θ x y z) havg
+      rw [hconst x y z hxy hxz hyz, slotVal_smul, slotVal_add, slotVal_add, slotVal_add] at h1
+      exact h1.symm
+    have hlin : ((s₁ : ℝ) + (s₂ : ℝ) + (s₃ : ℝ)) * (Real.pi / 3) = sRhs s₁ s₂ s₃ := by
+      have h1 := hall Q1 hQ1
+      have h2 := hall Q2 hQ2
+      have h3 := hall Q3 hQ3
+      have h4' := hall Q4 hQ4
+      have ha1 := hslot_avg i j k hij hik hjk
+      have ha2 := hslot_avg i k l hik hil hkl
+      have ha3 := hslot_avg i l j hil hij hjl.symm
+      calc ((s₁ : ℝ) + (s₂ : ℝ) + (s₃ : ℝ)) * (Real.pi / 3)
+          = (s₁ : ℝ) * (Real.pi / 3) + (s₂ : ℝ) * (Real.pi / 3) + (s₃ : ℝ) * (Real.pi / 3) := by ring
+        _ = (s₁ : ℝ) * ((1 / 4 : ℝ) * (slotVal (angleVec Q1) i j k + slotVal (angleVec Q2) i j k +
+              slotVal (angleVec Q3) i j k + slotVal (angleVec Q4) i j k)) +
+            (s₂ : ℝ) * ((1 / 4 : ℝ) * (slotVal (angleVec Q1) i k l + slotVal (angleVec Q2) i k l +
+              slotVal (angleVec Q3) i k l + slotVal (angleVec Q4) i k l)) +
+            (s₃ : ℝ) * ((1 / 4 : ℝ) * (slotVal (angleVec Q1) i l j + slotVal (angleVec Q2) i l j +
+              slotVal (angleVec Q3) i l j + slotVal (angleVec Q4) i l j)) := by rw [ha1, ha2, ha3]
+        _ = (1 / 4 : ℝ) *
+              (((s₁ : ℝ) * slotVal (angleVec Q1) i j k + (s₂ : ℝ) * slotVal (angleVec Q1) i k l +
+                  (s₃ : ℝ) * slotVal (angleVec Q1) i l j) +
+               ((s₁ : ℝ) * slotVal (angleVec Q2) i j k + (s₂ : ℝ) * slotVal (angleVec Q2) i k l +
+                  (s₃ : ℝ) * slotVal (angleVec Q2) i l j) +
+               ((s₁ : ℝ) * slotVal (angleVec Q3) i j k + (s₂ : ℝ) * slotVal (angleVec Q3) i k l +
+                  (s₃ : ℝ) * slotVal (angleVec Q3) i l j) +
+               ((s₁ : ℝ) * slotVal (angleVec Q4) i j k + (s₂ : ℝ) * slotVal (angleVec Q4) i k l +
+                  (s₃ : ℝ) * slotVal (angleVec Q4) i l j)) := by ring
+        _ = sRhs s₁ s₂ s₃ := by rw [h1, h2, h3, h4']; ring
+    rcases hs₁ with rfl | rfl <;> rcases hs₂ with rfl | rfl <;> rcases hs₃ with rfl | rfl <;>
+      simp [sRhs] at hlin <;>
+      linarith [Real.pi_pos]
 
 /-- Link for Proposition 7 at `m = 3` (`N = 4`). -/
 theorem prop10_link_N4 :

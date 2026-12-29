@@ -531,22 +531,32 @@ theorem IsConfig.dist2_isLengthArray {N : ℕ} {P : Fin N → Pt2} (hP : IsConfi
   have h1 : (a + b) ^ 2 ≤ c ^ 2 := sq_le_sq' (by linarith [add_pos ha hb]) hge
   linarith
 
-/-- Any spatial witness induces a valid `IsLengthArray`. -/
-theorem IsSpatialWitness.dist3_isLengthArray {N : ℕ} {X : Fin N → Pt3} (hX : IsSpatialWitness X) :
+/-- The distances of a tuple in `ℝ³`, pairwise distinct with no three collinear, form an
+`IsLengthArray`. The tuple may be coplanar. -/
+theorem dist3_isLengthArray_of_no_three_collinear {N : ℕ} {X : Fin N → Pt3}
+    (hinj : Function.Injective X)
+    (hcol : ∀ i j k : Fin N, i ≠ j → i ≠ k → j ≠ k →
+      let ux := (X j).1 - (X i).1
+      let uy := (X j).2.1 - (X i).2.1
+      let uz := (X j).2.2 - (X i).2.2
+      let vx := (X k).1 - (X i).1
+      let vy := (X k).2.1 - (X i).2.1
+      let vz := (X k).2.2 - (X i).2.2
+      (uy * vz - uz * vy) ^ 2 + (uz * vx - ux * vz) ^ 2 + (ux * vy - uy * vx) ^ 2 ≠ 0) :
     IsLengthArray (fun x y => dist3 (X x) (X y)) := by
   refine ⟨fun x => dist3_self (X x), fun x y => dist3_symm (X x) (X y),
-    fun x y hxy => dist3_pos_of_ne (fun h => hxy (hX.1 h)), ?_⟩
+    fun x y hxy => dist3_pos_of_ne (fun h => hxy (hinj h)), ?_⟩
   intro x y z hxy hxz hyz
-  have hcr := hX.2.1 z x y hxz.symm hyz.symm hxy
+  have hcr := hcol z x y hxz.symm hyz.symm hxy
   dsimp only at hcr
   set ux := (X x).1 - (X z).1; set uy := (X x).2.1 - (X z).2.1; set uz := (X x).2.2 - (X z).2.2
   set vx := (X y).1 - (X z).1; set vy := (X y).2.1 - (X z).2.1; set vz := (X y).2.2 - (X z).2.2
   set a := dist3 (X x) (X z)
   set b := dist3 (X y) (X z)
   set c := dist3 (X x) (X y)
-  have ha : 0 < a := dist3_pos_of_ne (fun h => hxz (hX.1 h))
-  have hb : 0 < b := dist3_pos_of_ne (fun h => hyz (hX.1 h))
-  have hc : 0 < c := dist3_pos_of_ne (fun h => hxy (hX.1 h))
+  have ha : 0 < a := dist3_pos_of_ne (fun h => hxz (hinj h))
+  have hb : 0 < b := dist3_pos_of_ne (fun h => hyz (hinj h))
+  have hc : 0 < c := dist3_pos_of_ne (fun h => hxy (hinj h))
   have ha2 : a ^ 2 = ux ^ 2 + uy ^ 2 + uz ^ 2 := by rw [dist3_sq]; dsimp only [ux, uy, uz]; ring
   have hb2 : b ^ 2 = vx ^ 2 + vy ^ 2 + vz ^ 2 := by rw [dist3_sq]; dsimp only [vx, vy, vz]; ring
   have hc2 : c ^ 2 = (vx - ux) ^ 2 + (vy - uy) ^ 2 + (vz - uz) ^ 2 := by
@@ -573,6 +583,11 @@ theorem IsSpatialWitness.dist3_isLengthArray {N : ℕ} {X : Fin N → Pt3} (hX :
   push Not at hge
   have h1 : (a + b) ^ 2 ≤ c ^ 2 := sq_le_sq' (by linarith [add_pos ha hb]) hge
   linarith
+
+/-- Any spatial witness induces a valid `IsLengthArray`. -/
+theorem IsSpatialWitness.dist3_isLengthArray {N : ℕ} {X : Fin N → Pt3} (hX : IsSpatialWitness X) :
+    IsLengthArray (fun x y => dist3 (X x) (X y)) :=
+  dist3_isLengthArray_of_no_three_collinear hX.1 hX.2.1
 
 /-! ### 4. Lemma 3 (Sine Tests) and Lemma 4 (Law-of-Sines Chain) -/
 
@@ -722,6 +737,23 @@ theorem IsConfig.satisfiesT {N : ℕ} {P : Fin N → Pt2} (hP : IsConfig P) :
     SatisfiesT (angleVec P) := by
   rw [angleVec_eq_angleVecOfLengths]; exact hP.dist2_isLengthArray.satisfiesT
 
+/-- **Lemma 3 (in `ℝ³`):** The angle vector of a tuple in `ℝ³`, pairwise distinct with no three
+collinear, satisfies every triangle sum and every ordered sine test. The tuple may be coplanar. -/
+theorem angleVec3_satisfiesT_and_mem_SineSet {N : ℕ} {X : Fin N → Pt3}
+    (hinj : Function.Injective X)
+    (hcol : ∀ i j k : Fin N, i ≠ j → i ≠ k → j ≠ k →
+      let ux := (X j).1 - (X i).1
+      let uy := (X j).2.1 - (X i).2.1
+      let uz := (X j).2.2 - (X i).2.2
+      let vx := (X k).1 - (X i).1
+      let vy := (X k).2.1 - (X i).2.1
+      let vz := (X k).2.2 - (X i).2.2
+      (uy * vz - uz * vy) ^ 2 + (uz * vx - ux * vz) ^ 2 + (ux * vy - uy * vx) ^ 2 ≠ 0) :
+    SatisfiesT (angleVec3 X) ∧ angleVec3 X ∈ SineSet N := by
+  rw [angleVec3_eq_angleVecOfLengths]
+  have hd := dist3_isLengthArray_of_no_three_collinear hinj hcol
+  exact ⟨hd.satisfiesT, hd.mem_SineSet⟩
+
 theorem IsSpatialWitness.mem_SineSet {N : ℕ} {X : Fin N → Pt3} (hX : IsSpatialWitness X) :
     angleVec3 X ∈ SineSet N := by
   rw [angleVec3_eq_angleVecOfLengths]; exact hX.dist3_isLengthArray.mem_SineSet
@@ -780,6 +812,24 @@ theorem law_of_sines_chain {N : ℕ} (hN : 3 ≤ N) {d₁ d₂ : Fin N → Fin N
   · have hc := hconst x y hxy
     have hpos := ne_of_gt (hd₁.2.2.1 x y hxy)
     rw [← hc, div_mul_cancel₀ _ hpos]
+
+/-- **Lemma 4 (tuples in `ℝ³`):** If `N ≥ 3` pairwise distinct points in `ℝ³`, no three
+collinear, have the angle vector of a length array `d`, then their distances are a positive
+multiple of `d`. -/
+theorem dist3_eq_smul_of_angleVec3_eq {N : ℕ} (hN : 3 ≤ N) {X : Fin N → Pt3}
+    (hinj : Function.Injective X)
+    (hcol : ∀ i j k : Fin N, i ≠ j → i ≠ k → j ≠ k →
+      let ux := (X j).1 - (X i).1
+      let uy := (X j).2.1 - (X i).2.1
+      let uz := (X j).2.2 - (X i).2.2
+      let vx := (X k).1 - (X i).1
+      let vy := (X k).2.1 - (X i).2.1
+      let vz := (X k).2.2 - (X i).2.2
+      (uy * vz - uz * vy) ^ 2 + (uz * vx - ux * vz) ^ 2 + (ux * vy - uy * vx) ^ 2 ≠ 0)
+    {d : Fin N → Fin N → ℝ} (hd : IsLengthArray d) (heq : angleVec3 X = angleVecOfLengths d) :
+    ∃ lam : ℝ, 0 < lam ∧ ∀ x y : Fin N, dist3 (X x) (X y) = lam * d x y :=
+  law_of_sines_chain hN hd (dist3_isLengthArray_of_no_three_collinear hinj hcol)
+    (heq.symm.trans (angleVec3_eq_angleVecOfLengths X))
 
 /-! ### 5. Complex Argument Bridge, Lemma 0, Lemma 1, Lemma 2, Lemma 2' -/
 
@@ -1239,8 +1289,9 @@ theorem sameRadialSystem_of_chirotope_eq {N : ℕ} {P Q : Fin N → Pt2}
   rw [sameRadialSystem_iff_majority hP hQ, hχ]
   intro _ _ _ _ _ _ _ _ _ _; exact Iff.rfl
 
-/-- **Lemma 2' (reversal):** For `N ≥ 4`, negating the chirotope reverses the radial system
-and always yields a different radial system. -/
+/-- **Lemma 2' (reversal):** For `N ≥ 4`, configurations with opposite chirotopes have
+different radial systems. (By `sameRadialSystem_iff_majority`, negating the chirotope reverses the
+majority sign at every node.) -/
 theorem lemma2_prime_reversal {N : ℕ} (hN : 4 ≤ N) {P Q : Fin N → Pt2}
     (hP : IsConfig P) (hQ : IsConfig Q)
     (hneg : ∀ i j k, chirotopeOf Q i j k = -(chirotopeOf P i j k)) :
@@ -1281,8 +1332,8 @@ theorem mem_equivClassOf_self {N : ℕ} {P : Fin N → Pt2} (hP : IsConfig P) :
 
 /-! ### 6. Lemma 2'' (Direct Planar Carathéodory Convex-Hull Characterization) -/
 
-/-- Direct planar Carathéodory reduction: any convex combination of finitely many points in
-`ℝ²` reduces to a strictly positive convex combination of at most `3` of them. -/
+/-- Direct planar Carathéodory reduction: any strictly positive convex combination of
+finitely many points in `ℝ²` reduces to a strictly positive convex combination of at most `3` of them. -/
 theorem planar_caratheodory_aux :
     ∀ (k : ℕ) (s : Finset Pt2) (w : Pt2 → ℝ) (p : Pt2),
       s.card = k → (∀ q ∈ s, 0 < w q) → (∑ q ∈ s, w q = 1) → (∑ q ∈ s, w q • q = p) →
@@ -1753,24 +1804,26 @@ theorem pt2_eq_or_reflect_of_dist2_eq_two {a b x y : Pt2} (hab : a ≠ b)
           (dx ^ 2 + dy ^ 2) * y.2 := by field_simp
       exact mul_left_cancel₀ hd2_ne (h1.trans h2.symm)
 
-/-- **Lemma 5 (planar similarity rigidity):** If `P, Q` are non-degenerate configurations on
-`N ≥ 3` points with scaled distances `dist2 (Q i) (Q j) = lam * dist2 (P i) (P j)` (`lam > 0`),
-then `Q` is a similarity image of `P`. -/
-theorem planar_rigidity {N : ℕ} (hN : 3 ≤ N) {P Q : Fin N → Pt2}
-    (hP : IsConfig P) (hQ : IsConfig Q) {lam : ℝ} (hlam : 0 < lam)
+/-- **Lemma 5 (rigidity):** Let `P, Q` be tuples in `ℝ²` with
+`dist2 (Q i) (Q j) = lam * dist2 (P i) (P j)` for all `i, j` (`lam > 0`), and let `P` contain
+three non-collinear points. Then `Q` is the image of `P` under one similarity of ratio `lam`.
+For `lam = 1` this is an isometry. Other points of the tuples may coincide or be collinear. -/
+theorem planar_rigidity_of_triangle {N : ℕ} {P Q : Fin N → Pt2} {i0 i1 i2 : Fin N}
+    (htri : orientDet (P i0) (P i1) (P i2) ≠ 0) {lam : ℝ} (hlam : 0 < lam)
     (hdist : ∀ i j : Fin N, dist2 (Q i) (Q j) = lam * dist2 (P i) (P j)) :
-    IsSimilar P Q := by
-  let i0 : Fin N := ⟨0, by omega⟩
-  let i1 : Fin N := ⟨1, by omega⟩
-  let i2 : Fin N := ⟨2, by omega⟩
-  have h01 : i0 ≠ i1 := by simp [i0, i1, Fin.ext_iff]
-  have h02 : i0 ≠ i2 := by simp [i0, i2, Fin.ext_iff]
-  have h12 : i1 ≠ i2 := by simp [i1, i2, Fin.ext_iff]
+    (∃ c s tx ty : ℝ, c ^ 2 + s ^ 2 = 1 ∧ ∀ i : Fin N,
+      Q i = (lam * (c * (P i).1 - s * (P i).2) + tx,
+             lam * (s * (P i).1 + c * (P i).2) + ty)) ∨
+    (∃ c s tx ty : ℝ, c ^ 2 + s ^ 2 = 1 ∧ ∀ i : Fin N,
+      Q i = (lam * (c * (P i).1 + s * (P i).2) + tx,
+             lam * (s * (P i).1 - c * (P i).2) + ty)) := by
+  have hP01 : P i0 ≠ P i1 := by
+    intro h; apply htri; rw [h]; exact orientDet_self12 _ _
   set ux := (P i1).1 - (P i0).1
   set uy := (P i1).2 - (P i0).2
   set vx := (Q i1).1 - (Q i0).1
   set vy := (Q i1).2 - (Q i0).2
-  have hu_pos : 0 < dist2 (P i0) (P i1) := dist2_pos_of_ne (fun h => h01 (hP.1 h))
+  have hu_pos : 0 < dist2 (P i0) (P i1) := dist2_pos_of_ne hP01
   have hu2 : ux ^ 2 + uy ^ 2 = dist2 (P i0) (P i1) ^ 2 := (dist2_sq (P i0) (P i1)).symm
   have hu2_ne : ux ^ 2 + uy ^ 2 ≠ 0 := by rw [hu2]; exact pow_ne_zero 2 (ne_of_gt hu_pos)
   have hv2 : vx ^ 2 + vy ^ 2 = lam ^ 2 * (ux ^ 2 + uy ^ 2) := by
@@ -1858,26 +1911,34 @@ theorem planar_rigidity {N : ℕ} (hN : 3 ≤ N) {P Q : Fin N → Pt2}
     have := hd2 i0 i1; rw [hR2_0, hR2_1, hdist i0 i1] at this
     exact mul_right_cancel₀ (ne_of_gt hu_pos) this.symm
   rw [hl1_eq] at hd1; rw [hl2_eq] at hd2
-  have hQ01 : Q i0 ≠ Q i1 := fun h => h01 (hQ.1 h)
+  have hQ01 : Q i0 ≠ Q i1 := by
+    intro h
+    have h1 := hdist i0 i1
+    rw [h, dist2_self] at h1
+    exact absurd h1 (ne_of_lt (mul_pos hlam hu_pos))
+  have hdetR1 : orientDet (R1 i0) (R1 i1) (R1 i2) = lam ^ 2 * orientDet (P i0) (P i1) (P i2) := by
+    unfold orientDet; dsimp only [R1, tx1, ty1]
+    calc _ = lam ^ 2 * (c1 ^ 2 + s1 ^ 2) *
+        (((P i1).1 - (P i0).1) * ((P i2).2 - (P i0).2) -
+         ((P i1).2 - (P i0).2) * ((P i2).1 - (P i0).1)) := by ring
+      _ = _ := by rw [hcs1, mul_one]
+  have hdetR2 : orientDet (R2 i0) (R2 i1) (R2 i2) =
+      -(lam ^ 2 * orientDet (P i0) (P i1) (P i2)) := by
+    unfold orientDet; dsimp only [R2, tx2, ty2]
+    calc _ = -(lam ^ 2 * (c2 ^ 2 + s2 ^ 2) *
+        (((P i1).1 - (P i0).1) * ((P i2).2 - (P i0).2) -
+         ((P i1).2 - (P i0).2) * ((P i2).1 - (P i0).1))) := by ring
+      _ = _ := by rw [hcs2, mul_one]
+  have hdet_ne : lam ^ 2 * orientDet (P i0) (P i1) (P i2) ≠ 0 :=
+    mul_ne_zero (pow_ne_zero 2 (ne_of_gt hlam)) htri
   have hR1_refl : R2 i2 = reflectAcrossLine (Q i0) (Q i1) (R1 i2) := by
     have hne : R2 i2 ≠ R1 i2 := by
       intro heq
-      have hdet_eq1 : orientDet (R1 i0) (R1 i1) (R1 i2) = lam ^ 2 * orientDet (P i0) (P i1) (P i2) := by
-        unfold orientDet; dsimp only [R1, tx1, ty1]
-        calc _ = lam ^ 2 * (c1 ^ 2 + s1 ^ 2) *
-            (((P i1).1 - (P i0).1) * ((P i2).2 - (P i0).2) -
-             ((P i1).2 - (P i0).2) * ((P i2).1 - (P i0).1)) := by ring
-          _ = _ := by rw [hcs1, mul_one]
-      have hdet_eq2 : orientDet (R2 i0) (R2 i1) (R2 i2) = -(lam ^ 2 * orientDet (P i0) (P i1) (P i2)) := by
-        unfold orientDet; dsimp only [R2, tx2, ty2]
-        calc _ = -(lam ^ 2 * (c2 ^ 2 + s2 ^ 2) *
-            (((P i1).1 - (P i0).1) * ((P i2).2 - (P i0).2) -
-             ((P i1).2 - (P i0).2) * ((P i2).1 - (P i0).1))) := by ring
-          _ = _ := by rw [hcs2, mul_one]
+      have hdet_eq1 := hdetR1
+      have hdet_eq2 := hdetR2
       rw [hR1_0, hR1_1] at hdet_eq1
       rw [hR2_0, hR2_1, heq] at hdet_eq2
-      have h0 : lam ^ 2 * orientDet (P i0) (P i1) (P i2) = 0 := by linarith
-      exact (mul_eq_zero.mp h0).elim (pow_ne_zero 2 (ne_of_gt hlam)) (hP.2 i0 i1 i2 h01 h02 h12)
+      exact hdet_ne (by linarith)
     have ha : dist2 (R2 i2) (Q i0) = dist2 (R1 i2) (Q i0) := by
       calc dist2 (R2 i2) (Q i0) = dist2 (R2 i2) (R2 i0) := by rw [hR2_0]
         _ = lam * dist2 (P i2) (P i0) := hd2 i2 i0
@@ -1897,21 +1958,39 @@ theorem planar_rigidity {N : ℕ} (hN : 3 ≤ N) {P Q : Fin N → Pt2}
     · right; rw [h2, hR1_refl]
   rcases hQ2_or with hQ2 | hQ2
   · left
+    have hQtri : orientDet (Q i0) (Q i1) (Q i2) ≠ 0 := by
+      rw [← hR1_0, ← hR1_1, hQ2, hdetR1]; exact hdet_ne
     have hQeq : Q = R1 := by
       funext k
-      apply pt2_eq_of_dist2_eq_three (hQ.2 i0 i1 i2 h01 h02 h12)
+      apply pt2_eq_of_dist2_eq_three hQtri
       · rw [hdist, ← hR1_0, hd1]
       · rw [hdist, ← hR1_1, hd1]
       · rw [hdist, hQ2, hd1]
-    rw [hQeq]; exact hR1_sim
+    exact ⟨c1, s1, tx1, ty1, hcs1, fun i => congrFun hQeq i⟩
   · right
+    have hQtri : orientDet (Q i0) (Q i1) (Q i2) ≠ 0 := by
+      rw [← hR2_0, ← hR2_1, hQ2, hdetR2]; exact neg_ne_zero.mpr hdet_ne
     have hQeq : Q = R2 := by
       funext k
-      apply pt2_eq_of_dist2_eq_three (hQ.2 i0 i1 i2 h01 h02 h12)
+      apply pt2_eq_of_dist2_eq_three hQtri
       · rw [hdist, ← hR2_0, hd2]
       · rw [hdist, ← hR2_1, hd2]
       · rw [hdist, hQ2, hd2]
-    rw [hQeq]; exact hR2_sim
+    exact ⟨c2, s2, tx2, ty2, hcs2, fun i => congrFun hQeq i⟩
+
+/-- **Lemma 5 (planar similarity rigidity):** If `P, Q` are non-degenerate configurations on
+`N ≥ 3` points and `dist2 (Q i) (Q j) = lam * dist2 (P i) (P j)` (`lam > 0`), then `Q` is a similarity
+image of `P`. -/
+theorem planar_rigidity {N : ℕ} (hN : 3 ≤ N) {P Q : Fin N → Pt2}
+    (hP : IsConfig P) (_hQ : IsConfig Q) {lam : ℝ} (hlam : 0 < lam)
+    (hdist : ∀ i j : Fin N, dist2 (Q i) (Q j) = lam * dist2 (P i) (P j)) :
+    IsSimilar P Q := by
+  have htri : orientDet (P ⟨0, by omega⟩) (P ⟨1, by omega⟩) (P ⟨2, by omega⟩) ≠ 0 :=
+    hP.2 _ _ _ (by simp [Fin.ext_iff]) (by simp [Fin.ext_iff]) (by simp [Fin.ext_iff])
+  rcases planar_rigidity_of_triangle htri hlam hdist with
+    ⟨c, s, tx, ty, hcs, h⟩ | ⟨c, s, tx, ty, hcs, h⟩
+  · exact Or.inl ⟨lam, c, s, tx, ty, hlam, hcs, h⟩
+  · exact Or.inr ⟨lam, c, s, tx, ty, hlam, hcs, h⟩
 
 /-! ### 8. Relabelling, Reflection, and Restriction Invariance -/
 

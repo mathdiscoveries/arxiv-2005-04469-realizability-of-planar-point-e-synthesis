@@ -1,15 +1,7 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, `dossier_code_sha256` equals the normalized Lean code SHA-256 of the shipped file under the rule above, and matches `receipt.json` `per_file_code_signatures[path].code_sha256` for audited proof-library files listed in that map (specification files such as `Challenge.lean` are not listed in `per_file_code_signatures` and are verified directly by normalizing the shipped file). In verification receipts and fidelity manifests, `sources_sha256` hashes the shipped `.lean` source files, whereas `source_doc_sha256` (when present) hashes the shipped `source_doc` file itself.",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
   "files": [
-    {
-      "path": ".zenodo.json",
-      "source_sha256": "1fbe0f1c6a557bbb23e8f75c73f129613f5561218c627d8c663a35105aa5e218",
-      "source_lines": 59,
-      "reader_sha256": "304a4bb10ead0506780810c5c810a9f175d2c8b583a2ade6a08fbbece98440e9",
-      "reader_lines": 84,
-      "summary": "standalone reader metadata export"
-    },
     {
       "path": "CITATION.cff",
       "source_sha256": "8bec5d1653326e75fd8b783c446bdb67b0f301896c1bbb2d9e78c0f85e2dc195",
@@ -19,51 +11,769 @@
       "summary": "standalone reader metadata export"
     },
     {
+      "path": "PlanarAngleClass/CertHelpers.lean",
+      "source_sha256": "dea9a4eb0efe972439f0dad94b5cecb238b628c45127b0e4fecbbfd9475d284b",
+      "source_lines": 433,
+      "reader_sha256": "dea9a4eb0efe972439f0dad94b5cecb238b628c45127b0e4fecbbfd9475d284b",
+      "reader_lines": 433,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "f1b16fe0f6c4e72f2dce8b392ddcecb87f6c66584f200ab2cc56ca99c693df9e",
+      "dossier_code_sha256": "98d919fef4deff00369ee55c0d3cda4102b375107d2f2487345ec6c7d317810c",
+      "dossier_doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          170,
+          false,
+          "decl_doc"
+        ],
+        [
+          173,
+          false,
+          "decl_doc"
+        ],
+        [
+          178,
+          false,
+          "decl_doc"
+        ],
+        [
+          211,
+          false,
+          "mod_doc"
+        ],
+        [
+          211,
+          false,
+          "decl_doc"
+        ],
+        [
+          222,
+          false,
+          "decl_doc"
+        ],
+        [
+          228,
+          false,
+          "mod_doc"
+        ],
+        [
+          228,
+          false,
+          "decl_doc"
+        ],
+        [
+          252,
+          false,
+          "decl_doc"
+        ],
+        [
+          268,
+          false,
+          "decl_doc"
+        ],
+        [
+          288,
+          false,
+          "decl_doc"
+        ],
+        [
+          314,
+          false,
+          "decl_doc"
+        ],
+        [
+          329,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "PlanarAngleClass/Defs.lean",
+      "source_sha256": "0203e59cf328e836f456fb1d760c92d10c62f20c12bd7ad99cee19d5c52fb65a",
+      "source_lines": 533,
+      "reader_sha256": "0203e59cf328e836f456fb1d760c92d10c62f20c12bd7ad99cee19d5c52fb65a",
+      "reader_lines": 533,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "816d9795ec43524bd011701da3011415f347e4cdf90a59dda3a88051c7c9f80d",
+      "dossier_code_sha256": "7ba3b8683f0cfafddca0ebf76426d4c92d2846ebc9771522c51da6bc18f3d469",
+      "dossier_doc_slots": [
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          94,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          104,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          108,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "decl_doc"
+        ],
+        [
+          114,
+          false,
+          "decl_doc"
+        ],
+        [
+          116,
+          false,
+          "decl_doc"
+        ],
+        [
+          119,
+          false,
+          "decl_doc"
+        ],
+        [
+          123,
+          false,
+          "decl_doc"
+        ],
+        [
+          128,
+          false,
+          "decl_doc"
+        ],
+        [
+          130,
+          false,
+          "decl_doc"
+        ],
+        [
+          132,
+          false,
+          "decl_doc"
+        ],
+        [
+          134,
+          false,
+          "decl_doc"
+        ],
+        [
+          137,
+          false,
+          "decl_doc"
+        ],
+        [
+          141,
+          false,
+          "decl_doc"
+        ],
+        [
+          146,
+          false,
+          "decl_doc"
+        ],
+        [
+          151,
+          false,
+          "decl_doc"
+        ],
+        [
+          156,
+          false,
+          "decl_doc"
+        ],
+        [
+          158,
+          false,
+          "decl_doc"
+        ],
+        [
+          160,
+          false,
+          "decl_doc"
+        ],
+        [
+          162,
+          false,
+          "decl_doc"
+        ],
+        [
+          164,
+          false,
+          "decl_doc"
+        ],
+        [
+          166,
+          false,
+          "decl_doc"
+        ],
+        [
+          169,
+          false,
+          "decl_doc"
+        ],
+        [
+          171,
+          false,
+          "decl_doc"
+        ],
+        [
+          174,
+          false,
+          "decl_doc"
+        ],
+        [
+          182,
+          false,
+          "decl_doc"
+        ],
+        [
+          189,
+          false,
+          "decl_doc"
+        ],
+        [
+          191,
+          false,
+          "decl_doc"
+        ],
+        [
+          203,
+          false,
+          "decl_doc"
+        ],
+        [
+          208,
+          false,
+          "decl_doc"
+        ],
+        [
+          210,
+          false,
+          "decl_doc"
+        ],
+        [
+          213,
+          false,
+          "decl_doc"
+        ],
+        [
+          216,
+          false,
+          "decl_doc"
+        ],
+        [
+          226,
+          false,
+          "decl_doc"
+        ],
+        [
+          228,
+          false,
+          "decl_doc"
+        ],
+        [
+          232,
+          false,
+          "decl_doc"
+        ],
+        [
+          238,
+          false,
+          "mod_doc"
+        ],
+        [
+          238,
+          false,
+          "decl_doc"
+        ],
+        [
+          240,
+          false,
+          "decl_doc"
+        ],
+        [
+          242,
+          false,
+          "decl_doc"
+        ],
+        [
+          244,
+          false,
+          "decl_doc"
+        ],
+        [
+          246,
+          false,
+          "decl_doc"
+        ],
+        [
+          248,
+          false,
+          "decl_doc"
+        ],
+        [
+          250,
+          false,
+          "decl_doc"
+        ],
+        [
+          257,
+          false,
+          "decl_doc"
+        ],
+        [
+          259,
+          false,
+          "decl_doc"
+        ],
+        [
+          261,
+          false,
+          "decl_doc"
+        ],
+        [
+          263,
+          false,
+          "decl_doc"
+        ],
+        [
+          266,
+          false,
+          "decl_doc"
+        ],
+        [
+          268,
+          false,
+          "decl_doc"
+        ],
+        [
+          270,
+          false,
+          "decl_doc"
+        ],
+        [
+          274,
+          false,
+          "decl_doc"
+        ],
+        [
+          276,
+          false,
+          "decl_doc"
+        ],
+        [
+          283,
+          false,
+          "decl_doc"
+        ],
+        [
+          303,
+          false,
+          "decl_doc"
+        ],
+        [
+          330,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "PlanarAngleClass/GeneralTheory.lean",
+      "source_sha256": "0add967e628243635507c7163c4d1e364f8d1d694a367e1cb0e43a290258c83a",
+      "source_lines": 1649,
+      "reader_sha256": "0add967e628243635507c7163c4d1e364f8d1d694a367e1cb0e43a290258c83a",
+      "reader_lines": 1649,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "e6228c063c67b15d0f650649ec1bc70933584254553d55b598acf59a2fab2220",
+      "dossier_code_sha256": "a7795b9552943d51f2a71ea3ec79193008187bf9701490eebcd2890c6ff5c4a0",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          151,
+          false,
+          "decl_doc"
+        ],
+        [
+          208,
+          false,
+          "mod_doc"
+        ],
+        [
+          244,
+          false,
+          "mod_doc"
+        ],
+        [
+          244,
+          false,
+          "decl_doc"
+        ],
+        [
+          446,
+          false,
+          "mod_doc"
+        ],
+        [
+          446,
+          false,
+          "decl_doc"
+        ],
+        [
+          459,
+          false,
+          "decl_doc"
+        ],
+        [
+          923,
+          false,
+          "decl_doc"
+        ],
+        [
+          986,
+          false,
+          "mod_doc"
+        ],
+        [
+          1047,
+          false,
+          "decl_doc"
+        ],
+        [
+          1187,
+          false,
+          "mod_doc"
+        ],
+        [
+          1187,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "PlanarAngleClass/HullAndInsertion.lean",
+      "source_sha256": "d11f551bca2e4746e03e4d1f64b28c1cff41ca60eabf9c2b4d0fa927a34e44c8",
+      "source_lines": 972,
+      "reader_sha256": "d11f551bca2e4746e03e4d1f64b28c1cff41ca60eabf9c2b4d0fa927a34e44c8",
+      "reader_lines": 972,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "49c75ed091745399f0ec4001025ebc540fc09375d97d7957464fab6bb4b76ab9",
+      "dossier_code_sha256": "e2ca899221b25325d485cfdf3ea4d5863ee1926dee73c6afa38fe2e7aa4efd39",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          177,
+          false,
+          "mod_doc"
+        ],
+        [
+          201,
+          false,
+          "decl_doc"
+        ],
+        [
+          252,
+          false,
+          "decl_doc"
+        ],
+        [
+          405,
+          false,
+          "decl_doc"
+        ],
+        [
+          558,
+          false,
+          "decl_doc"
+        ],
+        [
+          606,
+          false,
+          "decl_doc"
+        ],
+        [
+          699,
+          false,
+          "mod_doc"
+        ],
+        [
+          699,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
       "path": "PlanarAngleClass/fidelity-packet-record.json",
-      "source_sha256": "bc6e781f4c58be4edc19eadc257cf67c8eea21d676cd63697788d78ab07f3fd4",
+      "source_sha256": "18ccc715b1e73e8d2a3e56a8ffa63a82123d51e1dbf59f668b11065c9a7f5c89",
       "source_lines": 263,
-      "reader_sha256": "754da2528bd3e610cc2e7a8c55173173e57fee5a8315f7d4b7451c212b9b4b65",
+      "reader_sha256": "601382fb63e515aa7e7b2e2878f6519fd1cb163d980574cdb10ea9ef5fdc930d",
       "reader_lines": 258,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "PlanarAngleClass/fidelity.json",
-      "source_sha256": "8db46c3891f70b28d1b01f9d1ba70098ec04bb525eb3421f680ef4028eec46eb",
-      "source_lines": 1176,
-      "reader_sha256": "a5dbc9bdccf35fe46a6a23d60ed01e522e90a86066a1680eeec6a9228a5316a7",
-      "reader_lines": 1163,
-      "summary": "standalone reader metadata export; shipped source digests recomputed"
+      "source_sha256": "890e02457fa302ec98ea4babd9cc8c147a75de34aba3397b1adc4410c70e54ac",
+      "source_lines": 423,
+      "reader_sha256": "48d47626262e3bd13bb9a88564cf7b29106cf3fe559ab960183e6e86f15d9cb2",
+      "reader_lines": 387,
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "PlanarAngleClass/receipt.json",
-      "source_sha256": "4b35aa93219f538b85663fcbc44ef7deb98251fd516853c654f8dc17a803110c",
-      "source_lines": 6571,
-      "reader_sha256": "9d5a79d213b9efe8fd24d864d5d5899142b08a89af07f982ee163cb726e72ca8",
-      "reader_lines": 5715,
+      "source_sha256": "d2a7bc3aba1646dd163df2f8ff7421c797bd120aec56eb7767b5d5f700469fc2",
+      "source_lines": 6806,
+      "reader_sha256": "3ba9f9293f94fdcedb0d34bee687c13880eaf678d8132a60724bb3840aead226",
+      "reader_lines": 5860,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "886474da3ced741f6715ed18dc8050fe13a899f184b6a6fff37cae5630f836c6",
-      "source_lines": 84,
-      "reader_sha256": "051929e62497b3eecda45621f81be44da03e601ddf6d3b6caf2b23ec6905b151",
-      "reader_lines": 87,
+      "source_sha256": "d414c1c6ce66465a40c5f3c7440c04499b804d01435fde216fa4e7998c176fa6",
+      "source_lines": 88,
+      "reader_sha256": "afcab516156d02bd0d55ae236c7fe80bc1d16f991a4f8fd3bb9364fb6ea7f2f4",
+      "reader_lines": 90,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "b1f2af40c1475a1757091e78f6b03ec9f945cbbcc53edafa4d687e090f0bf1e9",
-      "source_lines": 239,
-      "reader_sha256": "ad8ebdbb736859f6dae760f8c8c227dc3a894b70618f26f0b9c24528b0970b41",
-      "reader_lines": 248,
+      "source_sha256": "54dba7717b06ec879c133fe4cf20ba94491f96672665ee430ac526ee109a2647",
+      "source_lines": 249,
+      "reader_sha256": "fb6095ac129a6e67ae81a7d0422c09e01826f0545606bf3218f9294f4d54fc68",
+      "reader_lines": 249,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "sources/proof.md",
-      "source_sha256": "3a65d85c80015444ae4c885458377066a71e6b3a99bf1a8a3df0befd252e2d81",
-      "source_lines": 612,
-      "reader_sha256": "3fa6ac7b9d890c9c901b9a90edf79423628963d08ff2e8e43f014115f57c2d03",
-      "reader_lines": 612,
+      "source_sha256": "b2b62aef19d6186b6934ebfe25021a54683c1613d7619b14c025670fda128b1a",
+      "source_lines": 634,
+      "reader_sha256": "e7ae4e16e88242f8d48721049cfb9187776c2e8d85e04e8c4f0ec2bb7330fa8a",
+      "reader_lines": 636,
       "summary": "standalone reader metadata export"
     }
   ]

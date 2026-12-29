@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "When Clockwise Orders Determine Planar Angle Realizability for 4 <= N <= 6"
-  description: "Unconditional pure-kernel Lean 4 formalization proving 18 compared theorems on the class-wide planar angle realizability conjectures of Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020). For every integer 4 <= N <= 6 and every clockwise-order equivalency class E, the formalization proves that all vectors in the full affine hull intersected with all ordered four-point sine tests are planarly realizable (and coincide with the class angle image) if and only if E has a single chirotope. It also proves the separate N = 3 theorem, unconditional single-chirotope sufficiency and hub-sine irredundancy for all N >= 4, hull-size >= 4 sufficiency, one-edge-flip failure and parabola-chain families for all N >= 4, triangular single-chirotope classes for all N >= 6, exact chirotope and class classifications at N = 4, 5, 6 (14/8, 264/174, 11904/9048), failure of both conjectures for all 120 flip-free pinwheel classes at N = 6, and the length-array reformulation for all N >= 3. Companion page: https://mathdiscoveries.org/results/arxiv-2005-04469-realizability-of-planar-point-e-synthesis"
+  description: "Unconditional pure-kernel Lean 4 formalization proving 18 compared theorems on the class-wide planar angle realizability conjectures of Dümbgen, El Helou, and Scholefield (arXiv:2005.04469v1, ICASSP 2020). For every integer 4 <= N <= 6 and every clockwise-order equivalency class E, the formalization proves that three conditions are equivalent: every vector in (0, pi)^M that lies in the full affine hull and satisfies all ordered four-point sine tests is planarly realizable; the set of these vectors equals the class angle image; and E has a single chirotope. It also proves the separate N = 3 theorem, unconditional single-chirotope sufficiency and hub-sine irredundancy for all N >= 4, hull-size >= 4 sufficiency, one-edge-flip failure and parabola-chain families for all N >= 4, triangular single-chirotope classes for all N >= 6, exact chirotope and class classifications at N = 4, 5, 6 (14/8, 264/174, 11904/9048), failure of both conjectures for all 120 flip-free pinwheel classes at N = 6, and the length-array reformulation for all N >= 3. Companion page: https://mathdiscoveries.org/results/arxiv-2005-04469-realizability-of-planar-point-e-synthesis"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -31,10 +31,19 @@ sources:
       - "Adam Scholefield"
     id: "arXiv:2005.04469v1"
     type: paper
-    location: "https://arxiv.org/abs/2005.04469; ICASSP 2020, doi:10.1109/ICASSP40776.2020.9053903"
-    relationship: background
+    location: "https://arxiv.org/abs/2005.04469; ICASSP 2020, doi:10.1109/ICASSP40776.2020.9053903; Proposition 1 and Conjectures 1 and 2 (Section 4.4)"
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Primary open-access source read directly: defines non-degenerate planar angle vectors, clockwise-order equivalency classes, linear and four-point sine constraints, and poses Conjectures 1 and 2 in Section 4.4."
+    note: "The source of planar angle vectors, clockwise-order equivalency classes and the linear and four-point sine constraints. Proposition 1 says that realizable angles satisfy the constraints; Conjectures 1 and 2 ask for the converse. The package adapts both conjectures to whole classes: the linear constraints become the affine hull of the class (their sampled constraints of Section 4.2), and the sine test is imposed for every ordering of each four-set. C1 and C18 say for which classes the adapted conjectures hold, and C3 proves both directions for a class with one chirotope. The full arXiv text was read."
+  - title: "A Solution to Two Old Problems by Menger Concerning Angle Spaces"
+    authors:
+      - "Luis Felipe Prieto-Martínez"
+    id: "doi:10.1007/s00009-022-02092-5"
+    type: paper
+    location: "Mediterr. J. Math. 19(4) (2022), Art. 194; preprint https://arxiv.org/abs/2011.12152, version 3 (2021), Lemma 5, Theorem 6, Proposition 7 and Theorem 9 with its proof"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Theorem 6 shows that an angle space with four or more points, not all of them collinear, has a Euclidean-compatible distance exactly when all its four-point subspaces have one, and that this distance is then unique up to scale. For three noncollinear points the triangle sum is the whole test (Proposition 7(a)). Proposition 7(c) tests four points without collinear triples by triangle sums and sine identities, and (EC3) is the ordered sine test used here. The first and third statements of C17 (theorem14_length_form), that the triangle sums and the ordered sine tests characterize the angles of length arrays, unique up to positive scale, are this result for angles in (0, pi). The proof in GeneralTheory.lean is our own. The planarity statement of C17, that the angles are realizable in the plane exactly when the distances are, is in the proof of his Theorem 9, which also states a planar test by unsigned angle sums at each vertex. The statements of C17 on classes are not in that paper. The full preprint was read; the journal PDF was not."
   - title: "Angles of Planar Triangular Graphs"
     authors:
       - "Giuseppe Di Battista"
@@ -78,7 +87,7 @@ sources:
     location: "https://arxiv.org/abs/2611.02764"
     relationship: background
     author_endorsement: not-contacted
-    note: "Related work establishing Laman-type graphical conditions for global angle rigidity identified during prior-work screening; metadata and abstract checked, full text not read."
+    note: "Related work on graph conditions for global angle rigidity in the plane (for generic frameworks, the minimal graphs are the Laman graphs) identified during prior-work screening; metadata and abstract checked, full text not read."
   - title: "Subtended Angles"
     authors:
       - "Paul Balister"
@@ -99,8 +108,8 @@ sources:
     location: "https://doi.org/10.1023/A:1021231927255"
     relationship: background
     author_endorsement: not-contacted
-    note: "Order 19(3), 2002, 265-281. Enumerates order types of small point sets; the labelled chirotope counts in C7, C8 and C15 are labelled order-type counts, while the radial-fibre counts and the angle-test results are computed here. Metadata checked, full text not read."
-  - title: "OEIS A006247: Number of simple arrangements of n pseudolines / abstract order types"
+    note: "Order 19(3), 2002, 265-281. Enumerates order types of small point sets up to relabelling. That enumeration is not used or proved here: C7, C8 and C15 count labelled chirotopes, and split them into radial classes, by their own enumeration. Metadata checked, full text not read."
+  - title: "OEIS A006247: Number of simple arrangements of n pseudolines in the projective plane with a marked cell"
     id: "OEIS:A006247"
     type: paper
     location: "https://oeis.org/A006247"
@@ -115,15 +124,15 @@ sources:
     location: "https://doi.org/10.1007/978-3-319-13075-0_2"
     relationship: independently-proves
     author_endorsement: not-contacted
-    note: "For at least five labels, this work gives hull-size invariance, uniqueness for hull size at least four and the sharp bound for triangular hulls. We give a direct hull argument and exhibit consecutive flips in an extremal construction."
+    note: "For at least five labels and undirected radial orderings, Theorem 1 gives hull-size invariance and uniqueness for hull size at least four, and Theorem 2 with an example in the introduction gives the sharp bound N - 1 for triangular hulls. C10 (theorem6_hull_ge_four) proves the hull statement again for directed orders and all N >= 4, by the direct argument of C9 (lemmaX_extreme_vertex). C14 (prop10_parabola_chains) realizes the known count N - 1 by parabola chains and adds the one-edge flips. The upper bound of Theorem 2 is not proved here. Read in the author preprint at its introduction and the statements of Lemma 3 and Theorems 1 and 2."
   - title: "Reconstructing Point Set Order Types from Radial Orderings"
     authors: ["Oswin Aichholzer", "Jean Cardinal", "Vincent Kusters", "Stefan Langerman", "Pavel Valtr"]
     id: "doi:10.1142/S0218195916600037"
     type: paper
     location: "https://doi.org/10.1142/S0218195916600037"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Journal version on hull recovery and the sharp upper bound for the number of compatible order types."
+    note: "Journal version of the work above, with the same results. C10 proves its hull statement again for directed orders and all N >= 4, and C14 its lower bound N - 1. Only the abstract of the journal version was read."
   - title: "An Optimal Algorithm for Reconstructing Point Set Order Types from Radial Orderings"
     authors: ["Oswin Aichholzer", "Vincent Kusters", "Wolfgang Mulzer", "Alexander Pilz", "Manuel Wettstein"]
     id: "arXiv:1507.08080"
@@ -131,18 +140,13 @@ sources:
     location: "https://arxiv.org/abs/1507.08080"
     relationship: background
     author_endorsement: not-contacted
-    note: "Algorithmic recovery of compatible order types from a radial system."
-  - title: "A Solution to Two Old Problems by Menger Concerning Angle Spaces"
-    authors:
-      - "Luis Felipe Prieto-Martínez"
-    id: "doi:10.1007/s00009-022-02092-5"
-    type: paper
-    location: "Mediterr. J. Math. 19(4) (2022), Art. 194; preprint https://arxiv.org/abs/2011.12152, version 3 (2021), Lemma 5, Theorem 6, Proposition 7 and Theorem 9 with its proof"
-    relationship: independently-proves
-    author_endorsement: not-contacted
-    note: "Theorem 6 shows that an angle space with four or more points, not all of them collinear, has a Euclidean-compatible distance exactly when all its four-point subspaces have one, and that this distance is then unique up to scale. For three noncollinear points the triangle sum is the whole test (Proposition 7(a)). Proposition 7(c) tests four points without collinear triples by triangle sums and sine identities, and (EC3) is the ordered sine test used here. The first and third statements of C17 (theorem14_length_form), that the triangle sums and the ordered sine tests characterize the angles of length arrays, unique up to positive scale, are this result for angles in (0, pi). The proof in GeneralTheory.lean is our own. The planarity statement of C17, that the angles are realizable in the plane exactly when the distances are, is in the proof of his Theorem 9, which also states a planar test by unsigned angle sums at each vertex. The statements of C17 on classes are not in that paper. The full preprint was read; the journal PDF was not."
+    note: "A linear-time algorithm for all order types compatible with a radial system. Its Theorem 1.1 restates the results of the work above. No compared theorem states or uses an algorithm. Abstract, introduction and Theorem 1.1 read."
 
-related_formalizations: []
+related_formalizations:
+  - title: "PlanarAngleRealizability: Planar Angle Realizability on Fixed Branches and from a Single Fan"
+    id: "https://github.com/mathdiscoveries/arxiv-2005-04469-realizability-of-planar-point-e-prove"
+    relationship: independent
+    note: "Lean 4 package of a later preprint by the same author (https://doi.org/10.5281/zenodo.25520337) on fixed reference branches. Its C1, C2 and C4 overlap with C4, C5 and C7 here and sharpen parts of them. Neither package imports a file of the other."
 
 status:
   scope: >-
@@ -151,12 +155,14 @@ status:
     Challenge.lean intentionally holds 18 Palomar Comparator sorry placeholders).
     Coverage by this package's Palomar comparison: all 18 compared theorems
     (C1-C18) in Challenge.lean are proved in Solution.lean and backed by
-    PlanarAngleClass/*.lean and PlanarAngleClass/Verify.lean across all 375
+    PlanarAngleClass/*.lean and PlanarAngleClass/Verify.lean across all 391
     explicitly listed #print axioms queries, with zero external hypotheses.
-    The classification characterizes the class-wide test using the full affine
-    hull Lambda(E) = aff R(E) intersected with all ordered four-point sine
-    tests Sigma for 4 <= N <= 6 (with N = 3 handled separately in Theorem 0);
-    finite-sample linear estimation, fixed single-sector subsets, and the
+    The classification characterizes the class-wide test using the vectors in
+    (0, pi)^M that lie in the full affine hull Lambda(E) = aff R(E) and satisfy
+    all ordered four-point sine tests, that is, Lambda(E) cap Sigma, for
+    4 <= N <= 6 (with N = 3 handled separately in Theorem 0);
+    numerical estimation from finite samples (only its exact linear algebra is
+    proved, in FiniteTraining.lean), fixed single-sector subsets, and the
     classification of flip-free multi-chirotope classes for N >= 7 remain
     outside the scope of this formalization.
   sorry_count: 0
@@ -168,7 +174,7 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with cloud Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
@@ -177,32 +183,27 @@ automation:
     - method: agent
       models: []
       framework: "AI systems (statement-fidelity audit)"
-      tool_setup: "AI systems used separate sessions for Lean-to-English back-translation and a blind reading of the Lean statements. The archive omits raw session transcripts."
+      tool_setup: "AI systems used separate sessions for Lean-to-English back-translation and a blind reading of the Lean statements, both by OpenAI models. The same model family wrote the mathematical proof and edited one Lean proof file, but wrote no Lean statement. The archive omits raw session transcripts."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "cloud API"
       prompting_notes: "Automated statement-fidelity review mapped all 18 formal Lean 4 theorem statements and all 83 project-local definitions in Challenge.lean against their informal claims, paired with affirmative/negative definition checks and hypothesis-satisfiability witnesses in PlanarAngleClass/Sanity.lean."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed cloud mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "None on the 18 compared declarations (C1-C18); zero external hypotheses."
 
 review:
-  status: agent-reviewed
-  reviewers:
-    - "AI systems (automated statement-fidelity assessment)"
+  status: unchecked
+  reviewers: []
   notes: >-
-    Exposes 18 compared theorem specifications in Challenge.lean (which
-    intentionally holds Palomar Comparator sorry placeholders) proved
-    unconditionally in Solution.lean and the audited PlanarAngleClass library
-    modules listed in PlanarAngleClass/Verify.lean (zero sorry in Solution.lean
-    and the audited library, zero native_decide, standard axioms only);
-    comparator.json restricts all 18 compared theorems to the standard axioms.
-    An automated statement-fidelity assessment mapped all 18 formal Lean
-    theorem statements and all 83 project-local definitions against their
-    informal mathematical statements, backed by PlanarAngleClass/Sanity.lean.
+    Challenge.lean states the 18 compared theorems listed in comparator.json
+    and intentionally holds their Palomar Comparator sorry placeholders. They
+    are proved in Solution.lean and the PlanarAngleClass library modules (zero
+    sorry, zero native_decide, standard axioms only), and
+    PlanarAngleClass/Verify.lean lists the axioms of each proved theorem.
     No human mathematician has yet refereed the proof.
 
 alignment:
@@ -213,36 +214,36 @@ alignment:
     - name: "theorem0_three_points"
       informal: "At N = 3, all configurations form one equivalency class E_3 containing both chirotopes, Lambda(E_3) is the plane of (T), Sigma = (0, pi)^3, Lambda(E_3) cap Sigma = R(E_3), and both class-wide conjectures hold."
     - name: "theorem1_single_chirotope"
-      informal: "For all N >= 4 and every single-chirotope class E with chirotope chi, Lambda(E) cap Sigma = R(E), every vector in (0, pi)^M satisfying (S_chi), (T), and the C(N-2, 2) hub sine constraints is realized in E with chirotope chi, and angle-equivalent configurations are similarities (orientation-preserving iff in E)."
+      informal: "For all N >= 4 and every single-chirotope class E with chirotope chi, both class-wide conjectures hold, every vector in (0, pi)^M satisfying (S_chi), (T), and the C(N-2, 2) hub sine constraints is theta(P) for some P in E, and for P in E the configurations Q with theta(Q) = theta(P) are exactly the similarity images of P (in E iff the similarity preserves orientation)."
     - name: "theorem1_prime_fixed_sign"
-      informal: "For all N >= 4 and any alternating sign function chi, satisfying (S_chi), (T), and the hub sine constraints in (0, pi)^M implies realizability with chirotope chi (and similarity uniqueness), while in any multi-chirotope class any member with different chirotope violates some (S_chi)."
+      informal: "For all N >= 4 and any alternating sign function chi, every vector in (0, pi)^M satisfying (S_chi), (T), and the hub sine constraints is theta(P) for a configuration P with chirotope chi, unique up to similarity. If a multi-chirotope class E has a member with chirotope chi, then theta(P') violates (S_chi) for every P' in E whose chirotope is not chi."
     - name: "prop2_edge_rotations"
-      informal: "For all N >= 4, every edge-rotation vector delta^{ab}(chi) lies in T(E), perturbing along delta^{jk}(chi) for 3 <= j < k <= N violates only H_{jk} among hub sine constraints and is non-realizable, and no hub sine constraint is redundant within the hub family."
+      informal: "For all N >= 4 and P in E with chirotope chi, delta^{ab}(chi) lies in T(E) for all a != b. For 3 <= j < k <= N, delta = delta^{jk}(chi), and t != 0 with |t| < min(theta_s(P), pi - theta_s(P)) on every slot s where delta_s != 0, the vector theta(P) + t delta lies in Lambda(E) cap (0, pi)^M, satisfies (S_chi), (T), and every hub sine constraint except H_{jk}, violates H_{jk}, and is not realizable; so no hub sine constraint is redundant within the hub family."
     - name: "prop3_spatial_witness"
-      informal: "For any equivalency class E and spatial witness X in R^3 with theta(X) in Lambda(E), theta(X) lies in Lambda(E) cap Sigma and is non-realizable, so both class-wide conjectures fail for E."
+      informal: "For any equivalency class E and any points X in R^3 that are pairwise distinct, no three collinear, and not all coplanar, with theta(X) in Lambda(E), theta(X) lies in Lambda(E) cap Sigma and is not realizable in the plane, so both class-wide conjectures fail for E."
     - name: "theorem4_classification_N4"
       informal: "At N = 4 there are 14 realizable chirotopes and 8 equivalency classes (6 convex single-chirotope passing both conjectures, and 2 triangular four-chirotope classes C+ and C- sharing the 8-dimensional (T) flat, witnessing spatial tetrahedra and the regular tetrahedron pi/3 average, and failing both conjectures)."
     - name: "theorem5_classification_N5"
       informal: "At N = 5 there are 264 realizable chirotopes and 174 equivalency classes (144 single-chirotope with hull size 4 or 5, and 30 triangular four-chirotope classes forming one S_5 orbit with Lambda(E) = W_E cut out by defining equations of coefficient rank 13, so of dimension 17, and unit square pyramid spatial witness), so Conjecture 1 <=> Conjecture 2 <=> single-chirotope <=> hull size >= 4."
     - name: "lemmaX_extreme_vertex"
-      informal: "For configurations P, Q sharing a radial system, agreeing on all triples containing A forces chi_Q = chi_P, and if all other points lie in the open angular sector at p_A between p_B and p_C then chi_Q(A,B,C) = chi_P(A,B,C) forces chi_Q = chi_P."
+      informal: "For non-degenerate configurations P, Q sharing a radial system and distinct labels A, B, C, chi_Q = chi_P if (a) chi_Q(A,x,y) = chi_P(A,x,y) for all x, y != A, or if (b) every other point of P lies in the open angular sector at p_A between the rays to p_B and p_C and chi_Q(A,B,C) = chi_P(A,B,C)."
     - name: "theorem6_hull_ge_four"
-      informal: "For all N >= 4, any equivalency class containing a configuration of hull size >= 4 is a single-chirotope class (all members share that hull size) and satisfies both class-wide conjectures already under the hub sine constraints."
+      informal: "For all N >= 4, any equivalency class containing a configuration of hull size >= 4 is a single-chirotope class (all members share that hull size) and satisfies both class-wide conjectures, and every vector in (0, pi)^M satisfying (S_chi), (T), and the hub sine constraints is realized in it. If Conjecture 1 fails for a class, all its members have hull size 3."
     - name: "prop7_N6_triangular_single"
       informal: "At N = 6, the explicit integer configuration P6 is triangular and generates a single-chirotope equivalency class satisfying both conjectures."
     - name: "prop8_insertion_all_N_ge_6"
-      informal: "For every N >= 6, inserting N - 6 points in general position strictly inside the hull triangle of P6 produces a triangular single-chirotope class satisfying both conjectures, with an explicit N = 7 witness."
+      informal: "For every N >= 6, any configuration (points pairwise distinct, no three collinear) extending P6 by N - 6 points strictly inside the hull triangle of P6 is triangular and its class is single-chirotope and satisfies both conjectures. Such configurations exist for every N >= 6, with an explicit N = 7 witness."
     - name: "theorem9_one_edge_flip"
-      informal: "For all N >= 4, if an equivalency class E contains a one-edge-flip pair on {u, v}, then F_{uvw} subset T(E) for every w not in {u, v}, small perturbations of d_{uv} produce non-realizable vectors in Lambda(E) cap Sigma converging to theta(R) (excluding one reflected value at N = 4), and both conjectures fail."
+      informal: "For all N >= 4, if two members of an equivalency class E differ by a one-edge flip on {u, v}, then F_{uvw} subset T(E) for every w not in {u, v} and both conjectures fail for E. For every R in E, changing the length d_{uv} by eps, with |eps| < min(d_{uw} + d_{vw} - d_{uv}, d_{uv} - |d_{uw} - d_{vw}|) for all w not in {u, v}, gives a vector in Lambda(E) cap Sigma that tends to theta(R) as eps -> 0; it is not realizable when eps != 0 and, for N = 4, also eps != eps*, where eps* != 0 is one reflection value."
     - name: "prop10_parabola_chains"
-      informal: "For every N >= 4, the m = N - 1 parabola-chain configurations are triangular and have pairwise distinct chirotopes in one equivalency class E_N. Thus E_N has at least m chirotopes. Consecutive configurations differ by one edge flip, so both conjectures fail for E_N."
+      informal: "For every N >= 4, the m = N - 1 parabola-chain configurations are triangular and have pairwise distinct chirotopes in one equivalency class E_N. Thus E_N has at least m chirotopes. Consecutive configurations differ by one edge flip, so both conjectures fail for E_N. Also E_4 is C+ or C-, and E_5 has exactly 4 chirotopes."
     - name: "theorem12_classification_N6"
       informal: "At N = 6 there are 11904 realizable chirotopes and 9048 equivalency classes (7344 of size 1, 840 of size 2, 720 of size 3, 144 of size 5), with 1584 multi-chirotope classes having a one-edge flip and the remaining 120 forming the single symmetry orbit of E_pin, so Conjecture 1 <=> Conjecture 2 <=> single-chirotope."
     - name: "theorem13_pinwheel_class"
-      informal: "Geometry of the flip-free two-chirotope class E_pin at N = 6, including exact chirotopes chi_+, chi_-, 38 equations of rank 34 defining the 26-dimensional affine hull Lambda(E_pin) and rank-25 edge-rotation span with separating functional ell, non-realizable length-array witness on Delta with negative Cayley-Menger minors, explicit family of length arrays d(t) (t > 2; from the configuration U(t) with d_23 replaced by sqrt(t^2 + 1)), none Euclidean up to scale in any dimension, globally realizable angle vector theta(D') outside R(E_pin), and, in each of the 120 orbit classes, transported witnesses (an existential length array with the block and Cayley-Menger properties, the relabelled d(t) and D') refuting both conjectures."
+      informal: "Geometry of the flip-free two-chirotope class E_pin at N = 6, including exact chirotopes chi_+, chi_-, 38 equations of rank 34 defining the 26-dimensional affine hull Lambda(E_pin) and rank-25 edge-rotation span with separating functional ell, non-realizable length-array witness on Delta with negative Cayley-Menger minors, explicit family of length arrays d(t) (t > 2; from the configuration U(t) with d_23 replaced by sqrt(t^2 + 1)), none Euclidean up to scale in any dimension, globally realizable angle vector theta(D') outside R(E_pin), and failure of both conjectures in each of the 120 orbit classes. For every relabelling pi and optional reflection taking E_pin to an orbit class, the transported data hold: signs, hull vertices, equations, dimensions, the three edges with coincident rotations, functional, d(t) for t > 2, and D'. The Delta length array d transfers too: one choice of a*, b*, c*, with the rational bounds on a*, serves every orbit class and every such relabelling pi, as the array d' with d'_{pi(x)pi(y)} = d_{xy}, which has the block and Cayley-Menger properties and a non-realizable theta(d')."
     - name: "theorem14_length_form"
-      informal: "For all N >= 3, (T) and all ordered sine tests in (0, pi)^M characterize angle vectors of length arrays unique up to positive scale via the explicit sine-ratio formula, realizability equals planarity up to scale, Lambda(E) cap Sigma consists of angle vectors of length arrays in Lambda(E), and common chirotope restrictions on subsets of size >= 4 force planar metric realization on those subsets."
+      informal: "For all N >= 3, a vector in (0, pi)^M satisfies (T) and all ordered sine tests iff it is theta(d) for a length array d, unique up to positive scale and given by explicit sine ratios; theta(d) is realizable iff d is planar up to scale; and Lambda(E) cap Sigma is the set of vectors theta(d) in Lambda(E). If the chirotope is constant over E on a set of at least 4 labels, every length array d with theta(d) in Lambda(E) restricts there to the distances of a planar configuration with that chirotope."
     - name: "corollary11_summary"
-      informal: "Unified summary of the classification for N = 3, N = 4, 5, general N >= 4, triangular single-chirotope insertion for N >= 6, N = 6 classification, and length-array characterizations of Conjectures 1 and 2 for all N >= 3."
+      informal: "Summary for N = 3 (both conjectures hold); N = 4, 5 (each conjecture iff single-chirotope iff all members have hull size >= 4, and every multi-chirotope class has a one-edge flip); N >= 4 (some member of hull size >= 4 implies single-chirotope, which implies both conjectures; a one-edge flip refutes both; a triangular class failing both exists); N >= 6 (a triangular single-chirotope class satisfying both exists); N = 6 (each conjecture iff single-chirotope, and every multi-chirotope class has a one-edge flip or lies in the E_pin orbit); and length-array forms of both conjectures for all N >= 3."
 
 acknowledgements: "Built on Lean 4 and Mathlib."

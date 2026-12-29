@@ -11,7 +11,10 @@ public import PlanarAngleClass.GeneralTheory
 # Extreme-Vertex Lemma, Hull Size `≥ 4`, and Interior Insertion
 
 Proves:
-- `lemmaX_extreme_vertex` (Lemma 10, parts (a) and (b)) via pure majority-rule sign cancellation
+- `lemmaX_extreme_vertex` (Lemma 10, parts (a) and (b)). Part (a) uses majority-rule cancellation where
+  two of the three cyclic signs at `A` differ, and the four-point determinant identity where all three
+  agree. Part (b) gets the sector signs of `P` from the equations `(S_χ)`, transfers them to `Q` by the
+  majority rule and applies part (a).
 - `convex_four_single_chirotope` (convex 4-point classes are single-chirotope)
 - `theorem6_hull_ge_four` (Theorem 11, all `N ≥ 4`, unconditional)
 - `insertion_preserves_single_chirotope` (general insertion mechanism for Proposition 13)
@@ -42,8 +45,8 @@ theorem chirotope_eq_of_opposite_flanks {N : ℕ} {P Q : Fin N → Pt2}
   rcases (chirotopeOf_isAltSign hQ).1 i b c hib hic hbc with hq | hq <;>
   rw [hp, hq] at hm ⊢ <;> omega
 
-/-- Pure `(S_χ)` characterization of lying in the open `< π` angular sector at `P A`
-between rays `P B` and `P C`. -/
+/-- If the angles at `P A` add up along the ray to `P x`, as they do in the open `< π` sector between
+the rays to `P B` and `P C`, then `(S_χ)` gives both sign equalities. -/
 theorem open_sector_signs {N : ℕ} {P : Fin N → Pt2} (hP : IsConfig P)
     {A B C x : Fin N} (hAB : A ≠ B) (hAC : A ≠ C) (hBC : B ≠ C)
     (hxA : x ≠ A) (hxB : x ≠ B) (hxC : x ≠ C)
@@ -159,7 +162,7 @@ theorem lemmaX_extreme_vertex {N : ℕ}
               · rw [hkA, chirotopeOf_cyc Q A i j, chirotopeOf_cyc P A i j]
                 exact hagree i j hiA hjA
               · exact htri_avoid i j k hiA hjA hkA hij hik hjk
-  -- Part (b): pure majority-rule proof!
+  -- Part (b): derive the sector signs in `P`, transfer them to `Q` by the majority rule, apply part (a)
   have hpart_b : (∀ x : Fin N, x ≠ A → x ≠ B → x ≠ C →
         angle2 (P A) (P B) (P x) + angle2 (P A) (P x) (P C) = angle2 (P A) (P B) (P C)) →
       chirotopeOf Q A B C = chirotopeOf P A B C →
@@ -557,7 +560,7 @@ theorem exists_hull_sector {N : ℕ} (hN : 3 ≤ N) {P : Fin N → Pt2} (hP : Is
       by_cases hxC : x = C
       · subst hxC; exact signR_eq_one_iff.mp hχBC
       · exact signR_eq_one_iff.mp (hsector x hxA hxB hxC).1
-    -- Contradiction: linear function f(p) = orientDet (P A) (P B) p is ≥ 0 on all P j (j ≠ B)
+    -- Contradiction: affine function f(p) = orientDet (P A) (P B) p is ≥ 0 on all P j (j ≠ B)
     -- and strictly > 0 except at P A, whereas P B is a strictly positive convex combination of P a, P b, P d!
     have hpos_sum : 0 < orientDet (P A) (P B) (P a) ∨ 0 < orientDet (P A) (P B) (P b) ∨
         0 < orientDet (P A) (P B) (P d) := by
@@ -783,7 +786,7 @@ theorem theorem6_hull_ge_four {N : ℕ} (hN : 4 ≤ N)
 
 /-! ### 3. General Interior Insertion Mechanism (for Proposition 13) -/
 
-/-- If `P₀` on `Fin k` (`k ≥ 3`) is a triangular single-chirotope configuration with hull
+/-- If `P₀` on `Fin k` (`k ≥ 4`) is a triangular single-chirotope configuration with hull
 vertices `{A, B, C}`, and `P` on `Fin N` (`k ≤ N`) extends `P₀` by adding points strictly
 inside the triangle `A B C` with no three collinear, then `P` is triangular and its
 equivalency class is a single-chirotope class. -/

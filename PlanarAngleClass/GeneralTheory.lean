@@ -14,7 +14,8 @@ Proves:
 - `theorem0_three_points` (`N = 3`)
 - `theorem1_prime_fixed_sign` (fixed-sign reconstruction, all `N ≥ 4`)
 - `theorem1_single_chirotope` (single-chirotope sufficiency and similarity rigidity, all `N ≥ 4`)
-- `prop3_spatial_witness` (non-coplanar spatial witnesses in `ℝ³` refute both conjectures)
+- `prop3_spatial_witness` (points of `ℝ³`, pairwise distinct, no three collinear and not all
+  coplanar, whose angle vector lies in `Λ(E)` refute both conjectures for `E`)
 - `theorem14_length_form` (length-array characterization and block restriction, all `N ≥ 3`)
 -/
 
@@ -32,7 +33,8 @@ theorem slotVal_inOpenCube {N : ℕ} {θ : AngleVec N} (hcube : InOpenCube θ)
 
 /-! ### 1. Trigonometric Helpers & Triangle Construction -/
 
-/-- Pure trig identity underlying monotonicity of `x ↦ sin x / sin (c - x)` on `(0, c)`:
+/-- Pure trig identity underlying monotonicity of `x ↦ sin x / sin (c - x)` on `(0, c)`
+when `0 < c < π`. For all real `c, x, y`,
 `sin x * sin (c - y) - sin y * sin (c - x) = sin c * sin (x - y)`. -/
 theorem sin_ratio_cross_sub (c x y : ℝ) :
     Real.sin x * Real.sin (c - y) - Real.sin y * Real.sin (c - x) =
@@ -180,8 +182,9 @@ theorem triangle_from_angles {α β γ : ℝ} (hα : 0 < α) (hβ : 0 < β) (hγ
     rw [hval, Real.arccos_cos (le_of_lt hγ) (le_of_lt hγp)]
   exact ⟨hd12, hd13, hd23, hdet_ne, hsgn, hang1, hang2, hang3⟩
 
-/-- Abstract triangle from angles: if `a : b : c = sin α : sin β : sin γ` with `α + β + γ = π`,
-then `(a, b, c)` satisfy strict triangle inequalities and `lawOfCosinesAngle` returns `α, β, γ`. -/
+/-- Abstract triangle from angles: if `α, β, γ, c` are positive, `α + β + γ = π` and
+`a : b : c = sin α : sin β : sin γ`, then `(a, b, c)` satisfy strict triangle inequalities and
+`lawOfCosinesAngle` returns `α, β, γ`. -/
 theorem triangle_from_sin_ratios {α β γ a b c : ℝ}
     (hα : 0 < α) (hβ : 0 < β) (hγ : 0 < γ) (hsum : α + β + γ = Real.pi)
     (hc : 0 < c)
@@ -1122,8 +1125,9 @@ private theorem prop3_alg_kill
     linear_combination nx * hsx1 + ny * hsy1 + nz * hsz1 - c1 * hp1 - c2 * hp2
   exact (mul_eq_zero.mp hkill).elim hc3 hdet
 
-/-- **C6 (Proposition 4, spatial witnesses):** A non-coplanar spatial witness `X` in `ℝ³`
-with `θ(X) ∈ Λ(E)` lies in `Λ(E) ∩ Σ` and is not planarly realizable. -/
+/-- **C6 (Proposition 4, spatial witnesses):** If `X` is a spatial witness (points of `ℝ³` pairwise
+distinct, no three collinear, not all coplanar) with `θ(X) ∈ Λ(E)`, then `θ(X) ∈ Λ(E) ∩ Σ`, `θ(X)`
+is not realizable in the plane, and both conjectures fail for `E`. -/
 theorem prop3_spatial_witness {N : ℕ}
     (E : Set (Fin N → Pt2)) (hE : IsEquivClass E)
     (X : Fin N → Pt3) (hX : IsSpatialWitness X)

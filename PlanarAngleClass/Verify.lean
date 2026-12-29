@@ -10,6 +10,9 @@ public import PlanarAngleClass
 #check @PlanarAngleClass.Cplus_affineHull_and_rotSpan
 #print axioms PlanarAngleClass.Cplus_affineHull_and_rotSpan
 
+#check @PlanarAngleClass.Cpm_no_common_sector_row
+#print axioms PlanarAngleClass.Cpm_no_common_sector_row
+
 #check @PlanarAngleClass.D'_pin_eq_int
 #print axioms PlanarAngleClass.D'_pin_eq_int
 
@@ -244,6 +247,12 @@ public import PlanarAngleClass
 #check @PlanarAngleClass.affineHull_eq_of_rank_bounds
 #print axioms PlanarAngleClass.affineHull_eq_of_rank_bounds
 
+#check @PlanarAngleClass.affineSpan_angleVec_image_eq
+#print axioms PlanarAngleClass.affineSpan_angleVec_image_eq
+
+#check @PlanarAngleClass.affineSpan_edge_args_eq_top
+#print axioms PlanarAngleClass.affineSpan_edge_args_eq_top
+
 #check @PlanarAngleClass.all_kawasaki_of_const_transversal
 #print axioms PlanarAngleClass.all_kawasaki_of_const_transversal
 
@@ -264,6 +273,9 @@ public import PlanarAngleClass
 
 #check @PlanarAngleClass.angleVec3_regTet
 #print axioms PlanarAngleClass.angleVec3_regTet
+
+#check @PlanarAngleClass.angleVec3_satisfiesT_and_mem_SineSet
+#print axioms PlanarAngleClass.angleVec3_satisfiesT_and_mem_SineSet
 
 #check @PlanarAngleClass.angleVec3_squarePyramid5_kind
 #print axioms PlanarAngleClass.angleVec3_squarePyramid5_kind
@@ -451,6 +463,12 @@ public import PlanarAngleClass
 #check @PlanarAngleClass.dist2_symm
 #print axioms PlanarAngleClass.dist2_symm
 
+#check @PlanarAngleClass.dist3_eq_smul_of_angleVec3_eq
+#print axioms PlanarAngleClass.dist3_eq_smul_of_angleVec3_eq
+
+#check @PlanarAngleClass.dist3_isLengthArray_of_no_three_collinear
+#print axioms PlanarAngleClass.dist3_isLengthArray_of_no_three_collinear
+
 #check @PlanarAngleClass.dist3_pos_of_ne
 #print axioms PlanarAngleClass.dist3_pos_of_ne
 
@@ -523,6 +541,9 @@ public import PlanarAngleClass
 #check @PlanarAngleClass.equivClasses_4_ncard
 #print axioms PlanarAngleClass.equivClasses_4_ncard
 
+#check @PlanarAngleClass.exists_chamber_radius
+#print axioms PlanarAngleClass.exists_chamber_radius
+
 #check @PlanarAngleClass.exists_config_of_valid5
 #print axioms PlanarAngleClass.exists_config_of_valid5
 
@@ -531,6 +552,9 @@ public import PlanarAngleClass
 
 #check @PlanarAngleClass.exists_config_of_validP4_4
 #print axioms PlanarAngleClass.exists_config_of_validP4_4
+
+#check @PlanarAngleClass.exists_four_corner_edge_args
+#print axioms PlanarAngleClass.exists_four_corner_edge_args
 
 #check @PlanarAngleClass.exists_hull_sector
 #print axioms PlanarAngleClass.exists_hull_sector
@@ -646,6 +670,9 @@ public import PlanarAngleClass
 #check @PlanarAngleClass.kawasaki_of_const_sign
 #print axioms PlanarAngleClass.kawasaki_of_const_sign
 
+#check @PlanarAngleClass.kernel_family_basis_iff_card
+#print axioms PlanarAngleClass.kernel_family_basis_iff_card
+
 #check @PlanarAngleClass.key4Of_P4_conv
 #print axioms PlanarAngleClass.key4Of_P4_conv
 
@@ -742,6 +769,12 @@ public import PlanarAngleClass
 #check @PlanarAngleClass.matrix_rank_ge_of_right_inv_int
 #print axioms PlanarAngleClass.matrix_rank_ge_of_right_inv_int
 
+#check @PlanarAngleClass.mem_affineSpan_range_iff_equations
+#print axioms PlanarAngleClass.mem_affineSpan_range_iff_equations
+
+#check @PlanarAngleClass.mem_affineSpan_range_iff_kernel_family
+#print axioms PlanarAngleClass.mem_affineSpan_range_iff_kernel_family
+
 #check @PlanarAngleClass.mem_equivClassOf_self
 #print axioms PlanarAngleClass.mem_equivClassOf_self
 
@@ -816,6 +849,9 @@ public import PlanarAngleClass
 
 #check @PlanarAngleClass.planar_rigidity
 #print axioms PlanarAngleClass.planar_rigidity
+
+#check @PlanarAngleClass.planar_rigidity_of_triangle
+#print axioms PlanarAngleClass.planar_rigidity_of_triangle
 
 #check @PlanarAngleClass.prop10_link_N4
 #print axioms PlanarAngleClass.prop10_link_N4
@@ -931,6 +967,9 @@ public import PlanarAngleClass
 #check @PlanarAngleClass.sameRadialSystem_trans
 #print axioms PlanarAngleClass.sameRadialSystem_trans
 
+#check @PlanarAngleClass.sample_affineSpan_eq_classAffineHull_iff
+#print axioms PlanarAngleClass.sample_affineSpan_eq_classAffineHull_iff
+
 #check @PlanarAngleClass.satisfiesS_mod_two_pi
 #print axioms PlanarAngleClass.satisfiesS_mod_two_pi
 
@@ -1032,6 +1071,15 @@ public import PlanarAngleClass
 
 #check @PlanarAngleClass.sqPyrSlotKind_counts
 #print axioms PlanarAngleClass.sqPyrSlotKind_counts
+
+#check @PlanarAngleClass.squarePyramid5_angleVec3_indep
+#print axioms PlanarAngleClass.squarePyramid5_angleVec3_indep
+
+#check @PlanarAngleClass.squarePyramid5_angleVec3_indep_of_relabelClass
+#print axioms PlanarAngleClass.squarePyramid5_angleVec3_indep_of_relabelClass
+
+#check @PlanarAngleClass.squarePyramid5_violates_fixed_S
+#print axioms PlanarAngleClass.squarePyramid5_violates_fixed_S
 
 #check @PlanarAngleClass.sum_eq_list_foldl
 #print axioms PlanarAngleClass.sum_eq_list_foldl

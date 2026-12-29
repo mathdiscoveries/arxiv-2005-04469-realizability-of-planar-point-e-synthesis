@@ -19,6 +19,7 @@ Verifies:
    `C16`, `C18`) are unquantified top-level propositions.
 2. Dedicated standalone **affirmative** and **negative** (`¬`, `≠`) ground tests covering
    every testable project-local definition in `Challenge.lean` / `PlanarAngleClass.Defs`.
+3. The direction of the relabelling of the length array in part (d) of `C16`, on the `6`-cycle `i ↦ i + 1`.
 -/
 
 @[expose] public section
@@ -48,8 +49,9 @@ theorem theorem1_single_chirotope_hyp_sat :
       (mem_equivClassOf_self prop7_N6_triangular_single.1),
     trivial⟩
 
-/-- **Inner premise-set witness for C3 (`theorem1_single_chirotope`):** inhabits the inner
-reconstruction antecedents `θ ∈ Λ(E)`, `InOpenCube θ`, `SatisfiesS χ θ`, `SatisfiesT θ`, `SatisfiesHubSine`. -/
+/-- **Inner premise-set witness for C3 (`theorem1_single_chirotope`):** inhabits
+`θ ∈ Λ(E)` together with the reconstruction hypotheses `InOpenCube θ`, `SatisfiesS χ θ`, `SatisfiesT θ`
+and `SatisfiesHubSine`. -/
 theorem theorem1_single_chirotope_inner_premise_set :
     ∃ (N : ℕ) (hN : 4 ≤ N) (E : Set (Fin N → Pt2))
       (_ : IsEquivClass E) (_ : IsSingleChirotope E)
@@ -348,7 +350,9 @@ theorem sanity_angle_eqs_spaces_pos :
     prop7_N6_triangular_single.2.2.2.2.1,
     prop7_N6_triangular_single.2.2.2.2.2,
     Submodule.zero_mem _, ?_⟩
-  rcases theorem13_pinwheel_class with ⟨hPp, _, _, _, _, _, _, _, _, _, _, _, haff_pin, _⟩
+  have hPp := isConfig_P_pin_plus
+  have haff_pin : (classAffineHull E_pin : Set (AngleVec 6)) =
+      { θ | eqMatrixPin.mulVec θ = eqRhsPin } := E_pin_part_a.1
   have haff : angleVec P_pin_plus ∈ (classAffineHull E_pin : Set (AngleVec 6)) :=
     subset_affineSpan ℝ _ ⟨P_pin_plus, mem_equivClassOf_self hPp, rfl⟩
   rw [haff_pin] at haff
@@ -449,6 +453,56 @@ theorem sanity_witnesses_and_arrays_pos :
   unfold cayleyMenger4
   apply Matrix.det_zero_of_row_eq (i := (1 : Fin 5)) (j := (2 : Fin 5)) (by decide)
   funext c; fin_cases c <;> simp
+
+/-- Direction of the relabelling in part (d) of C16, on `π i = i + 1` (mod `6`), which is not its own
+inverse. The array for `relabelClass π E_pin` has `a*, b*, c*` at the images `{1,0}, {2,3}, {4,5}` of
+`{0,5}, {1,2}, {3,4}`, and at `(1, 2)` it has `|Δ₀Δ₁| = √73`. Relabelling by `π⁻¹` would give
+`|Δ₂Δ₃| = √205` there. -/
+theorem sanity_pinwheel_relabel_direction :
+    finRotate 6 ≠ (finRotate 6).symm ∧
+    relabelConfig (finRotate 6) P_pin_plus 1 = P_pin_plus 0 ∧
+    dist2 (Delta_pin 2) (Delta_pin 3) = Real.sqrt 205 ∧
+    ∃ (astar bstar cstar : ℝ) (d' : Fin 6 → Fin 6 → ℝ),
+      (15807105787 / 5000000000 : ℝ) ≤ astar ∧ astar ≤ (1264568463 / 400000000 : ℝ) ∧
+      IsLengthArray d' ∧
+      angleVecOfLengths d' ∈
+        (classAffineHull (relabelClass (finRotate 6) E_pin) : Set (AngleVec 6)) ∩ SineSet 6 ∧
+      ¬ IsRealizable (angleVecOfLengths d') ∧
+      d' 1 0 = astar ∧ d' 2 3 = bstar ∧ d' 4 5 = cstar ∧
+      d' 1 2 = Real.sqrt 73 ∧ d' 1 2 ≠ Real.sqrt 205 := by
+  have s0 : (finRotate 6).symm 0 = 5 := by decide
+  have s1 : (finRotate 6).symm 1 = 0 := by decide
+  have s2 : (finRotate 6).symm 2 = 1 := by decide
+  have s3 : (finRotate 6).symm 3 = 2 := by decide
+  have s4 : (finRotate 6).symm 4 = 3 := by decide
+  have s5 : (finRotate 6).symm 5 = 4 := by decide
+  have h73 : dist2 (Delta_pin 0) (Delta_pin 1) = Real.sqrt 73 := by
+    simp only [dist2, Delta_pin, Matrix.cons_val]; norm_num
+  have h205 : dist2 (Delta_pin 2) (Delta_pin 3) = Real.sqrt 205 := by
+    simp only [dist2, Delta_pin, Matrix.cons_val]; norm_num
+  have hne : Real.sqrt 73 ≠ Real.sqrt 205 := by
+    intro h
+    have h2 := (Real.sqrt_inj (by norm_num) (by norm_num)).mp h
+    norm_num at h2
+  refine ⟨by decide, congrArg P_pin_plus s1, h205, ?_⟩
+  rcases theorem13_pinwheel_class with
+    ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
+      ⟨astar, bstar, cstar, _, _, _, hlo, hhi, hd⟩⟩
+  have h := (hd (relabelClass (finRotate 6) E_pin) ⟨finRotate 6, false, by simp⟩).2.2
+    (finRotate 6) false (by simp)
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
+    ⟨hlen, _, hmem, _, _, hnr⟩, _⟩
+  have h12 : ∀ a b c : ℝ, (if ((0 : Fin 6) = 0 ∧ (1 : Fin 6) = 5) ∨ ((0 : Fin 6) = 5 ∧ (1 : Fin 6) = 0)
+      then a else if ((0 : Fin 6) = 1 ∧ (1 : Fin 6) = 2) ∨ ((0 : Fin 6) = 2 ∧ (1 : Fin 6) = 1) then b
+      else if ((0 : Fin 6) = 3 ∧ (1 : Fin 6) = 4) ∨ ((0 : Fin 6) = 4 ∧ (1 : Fin 6) = 3) then c
+      else dist2 (Delta_pin 0) (Delta_pin 1)) = Real.sqrt 73 := by
+    intro a b c; simpa using h73
+  refine ⟨astar, bstar, cstar, _, hlo, hhi, hlen, hmem, hnr, ?_, ?_, ?_, ?_, ?_⟩
+  · simp only [s0, s1]; simp
+  · simp only [s2, s3]; simp
+  · simp only [s4, s5]; simp
+  · simp only [s1, s2]; exact h12 astar bstar cstar
+  · simp only [s1, s2]; exact fun h => hne ((h12 astar bstar cstar).symm.trans h)
 
 /-! ### 3. Standalone Negative Definition Sanity Tests (`¬` / `≠`) -/
 
@@ -781,13 +835,13 @@ theorem sanity_classTransSpace_neg :
 /-- Negative `ClassConj1`: `E_pin` fails class-wide Conjecture 1. -/
 theorem sanity_classConj1_neg : ¬ ClassConj1 E_pin := by
   rcases theorem13_pinwheel_class with
-    ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hpin_orb⟩
+    ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, ⟨_, _, _, _, _, _, _, _, hpin_orb⟩⟩
   exact (hpin_orb E_pin sanity_configs_classes_symm_pos.2.2.2.2.2.2.2.2.2.2.2.2.2.1).1
 
 /-- Negative `ClassConj2`: `E_pin` fails class-wide Conjecture 2. -/
 theorem sanity_classConj2_neg : ¬ ClassConj2 E_pin := by
   rcases theorem13_pinwheel_class with
-    ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hpin_orb⟩
+    ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, ⟨_, _, _, _, _, _, _, _, hpin_orb⟩⟩
   exact (hpin_orb E_pin sanity_configs_classes_symm_pos.2.2.2.2.2.2.2.2.2.2.2.2.2.1).2.1
 
 /-- Negative `edgeRotVec`: `edgeRotVec (chirotopeOf P4_plus) 0 1 ≠ 0`. -/

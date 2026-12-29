@@ -161,7 +161,7 @@ def SameRadialSystem {N : ℕ} (P Q : Fin N → Pt2) : Prop :=
 def equivClassOf {N : ℕ} (P : Fin N → Pt2) : Set (Fin N → Pt2) :=
   { Q | IsConfig Q ∧ SameRadialSystem P Q }
 
-/-- A nonempty set of configurations sharing one radial system. -/
+/-- Equal to `equivClassOf P` for some configuration `P` (the full equivalency class of `P`). -/
 def IsEquivClass {N : ℕ} (E : Set (Fin N → Pt2)) : Prop :=
   ∃ P, IsConfig P ∧ E = equivClassOf P
 
@@ -290,7 +290,7 @@ def symmOrbitClass {N : ℕ} (E : Set (Fin N → Pt2)) : Set (Set (Fin N → Pt2
 def IsHullVertex {N : ℕ} (P : Fin N → Pt2) (i : Fin N) : Prop :=
   P i ∉ convexHull ℝ (P '' { j : Fin N | j ≠ i })
 
-/-- Number of vertices of the convex hull of `P`. -/
+/-- Number of labels satisfying `IsHullVertex`: the number of convex-hull vertices when `P` is injective. -/
 noncomputable def hullSize {N : ℕ} (P : Fin N → Pt2) : ℕ :=
   @Finset.card (Fin N) (@Finset.filter (Fin N) (fun i => IsHullVertex P i)
     (Classical.decPred _) Finset.univ)
@@ -332,7 +332,8 @@ def facePlane {N : ℕ} (u v w : Fin N) : Submodule ℝ (AngleVec N) :=
     LinearMap.ker (LinearMap.proj (R := ℝ) (φ := fun _ : Slot N => ℝ) s)) ⊓
   LinearMap.ker (slotLin u v w + slotLin v u w + slotLin w u v)
 
-/-- Length array `d`: symmetric, strictly positive off-diagonal, strict triangle inequalities. -/
+/-- Length array `d`: symmetric, zero on the diagonal, strictly positive off it, and with strict
+triangle inequalities on distinct triples. -/
 def IsLengthArray {N : ℕ} (d : Fin N → Fin N → ℝ) : Prop :=
   (∀ x : Fin N, d x x = 0) ∧
   (∀ x y : Fin N, d x y = d y x) ∧
@@ -369,7 +370,7 @@ def cayleyMenger4 {N : ℕ} (d : Fin N → Fin N → ℝ) (w x y z : Fin N) : �
 def SatisfiesKawasaki {N : ℕ} (θ : AngleVec N) (x y0 y1 z0 z1 : Fin N) : Prop :=
   slotVal θ x y0 z0 - slotVal θ x y0 z1 + slotVal θ x y1 z1 - slotVal θ x y1 z0 = 0
 
-/-- Perturbed length array `d^ε` obtained from configuration `R` by replacing `d_{uv}` by `d_{uv} + ε`. -/
+/-- Array `d^ε`: the distances between the points of `R`, with `ε` added at the entries `(u, v)` and `(v, u)`. -/
 noncomputable def perturbedLengths {N : ℕ} (R : Fin N → Pt2) (u v : Fin N) (ε : ℝ) :
     Fin N → Fin N → ℝ :=
   fun x y =>
@@ -443,13 +444,13 @@ def Delta_pin : Fin 6 → Pt2 :=
 def U_pin (t : ℝ) : Fin 6 → Pt2 :=
   ![(-3, -3), (0, t), (0, -1), (2, -2), (3, -3), (-2, -2)]
 
-/-- Modified length array `d(t)` of Theorem 15: distances of `U(t)` except `d_{12}(t) = √(t²+1)`. -/
+/-- Modified length array `d(t)` of Theorem 15: distances of `U(t)` except `d_{12}(t) = √(t²+1)` (0-based). -/
 noncomputable def d_pin (t : ℝ) : Fin 6 → Fin 6 → ℝ :=
   fun x y =>
     if (x = 1 ∧ y = 2) ∨ (x = 2 ∧ y = 1) then Real.sqrt (t ^ 2 + 1)
     else dist2 (U_pin t x) (U_pin t y)
 
-/-- Globally realizable configuration `D'` outside `R(E_pin)` (Theorem 15). -/
+/-- Configuration `D'` whose globally realizable angle vector `θ(D')` lies outside `R(E_pin)` (Theorem 15). -/
 def D'_pin : Fin 6 → Pt2 :=
   ![(3, 1), (-1, -2), (-4, -3), (1, -4), (4, -2), (-2, 1)]
 

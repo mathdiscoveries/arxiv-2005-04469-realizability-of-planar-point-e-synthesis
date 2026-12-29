@@ -284,7 +284,8 @@ theorem slotBasis_eq_intCast {N : ℕ} (i j k : Fin N) (s : Slot N) :
 
 /-! ### 3. General Chirotope & Radial-Class Cardinality Helpers -/
 
-/-- Any realizable chirotope satisfies the alternating sign axioms and the `(P4)` Plücker sign law. -/
+/-- Any realizable chirotope satisfies the `(P4)` Plücker sign law on distinct labels.
+The alternating sign axioms are `chirotopeOf_isAltSign`. -/
 theorem IsConfig.chirotope_P4 {N : ℕ} {P : Fin N → Pt2} (hP : IsConfig P)
     (a b c d : Fin N) (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d)
     (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d) :

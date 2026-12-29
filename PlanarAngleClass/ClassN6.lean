@@ -20,7 +20,7 @@ public import PlanarAngleClass.Pinwheel
 # Corollary 16 (`C18`), and Main Classification (`C1`)
 
 Pure-kernel orbit-stabilizer + radial-fibre double-counting proof for `N = 6`:
-- `N = 5 → N = 6` pruned `(P4) + (GP3)` completeness (`140` survivors → `16` integer seeds `SEEDS6`).
+- `N = 5 → N = 6` pruned `(P4) + (GP3)` completeness (`140` survivors → `16` integer seeds `seed6Int`).
 - Vertex-invariant global invariant separating all `16` `S₆ × ℤ₂`-orbits.
 - Edge-split-pruned stabilizer DFS (`770` total nodes across all `16` seeds) ⇒ `11,904` chirotopes.
 - Pruned bitmask radial-fibre DFS (`2,998` total nodes across all `16` seeds) + double-counting
@@ -620,7 +620,7 @@ private def baseBit5Of6 (pos : ℕ) : Option (Fin 10) :=
   | 7 => some 5 | 10 => some 6 | 11 => some 7 | 13 => some 8 | 16 => some 9
   | _ => none
 
-/-- Pruned DFS finding all valid `Key6` masks extending a fixed `m5 : Key5` (`2,721` nodes across 3 seeds). -/
+/-- Pruned DFS finding all valid `Key6` masks extending a fixed `m5 : Key5` (`3,207` nodes across 3 seeds). -/
 private def extSearch6 (m5 : Key5) : List ℕ :=
   dfs20 (fun pos pref =>
     (match baseBit5Of6 pos with
@@ -992,7 +992,8 @@ private theorem valid6_applySymmKey6 {m : Key6} (hm : valid6 m.val = true)
 theorem valid6_in_seed_orbit {m : Key6} (hm : valid6 m.val = true) :
     ∃ (s : Fin 16) (π : Equiv.Perm (Fin 6)) (refl : Bool),
       applySymmKey6 (seed6Key s) π refl = m := by
-  -- 1. First 5 points restrict to a valid Key5, so some (π5, r5) brings restrict6to5 m to seedKey5 s5
+  -- 1. The first five labels give a valid key. (π5, r5) takes seedKey5 s5 to restrict6to5 m, so
+  -- (π5.symm, r5) takes restrict6to5 m back to seedKey5 s5.
   rcases valid5_in_seed_orbit (valid5_restrict6to5 hm) with ⟨s5, π5, r5, h5eq⟩
   let m' := applySymmKey6 m (liftPerm56 π5.symm) r5
   -- m' is valid6 and restricts to seedKey5 s5
@@ -2268,7 +2269,7 @@ theorem theorem12_classification_N6 :
     have hinj : Function.Injective (fun m : Key6 => chi6OfMask m.val) :=
       fun a b h => chi6OfMask_eq_of_key6Bit fun i j k => congrFun (congrFun (congrFun h i) j) k
     rw [← himg, Set.ncard_image_of_injective _ hinj, Set.ncard_coe_finset, hU_card]
-  -- Now derive ALL exact class counts in 1 line each!
+  -- Derive each class count: sum the orbit sizes, then divide by the common fibre size.
   have hS1_card : { E ∈ EquivClasses 6 | (classChirotopes E).ncard = 1 }.ncard = 7344 := by
     have h := ncard_classes_mul_fibre (C := { E ∈ EquivClasses 6 | (classChirotopes E).ncard = 1 }) (k := 1)
       (fun _ h => h.1) (hfin_all.subset fun _ h => h.1) (fun _ h => h.2)
@@ -2417,7 +2418,7 @@ theorem theorem12_classification_N6 :
       · rcases hfl with ⟨P, hP, P', hP', u, v, hflip⟩
         exact (theorem9_one_edge_flip (by decide : 4 ≤ 6) E hE P P' hP hP' u v hflip).2.2.1 h1
       · have hpin : E ∈ symmOrbitClass E_pin := by rw [← hpin_set_eq]; exact ⟨hE, hge2, hfl⟩
-        rcases theorem13_pinwheel_class with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hpart_d⟩
+        rcases theorem13_pinwheel_class with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, ⟨_, _, _, _, _, _, _, _, hpart_d⟩⟩
         exact (hpart_d E hpin).1 h1
     exact ⟨⟨fun h1 => hS_C2 (hC1_S h1), hC2_C1⟩, ⟨fun h2 => hC1_S (hC2_C1 h2), hS_C2⟩⟩
   exact ⟨realizableChirotopes_6_ncard, htot9048, hS1_card, hS2_card, hS3_card, hS5_card,
@@ -2452,7 +2453,8 @@ theorem prop7_N6_triangular_single :
     ClassConj1 (equivClassOf P6_witness) ∧
     ClassConj2 (equivClassOf P6_witness) := by
   have hP6 := isConfig_P6_witness
-  -- P6_witness lies in Seed 3's orbit (π = [0, 2, 4, 5, 3, 1], refl = false), whose fibre size is 1!
+  -- The chirotope of P6_witness lies in the orbit of Seed 3's chirotope (π = [0, 2, 4, 5, 3, 1],
+  -- refl = false), whose radial fibre has size 1.
   let f : Fin 6 → Fin 6 := ![0, 2, 4, 5, 3, 1]
   have hf : Function.Injective f := by decide
   let π : Equiv.Perm (Fin 6) := mkPerm6 f (Finite.injective_iff_bijective.mp hf)
@@ -2765,7 +2767,7 @@ theorem corollary11_summary :
     refine ⟨E_N, ⟨parabolaChain m ⟨0, by omega⟩, (hp.1 ⟨0, by omega⟩).1, rfl⟩,
       (theorem6_hull_ge_four hN E_N ⟨parabolaChain m ⟨0, by omega⟩, (hp.1 ⟨0, by omega⟩).1, rfl⟩).2 hp.2.2.2.1,
       hp.2.2.2.1, hp.2.2.2.2⟩
-  · -- (d) general N ≥ 6 triangular single-chirotope via Prop 8!
+  · -- (d) general N ≥ 6 triangular single-chirotope via Proposition 13 (C12)!
     intro N hN
     rcases h8.2.1 N hN with ⟨P, hP, _, _, hh3, hs, h1, h2⟩
     refine ⟨equivClassOf P, ⟨P, hP, rfl⟩, ?_, hs, h1, h2⟩

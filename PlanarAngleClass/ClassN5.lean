@@ -18,8 +18,9 @@ public import PlanarAngleClass.ClassN4
 Pure-kernel enumeration of all `264` realizable chirotopes and `174` radial equivalency
 classes at `N = 5` (`144 = 120 + 24` single-chirotope classes with hull `4, 5`; `30`
 triangular four-chirotope classes forming one `S₅`-orbit of `E₀ = equivClassOf P5_rep`
-in bijection with `(m, χ_B)`), exact affine-hull certification `Λ(E) = W_E` (rank `13`,
-dim `17`, spanned by edge rotations) via unimodular `13 × 13` and `D = 2` `17 × 17`
+in bijection with `(m, χ_B)`), exact affine-hull certification `Λ(E) = W_E` (equations
+of rank `13`, dimension `17`, translation space `T(E)` spanned by edge rotations) via
+  unimodular `13 × 13` and `D = 2` `17 × 17`
 integer inverses, exact `6 / 12 / 12` angles of `squarePyramid5`, and completion of
 Proposition 7 (`prop10_parabola_chains`).
 -/
@@ -1279,7 +1280,8 @@ theorem valid5_counts :
     (∀ m : Key5, valid5 m = true → hullSizeKey5 m = 3 ∨ hullSizeKey5 m = 4 ∨ hullSizeKey5 m = 5) := by
   decide
 
-/-- Exact 4-chirotope fibre of `E₀ = equivClassOf P5_rep`, reflection symmetry, and `D₄` stabilizer. -/
+/-- Exact 4-chirotope fibre of `E₀ = equivClassOf P5_rep`, a relabelling that gives the reflected
+radial signature, and a one-edge-flip pair in the fibre. -/
 theorem E0_fibre_dec :
     (∀ m : Key5, valid5 m = true →
       (radKey5 m = radKey5 k5_P5_rep ↔
@@ -2016,6 +2018,267 @@ theorem pi_div_three_not_mem_E0 :
   rw [hc1, hc2, hc3, hs1, hs2, hs3] at h
   simp [sRhs] at h
 
+/-- Step of `proof.md` §7(d) (choice independence of the labelled square pyramid). -/
+theorem squarePyramid5_angleVec3_indep (π₁ π₂ : Equiv.Perm (Fin 5))
+    (hapex : π₁ 4 = π₂ 4)
+    (hbase : ∀ x y z : Fin 5, x ≠ π₁ 4 → y ≠ π₁ 4 → z ≠ π₁ 4 →
+      chirotopeOf (relabelConfig π₁ P5_rep) x y z = chirotopeOf (relabelConfig π₂ P5_rep) x y z) :
+    (∃ k : Fin 4, π₁.symm * π₂ = liftPerm45 (Equiv.addRight k)) ∧
+    (∃ R : Pt3 → Pt3, (∀ p q : Pt3, dist3 (R p) (R q) = dist3 p q) ∧
+      ∀ i : Fin 5, R (squarePyramid5 (π₂.symm i)) = squarePyramid5 (π₁.symm i)) ∧
+    angleVec3 (fun i => squarePyramid5 (π₁.symm i)) =
+      angleVec3 (fun i => squarePyramid5 (π₂.symm i)) := by
+  let τ : Equiv.Perm (Fin 5) := π₁.symm * π₂
+  have hτ4 : τ 4 = 4 := by
+    change π₁.symm (π₂ 4) = 4
+    rw [← hapex, Equiv.symm_apply_apply]
+  have hlt4 : ∀ a : Fin 4, (τ a.castSucc).val < 4 := by
+    intro a
+    have hne : τ a.castSucc ≠ 4 := by
+      intro h
+      have h' : a.castSucc = 4 := τ.injective (h.trans hτ4.symm)
+      have hv : a.val = 4 := congrArg Fin.val h'
+      omega
+    have hlt := (τ a.castSucc).isLt
+    have hval : (τ a.castSucc).val ≠ 4 := fun h => hne (Fin.ext h)
+    omega
+  let f4 : Fin 4 → Fin 4 := fun a => ⟨(τ a.castSucc).val, hlt4 a⟩
+  have hf4_inj : Function.Injective f4 := fun a b h => by
+    have h1 : τ a.castSucc = τ b.castSucc := Fin.ext (congrArg (Fin.val : Fin 4 → ℕ) h)
+    exact Fin.castSucc_injective 4 (τ.injective h1)
+  let σ4 : Equiv.Perm (Fin 4) := Equiv.ofBijective f4 (Finite.injective_iff_bijective.mp hf4_inj)
+  have hlift : liftPerm45 σ4 = τ := by
+    ext i
+    by_cases h : i.val < 4
+    · simp only [liftPerm45, Equiv.coe_fn_mk, h, ↓reduceDIte]
+      change (f4 ⟨i.val, h⟩).val = (τ i).val
+      have hi : (⟨i.val, h⟩ : Fin 4).castSucc = i := Fin.ext rfl
+      simp only [f4, hi]
+    · have hi4 : i = 4 := Fin.ext (by omega)
+      subst hi4
+      simp [liftPerm45, hτ4]
+  have hchi_P5_base : ∀ a b c : Fin 4,
+      chirotopeOf P5_rep a.castSucc b.castSucc c.castSucc = chiOfKey4 k_conv4 a b c := by
+    intro a b c
+    rw [← chiOfKey5_key5Of isConfig_P5_rep, key5Of_P5_rep]
+    revert a b c; decide
+  have hσ4_pres : ∀ a b c : Fin 4,
+      chiOfKey4 k_conv4 (σ4 a) (σ4 b) (σ4 c) = chiOfKey4 k_conv4 a b c := by
+    intro a b c
+    have hne : ∀ u : Fin 4, π₂ u.castSucc ≠ π₁ 4 := fun u hu => by
+      have h' : u.castSucc = 4 := π₂.injective (hu.trans hapex)
+      have hv : u.val = 4 := congrArg Fin.val h'
+      omega
+    have h := hbase (π₂ a.castSucc) (π₂ b.castSucc) (π₂ c.castSucc) (hne a) (hne b) (hne c)
+    simp only [relabelConfig_chirotope, Equiv.symm_apply_apply] at h
+    have hcast : ∀ u : Fin 4, π₁.symm (π₂ u.castSucc) = (σ4 u).castSucc := fun u => by
+      apply Fin.ext
+      change (τ u.castSucc).val = (f4 u).val
+      rfl
+    rw [hcast a, hcast b, hcast c, hchi_P5_base, hchi_P5_base] at h
+    exact h
+  have hrot4_dec : ∀ g : Equiv.Perm (Fin 4),
+      (∀ a b c : Fin 4, chiOfKey4 k_conv4 (g a) (g b) (g c) = chiOfKey4 k_conv4 a b c) →
+      ∀ a : Fin 4, g a = a + g 0 := by
+    decide
+  let k : Fin 4 := σ4 0
+  have hσ4_eq : σ4 = Equiv.addRight k := Equiv.ext (hrot4_dec σ4 hσ4_pres)
+  have hτ_eq : π₁.symm * π₂ = liftPerm45 (Equiv.addRight k) := by
+    rw [← hσ4_eq, hlift]
+  let R1 : Pt3 → Pt3 := fun p => (1 - p.2.1, p.1, p.2.2)
+  have hR1_iso : ∀ p q : Pt3, dist3 (R1 p) (R1 q) = dist3 p q := by
+    intro p q; unfold dist3; dsimp only [R1]; congr 1; ring
+  have hRn_iso : ∀ n : ℕ, ∀ p q : Pt3, dist3 (R1^[n] p) (R1^[n] q) = dist3 p q := by
+    intro n; induction n with
+    | zero => intro p q; rfl
+    | succ n ih => intro p q; rw [Function.iterate_succ_apply', Function.iterate_succ_apply', hR1_iso, ih]
+  have hR_pyr : ∀ (r : Fin 4) (u : Fin 5), R1^[r.val] (squarePyramid5 u) =
+      squarePyramid5 (liftPerm45 (Equiv.addRight r) u) := by
+    intro r u
+    fin_cases r <;> fin_cases u <;>
+      (simp [R1, squarePyramid5, liftPerm45, Equiv.addRight]; try norm_num)
+  have hR_map : ∀ i : Fin 5, R1^[k.val] (squarePyramid5 (π₂.symm i)) = squarePyramid5 (π₁.symm i) := by
+    intro i
+    rw [hR_pyr k (π₂.symm i), ← hτ_eq]
+    simp [Equiv.Perm.mul_apply]
+  have hang : angleVec3 (fun i => squarePyramid5 (π₁.symm i)) =
+      angleVec3 (fun i => squarePyramid5 (π₂.symm i)) := by
+    funext s
+    unfold angleVec3 angle3
+    dsimp only
+    rw [← hR_map s.node, ← hR_map s.p1, ← hR_map s.p2,
+      hRn_iso k.val, hRn_iso k.val, hRn_iso k.val]
+  exact ⟨⟨k, hτ_eq⟩, ⟨R1^[k.val], hRn_iso k.val, hR_map⟩, hang⟩
+
+/-- Corollary of `squarePyramid5_angleVec3_indep` for two relabellings presenting the same class
+(`proof.md` §7(d)). -/
+theorem squarePyramid5_angleVec3_indep_of_relabelClass (π₁ π₂ : Equiv.Perm (Fin 5))
+    (hEq : relabelClass π₁ (equivClassOf P5_rep) = relabelClass π₂ (equivClassOf P5_rep)) :
+    π₁ 4 = π₂ 4 ∧
+    (∀ x y z : Fin 5, x ≠ π₁ 4 → y ≠ π₁ 4 → z ≠ π₁ 4 →
+      chirotopeOf (relabelConfig π₁ P5_rep) x y z = chirotopeOf (relabelConfig π₂ P5_rep) x y z) ∧
+    angleVec3 (fun i => squarePyramid5 (π₁.symm i)) =
+      angleVec3 (fun i => squarePyramid5 (π₂.symm i)) := by
+  let τ : Equiv.Perm (Fin 5) := π₁.symm * π₂
+  have hE0_eq : relabelClass τ (equivClassOf P5_rep) = equivClassOf P5_rep := by
+    have hmul : ∀ R : Fin 5 → Pt2, relabelConfig π₁ (relabelConfig τ R) = relabelConfig π₂ R := by
+      intro R; funext i; dsimp only [relabelConfig, τ]
+      congr 1; exact (Equiv.symm_apply_eq (π₁.symm * π₂)).mpr (by simp [Equiv.Perm.mul_apply])
+    ext Q; constructor
+    · rintro ⟨R, hR, rfl⟩
+      have h1 : relabelConfig π₁ (relabelConfig τ R) ∈ relabelClass π₁ (equivClassOf P5_rep) := by
+        rw [hmul, hEq]; exact ⟨R, hR, rfl⟩
+      rcases h1 with ⟨S, hS, hSQ⟩
+      have : S = relabelConfig τ R := by
+        funext i
+        have := congrFun hSQ (π₁ i)
+        simpa [relabelConfig] using this
+      exact this ▸ hS
+    · intro hQ
+      have h1 : relabelConfig π₁ Q ∈ relabelClass π₂ (equivClassOf P5_rep) := by
+        rw [← hEq]; exact ⟨Q, hQ, rfl⟩
+      rcases h1 with ⟨R, hR, hRQ⟩
+      refine ⟨R, hR, ?_⟩
+      funext i
+      have := congrFun ((hmul R).trans hRQ) (π₁ i)
+      simpa [relabelConfig] using this
+  have hE0_base_const : ∀ R ∈ equivClassOf P5_rep, ∀ x y z : Fin 5,
+      x ≠ 4 → y ≠ 4 → z ≠ 4 → chirotopeOf R x y z = chirotopeOf P5_rep x y z := by
+    intro R hR x y z hx hy hz
+    have hrad := ((sameRadialSystem_iff_radKey5 isConfig_P5_rep hR.1).mp hR.2).symm
+    rw [key5Of_P5_rep] at hrad
+    rw [← chiOfKey5_key5Of hR.1, ← chiOfKey5_key5Of isConfig_P5_rep, key5Of_P5_rep]
+    have hsub : ∀ idx : Fin 4, ∀ a b c : Fin 5, a ≠ 4 → b ≠ 4 → c ≠ 4 →
+        chiOfKey5 (E5_witKey idx) a b c = chiOfKey5 k5_P5_rep a b c := by decide
+    rcases (E0_fibre_dec.1 (key5Of R) (valid5_key5Of hR.1)).mp hrad with h | h | h | h <;> rw [h]
+    · exact hsub 0 x y z hx hy hz
+    · exact hsub 1 x y z hx hy hz
+    · exact hsub 2 x y z hx hy hz
+    · exact hsub 3 x y z hx hy hz
+  have hτ4 : τ 4 = 4 := by
+    by_contra hne
+    have hex2 : ∀ a b : Fin 5, ∃ x y : Fin 5, x ≠ a ∧ x ≠ b ∧ y ≠ a ∧ y ≠ b ∧ y ≠ x := by
+      decide
+    rcases hex2 4 (τ 4) with ⟨x, y, hx4, hxτ, hy4, hyτ, hyx⟩
+    have hpm := E0_fibre_dec.2.2.2.2.1 (τ.symm x) (τ.symm y)
+      (fun h => hxτ ((Equiv.symm_apply_eq τ).mp h))
+      (fun h => hyτ ((Equiv.symm_apply_eq τ).mp h))
+      (fun h => hyx.symm (τ.symm.injective h))
+    rcases hpm with ⟨⟨a, ha⟩, ⟨b, hb⟩⟩
+    have hma : relabelConfig τ (E5_wit a) ∈ equivClassOf P5_rep := by
+      rw [← hE0_eq]; exact ⟨E5_wit a, E0_wit_mem a, rfl⟩
+    have hmb : relabelConfig τ (E5_wit b) ∈ equivClassOf P5_rep := by
+      rw [← hE0_eq]; exact ⟨E5_wit b, E0_wit_mem b, rfl⟩
+    have h1 := hE0_base_const _ hma (τ 4) x y hne hx4 hy4
+    have h2 := hE0_base_const _ hmb (τ 4) x y hne hx4 hy4
+    have ha' : chirotopeOf (relabelConfig τ (E5_wit a)) (τ 4) x y = 1 := by
+      change chirotopeOf (E5_wit a) (τ.symm (τ 4)) (τ.symm x) (τ.symm y) = 1
+      rw [Equiv.symm_apply_apply, ← chiOfKey5_key5Of (isConfig_E5_wit a), key5Of_E5_wit]; exact ha
+    have hb' : chirotopeOf (relabelConfig τ (E5_wit b)) (τ 4) x y = -1 := by
+      change chirotopeOf (E5_wit b) (τ.symm (τ 4)) (τ.symm x) (τ.symm y) = -1
+      rw [Equiv.symm_apply_apply, ← chiOfKey5_key5Of (isConfig_E5_wit b), key5Of_E5_wit]; exact hb
+    omega
+  have hapex : π₁ 4 = π₂ 4 := by
+    change π₁.symm (π₂ 4) = 4 at hτ4
+    exact ((Equiv.symm_apply_eq π₁).mp hτ4).symm
+  have hlt4 : ∀ a : Fin 4, (τ a.castSucc).val < 4 := by
+    intro a
+    have hne : τ a.castSucc ≠ 4 := by
+      intro h
+      have hv : a.val = 4 := congrArg Fin.val (τ.injective (h.trans hτ4.symm))
+      omega
+    have hlt := (τ a.castSucc).isLt
+    have hval : (τ a.castSucc).val ≠ 4 := fun h => hne (Fin.ext h)
+    omega
+  let f4 : Fin 4 → Fin 4 := fun a => ⟨(τ a.castSucc).val, hlt4 a⟩
+  have hf4_inj : Function.Injective f4 := fun a b h => by
+    exact Fin.castSucc_injective 4 (τ.injective (Fin.ext (congrArg (Fin.val : Fin 4 → ℕ) h)))
+  let σ4 : Equiv.Perm (Fin 4) := Equiv.ofBijective f4 (Finite.injective_iff_bijective.mp hf4_inj)
+  have hlift : liftPerm45 σ4 = τ := by
+    ext i
+    by_cases h : i.val < 4
+    · simp only [liftPerm45, Equiv.coe_fn_mk, h, ↓reduceDIte]
+      change (f4 ⟨i.val, h⟩).val = (τ i).val
+      have hi : (⟨i.val, h⟩ : Fin 4).castSucc = i := Fin.ext rfl
+      simp only [f4, hi]
+    · have hi4 : i = 4 := Fin.ext (by omega)
+      subst hi4
+      simp [liftPerm45, hτ4]
+  have hrad_key : radKey5 (relabelKey5 (liftPerm45 σ4) k5_P5_rep) = radKey5 k5_P5_rep := by
+    rw [hlift]
+    have hmem : relabelConfig τ P5_rep ∈ equivClassOf P5_rep := by
+      rw [← hE0_eq]; exact ⟨P5_rep, ⟨isConfig_P5_rep, sameRadialSystem_refl P5_rep⟩, rfl⟩
+    have hk := (sameRadialSystem_iff_radKey5 isConfig_P5_rep (relabelConfig_isConfig τ isConfig_P5_rep)).mp hmem.2
+    rw [key5Of_relabel isConfig_P5_rep, key5Of_P5_rep] at hk
+    exact hk.symm
+  have hstab4_dec : ∀ g : Equiv.Perm (Fin 4),
+      radKey5 (relabelKey5 (liftPerm45 g) k5_P5_rep) = radKey5 k5_P5_rep →
+      ∀ a : Fin 4, g a = a + g 0 := by
+    decide
+  let k : Fin 4 := σ4 0
+  have hτ_eq : π₁.symm * π₂ = liftPerm45 (Equiv.addRight k) := by
+    have hσ4_eq : σ4 = Equiv.addRight k := Equiv.ext (hstab4_dec σ4 hrad_key)
+    rw [← hσ4_eq, hlift]
+  have hbase : ∀ x y z : Fin 5, x ≠ π₁ 4 → y ≠ π₁ 4 → z ≠ π₁ 4 →
+      chirotopeOf (relabelConfig π₁ P5_rep) x y z = chirotopeOf (relabelConfig π₂ P5_rep) x y z := by
+    intro x y z hx hy hz
+    have hchi_rot : ∀ (r : Fin 4) (u v w : Fin 5), u ≠ 4 → v ≠ 4 → w ≠ 4 →
+        chirotopeOf P5_rep (liftPerm45 (Equiv.addRight r) u)
+          (liftPerm45 (Equiv.addRight r) v) (liftPerm45 (Equiv.addRight r) w) =
+        chirotopeOf P5_rep u v w := by
+      intro r u v w hu hv hw
+      rw [← chiOfKey5_key5Of isConfig_P5_rep, key5Of_P5_rep]
+      revert r u v w hu hv hw; decide
+    have hne4 : ∀ u : Fin 5, u ≠ π₁ 4 → π₂.symm u ≠ 4 := fun u hu h =>
+      hu (((Equiv.symm_apply_eq π₂).mp h).trans hapex.symm)
+    have hmul : ∀ u : Fin 5, π₁.symm u = liftPerm45 (Equiv.addRight k) (π₂.symm u) := fun u => by
+      rw [← hτ_eq]; simp [Equiv.Perm.mul_apply]
+    simp only [relabelConfig_chirotope]
+    rw [hmul x, hmul y, hmul z]
+    exact hchi_rot k (π₂.symm x) (π₂.symm y) (π₂.symm z) (hne4 x hx) (hne4 y hy) (hne4 z hz)
+  exact ⟨hapex, hbase, (squarePyramid5_angleVec3_indep π₁ π₂ hapex hbase).2.2⟩
+
+/-- Step of `proof.md` §7 (remark on fixed signed sectors). -/
+theorem squarePyramid5_violates_fixed_S (π : Equiv.Perm (Fin 5))
+    (χ : Fin 5 → Fin 5 → Fin 5 → ℤ) (hχ : IsAltSign χ) :
+    ¬ SatisfiesS χ (angleVec3 (fun i => squarePyramid5 (π.symm i))) := by
+  intro hS
+  let X : Fin 5 → Pt3 := fun i => squarePyramid5 (π.symm i)
+  have hX_sp : IsSpatialWitness X :=
+    ⟨isSpatialWitness_squarePyramid5.1.comp π.symm.injective,
+     fun i j k hij hik hjk => isSpatialWitness_squarePyramid5.2.1 (π.symm i) (π.symm j) (π.symm k)
+       (fun h => hij (π.symm.injective h)) (fun h => hik (π.symm.injective h))
+       (fun h => hjk (π.symm.injective h)),
+     fun ⟨a, b, c, d, hne, h⟩ => isSpatialWitness_squarePyramid5.2.2
+       ⟨a, b, c, d, hne, fun i => by simpa [X] using h (π i)⟩⟩
+  have hSine : angleVec3 X ∈ SineSet 5 := hX_sp.mem_SineSet
+  have hHub : SatisfiesHubSine (by decide : 4 ≤ 5) (angleVec3 X) := by
+    intro j k hj hjk
+    have hj_ne0 : (⟨0, by decide⟩ : Fin 5) ≠ j := by intro h; subst h; simp at hj
+    have hj_ne1 : (⟨1, by decide⟩ : Fin 5) ≠ j := by intro h; subst h; simp at hj
+    have hk_ne0 : (⟨0, by decide⟩ : Fin 5) ≠ k := by
+      intro h; have := congrArg Fin.val h; simp at this; omega
+    have hk_ne1 : (⟨1, by decide⟩ : Fin 5) ≠ k := by
+      intro h; have := congrArg Fin.val h; simp at this; omega
+    exact hSine.2 ⟨0, by decide⟩ ⟨1, by decide⟩ j k
+      (by decide) hj_ne0 hk_ne0 hj_ne1 hk_ne1 (ne_of_lt hjk)
+  rcases (theorem1_prime_fixed_sign (by decide : 4 ≤ 5) χ hχ).1
+    (angleVec3 X) hSine.1 hS hX_sp.satisfiesT hHub with ⟨P, hP, _, hθ⟩
+  have hX_ang : angleVec3 X = permAngleVec π (angleVec3 squarePyramid5) := by
+    funext s
+    change angle3 (squarePyramid5 (π.symm s.node)) (squarePyramid5 (π.symm s.p1))
+      (squarePyramid5 (π.symm s.p2)) =
+      slotVal (angleVec3 squarePyramid5) (π.symm s.node) (π.symm s.p1) (π.symm s.p2)
+    rw [slotVal_angleVec3 squarePyramid5 (fun h => s.hnode_ne_p1 (π.symm.injective h))
+      (fun h => s.hnode_ne_p2 (π.symm.injective h))
+      (fun h => (ne_of_lt s.hp1_lt_p2) (π.symm.injective h))]
+  have hreal0 : IsRealizable (angleVec3 squarePyramid5) := by
+    refine ⟨relabelConfig π.symm P, relabelConfig_isConfig π.symm hP, ?_⟩
+    rw [relabelConfig_angleVec, hθ, hX_ang, permAngleVec_symm_eq, LinearEquiv.symm_apply_apply]
+  have hp3 := prop3_spatial_witness _ ⟨P5_rep, isConfig_P5_rep, rfl⟩ squarePyramid5
+    isSpatialWitness_squarePyramid5 angleVec3_squarePyramid5_mem_E0
+  exact hp3.2.1 hreal0
+
 /-! ### 7. Master Theorem 9 (`C8`), `N = 5` Summary, and Proposition 7 (`C14`) -/
 
 /-- Helper: bijection between `EquivClasses 5` subsets and `radKey5` Finsets. -/
@@ -2193,7 +2456,7 @@ theorem theorem5_classification_N5 :
         rcases exists_config_of_valid5 hm.2 with ⟨P, hP, rfl⟩
         exact ⟨P, hP, (chiOfKey5_key5Of hP).symm⟩
     rw [heq, Set.ncard_image_of_injective _ chiOfKey5_injective, Set.ncard_coe_finset, valid5_counts.1]
-  -- 2. Single-chirotope iff hullSize ≥ 4 (for every P : Fin 5 → Pt2)
+  -- 2. For every P : Fin 5 → Pt2 with IsConfig P, its class is single-chirotope iff hullSize P ≥ 4
   have hsingle_iff_hull : ∀ P : Fin 5 → Pt2, IsConfig P →
       (IsSingleChirotope (equivClassOf P) ↔ 4 ≤ hullSize P) := by
     intro P hP
@@ -2973,7 +3236,7 @@ theorem N5_multi_hasOneEdgeFlip {E : Set (Fin 5 → Pt2)} (hE : E ∈ EquivClass
 /-- **C14 (Proposition 7, parabola chains, all `N ≥ 4`).** -/
 theorem prop10_parabola_chains :
     (∀ (m : ℕ) (hm : 3 ≤ m),
-      let E_N := equivClassOf (parabolaChain m ⟨0, by omega⟩)
+      let E_N := equivClassOf (parabolaChain m ⟨0, Nat.lt_of_lt_of_le (Nat.zero_lt_succ 2) hm⟩)
       (∀ c : Fin m, IsConfig (parabolaChain m c) ∧
         hullSize (parabolaChain m c) = 3 ∧
         (∀ j : Fin (m + 1), IsHullVertex (parabolaChain m c) j ↔
@@ -2984,15 +3247,15 @@ theorem prop10_parabola_chains :
       Function.Injective (fun c : Fin m => chirotopeOf (parabolaChain m c)) ∧
       (∀ (c : ℕ) (hc : c + 1 < m),
         DiffersByEdgeFlip
-          (chirotopeOf (parabolaChain m ⟨c, by omega⟩))
+          (chirotopeOf (parabolaChain m ⟨c, Nat.lt_of_succ_lt hc⟩))
           (chirotopeOf (parabolaChain m ⟨c + 1, hc⟩))
-          ⟨c, by omega⟩ (Fin.last m)) ∧
+          ⟨c, Nat.lt_succ_of_lt (Nat.lt_of_succ_lt hc)⟩ (Fin.last m)) ∧
       ¬ ClassConj1 E_N ∧ ¬ ClassConj2 E_N) ∧
-    (equivClassOf (parabolaChain 3 ⟨0, by omega⟩) = equivClassOf P4_plus ∨
-     equivClassOf (parabolaChain 3 ⟨0, by omega⟩) = reflectClass (equivClassOf P4_plus)) ∧
-    (equivClassOf (parabolaChain 4 ⟨0, by omega⟩) ∈ EquivClasses 5 ∧
-     ¬ IsSingleChirotope (equivClassOf (parabolaChain 4 ⟨0, by omega⟩)) ∧
-     (classChirotopes (equivClassOf (parabolaChain 4 ⟨0, by omega⟩))).ncard = 4) := by
+    (equivClassOf (parabolaChain 3 ⟨0, Nat.zero_lt_succ 2⟩) = equivClassOf P4_plus ∨
+     equivClassOf (parabolaChain 3 ⟨0, Nat.zero_lt_succ 2⟩) = reflectClass (equivClassOf P4_plus)) ∧
+    (equivClassOf (parabolaChain 4 ⟨0, Nat.zero_lt_succ 3⟩) ∈ EquivClasses 5 ∧
+     ¬ IsSingleChirotope (equivClassOf (parabolaChain 4 ⟨0, Nat.zero_lt_succ 3⟩)) ∧
+     (classChirotopes (equivClassOf (parabolaChain 4 ⟨0, Nat.zero_lt_succ 3⟩))).ncard = 4) := by
   have hgen := prop10_parabola_chains_general
   have h4 := prop10_link_N4
   have h5_gen := hgen 4 (by omega)

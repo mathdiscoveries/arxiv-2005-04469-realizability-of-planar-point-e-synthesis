@@ -5,6 +5,30 @@ PlanarAngleClass.Cplus_affineHull_and_rotSpan : have Cplus := PlanarAngleClass.e
       Submodule.span ℝ
         {v | ∃ χ ∈ PlanarAngleClass.classChirotopes Cplus, ∃ a b, a ≠ b ∧ v = PlanarAngleClass.edgeRotVec χ a b}
 'PlanarAngleClass.Cplus_affineHull_and_rotSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleClass.Cpm_no_common_sector_row : ∀
+  E ∈
+    {PlanarAngleClass.equivClassOf PlanarAngleClass.P4_plus,
+      PlanarAngleClass.reflectClass (PlanarAngleClass.equivClassOf PlanarAngleClass.P4_plus)},
+  ∀ (i j k l : Fin 4),
+    i ≠ j →
+      i ≠ k →
+        i ≠ l →
+          j ≠ k →
+            j ≠ l →
+              k ≠ l →
+                (∃ χ₁ ∈ PlanarAngleClass.classChirotopes E,
+                    ∃ χ₂ ∈ PlanarAngleClass.classChirotopes E,
+                      (χ₁ i j k, χ₁ i k l, χ₁ i l j) ≠ (χ₂ i j k, χ₂ i k l, χ₂ i l j)) ∧
+                  ∀ (s₁ s₂ s₃ : ℤ),
+                    s₁ = 1 ∨ s₁ = -1 →
+                      s₂ = 1 ∨ s₂ = -1 →
+                        s₃ = 1 ∨ s₃ = -1 →
+                          ∃ P ∈ E,
+                            ↑s₁ * PlanarAngleClass.slotVal (PlanarAngleClass.angleVec P) i j k +
+                                  ↑s₂ * PlanarAngleClass.slotVal (PlanarAngleClass.angleVec P) i k l +
+                                ↑s₃ * PlanarAngleClass.slotVal (PlanarAngleClass.angleVec P) i l j ≠
+                              PlanarAngleClass.sRhs s₁ s₂ s₃
+'PlanarAngleClass.Cpm_no_common_sector_row' depends on axioms: [propext, Classical.choice, Quot.sound]
 PlanarAngleClass.D'_pin_eq_int : PlanarAngleClass.D'_pin = PlanarAngleClass.ptsOfInt PlanarAngleClass.D'_pin_int
 'PlanarAngleClass.D'_pin_eq_int' depends on axioms: [propext, Classical.choice, Quot.sound]
 PlanarAngleClass.Delta_pin_eq_int : PlanarAngleClass.Delta_pin =
@@ -412,6 +436,37 @@ PlanarAngleClass.T4_mat_rank_ge : 4 ≤ PlanarAngleClass.T4_mat.rank
                       Module.finrank ℝ ↥(PlanarAngleClass.classTransSpace E) = k_tr ∧
                         PlanarAngleClass.classTransSpace E = V ∧ PlanarAngleClass.classTransSpace E = M.mulVecLin.ker
 'PlanarAngleClass.affineHull_eq_of_rank_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleClass.affineSpan_angleVec_image_eq : ∀ {N : ℕ} {P : Fin N → PlanarAngleClass.Pt2},
+  PlanarAngleClass.IsConfig P →
+    ∀ {U : Set (Fin N → PlanarAngleClass.Pt2)} {r : ℝ},
+      0 < r →
+        (∀ (Q : Fin N → PlanarAngleClass.Pt2), (∀ (i : Fin N), PlanarAngleClass.dist2 (Q i) (P i) < r) → Q ∈ U) →
+          (∀ Q ∈ U,
+              PlanarAngleClass.IsConfig Q ∧
+                PlanarAngleClass.chirotopeOf Q = PlanarAngleClass.chirotopeOf P ∧
+                  ∀ (x y : Fin N),
+                    x ≠ y →
+                      ‖(PlanarAngleClass.toC (Q y) - PlanarAngleClass.toC (Q x)) /
+                              (PlanarAngleClass.toC (P y) - PlanarAngleClass.toC (P x)) -
+                            1‖ <
+                        1 / 4) →
+            affineSpan ℝ (PlanarAngleClass.angleVec '' U) =
+              AffineSubspace.mk' (PlanarAngleClass.angleVec P)
+                (Submodule.span ℝ
+                  (Set.range fun e => PlanarAngleClass.edgeRotVec (PlanarAngleClass.chirotopeOf P) (↑e).1 (↑e).2))
+'PlanarAngleClass.affineSpan_angleVec_image_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleClass.affineSpan_edge_args_eq_top : ∀ {N : ℕ} {P : Fin N → PlanarAngleClass.Pt2},
+  Function.Injective P →
+    ∀ {U : Set (Fin N → PlanarAngleClass.Pt2)} {r : ℝ},
+      0 < r →
+        (∀ (Q : Fin N → PlanarAngleClass.Pt2), (∀ (i : Fin N), PlanarAngleClass.dist2 (Q i) (P i) < r) → Q ∈ U) →
+          affineSpan ℝ
+              ((fun Q e =>
+                  ((PlanarAngleClass.toC (Q (↑e).2) - PlanarAngleClass.toC (Q (↑e).1)) /
+                      (PlanarAngleClass.toC (P (↑e).2) - PlanarAngleClass.toC (P (↑e).1))).arg) ''
+                U) =
+            ⊤
+'PlanarAngleClass.affineSpan_edge_args_eq_top' depends on axioms: [propext, Classical.choice, Quot.sound]
 @PlanarAngleClass.all_kawasaki_of_const_transversal : ∀ {P : Fin 6 → PlanarAngleClass.Pt2},
   PlanarAngleClass.IsConfig P →
     ∀ (σ : ℤ),
@@ -457,6 +512,22 @@ PlanarAngleClass.T4_mat_rank_ge : 4 ≤ PlanarAngleClass.T4_mat.rank
 'PlanarAngleClass.angleVec3_eq_angleVecOfLengths' depends on axioms: [propext, Classical.choice, Quot.sound]
 PlanarAngleClass.angleVec3_regTet : PlanarAngleClass.angleVec3 PlanarAngleClass.regTet = fun x => Real.pi / 3
 'PlanarAngleClass.angleVec3_regTet' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleClass.angleVec3_satisfiesT_and_mem_SineSet : ∀ {N : ℕ} {X : Fin N → PlanarAngleClass.Pt3},
+  Function.Injective X →
+    (∀ (i j k : Fin N),
+        i ≠ j →
+          i ≠ k →
+            j ≠ k →
+              have ux := (X j).1 - (X i).1;
+              have uy := (X j).2.1 - (X i).2.1;
+              have uz := (X j).2.2 - (X i).2.2;
+              have vx := (X k).1 - (X i).1;
+              have vy := (X k).2.1 - (X i).2.1;
+              have vz := (X k).2.2 - (X i).2.2;
+              (uy * vz - uz * vy) ^ 2 + (uz * vx - ux * vz) ^ 2 + (ux * vy - uy * vx) ^ 2 ≠ 0) →
+      PlanarAngleClass.SatisfiesT (PlanarAngleClass.angleVec3 X) ∧
+        PlanarAngleClass.angleVec3 X ∈ PlanarAngleClass.SineSet N
+'PlanarAngleClass.angleVec3_satisfiesT_and_mem_SineSet' depends on axioms: [propext, Classical.choice, Quot.sound]
 PlanarAngleClass.angleVec3_squarePyramid5_kind : ∀ (s : PlanarAngleClass.Slot 5),
   PlanarAngleClass.angleVec3 PlanarAngleClass.squarePyramid5 s =
     match PlanarAngleClass.sqPyrSlotKind s with
@@ -782,6 +853,41 @@ PlanarAngleClass.dist2_sq : ∀ (p q : PlanarAngleClass.Pt2),
 'PlanarAngleClass.dist2_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
 PlanarAngleClass.dist2_symm : ∀ (p q : PlanarAngleClass.Pt2), PlanarAngleClass.dist2 p q = PlanarAngleClass.dist2 q p
 'PlanarAngleClass.dist2_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleClass.dist3_eq_smul_of_angleVec3_eq : ∀ {N : ℕ},
+  3 ≤ N →
+    ∀ {X : Fin N → PlanarAngleClass.Pt3},
+      Function.Injective X →
+        (∀ (i j k : Fin N),
+            i ≠ j →
+              i ≠ k →
+                j ≠ k →
+                  have ux := (X j).1 - (X i).1;
+                  have uy := (X j).2.1 - (X i).2.1;
+                  have uz := (X j).2.2 - (X i).2.2;
+                  have vx := (X k).1 - (X i).1;
+                  have vy := (X k).2.1 - (X i).2.1;
+                  have vz := (X k).2.2 - (X i).2.2;
+                  (uy * vz - uz * vy) ^ 2 + (uz * vx - ux * vz) ^ 2 + (ux * vy - uy * vx) ^ 2 ≠ 0) →
+          ∀ {d : Fin N → Fin N → ℝ},
+            PlanarAngleClass.IsLengthArray d →
+              PlanarAngleClass.angleVec3 X = PlanarAngleClass.angleVecOfLengths d →
+                ∃ lam, 0 < lam ∧ ∀ (x y : Fin N), PlanarAngleClass.dist3 (X x) (X y) = lam * d x y
+'PlanarAngleClass.dist3_eq_smul_of_angleVec3_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleClass.dist3_isLengthArray_of_no_three_collinear : ∀ {N : ℕ} {X : Fin N → PlanarAngleClass.Pt3},
+  Function.Injective X →
+    (∀ (i j k : Fin N),
+        i ≠ j →
+          i ≠ k →
+            j ≠ k →
+              have ux := (X j).1 - (X i).1;
+              have uy := (X j).2.1 - (X i).2.1;
+              have uz := (X j).2.2 - (X i).2.2;
+              have vx := (X k).1 - (X i).1;
+              have vy := (X k).2.1 - (X i).2.1;
+              have vz := (X k).2.2 - (X i).2.2;
+              (uy * vz - uz * vy) ^ 2 + (uz * vx - ux * vz) ^ 2 + (ux * vy - uy * vx) ^ 2 ≠ 0) →
+      PlanarAngleClass.IsLengthArray fun x y => PlanarAngleClass.dist3 (X x) (X y)
+'PlanarAngleClass.dist3_isLengthArray_of_no_three_collinear' depends on axioms: [propext, Classical.choice, Quot.sound]
 @PlanarAngleClass.dist3_pos_of_ne : ∀ {p q : PlanarAngleClass.Pt3}, p ≠ q → 0 < PlanarAngleClass.dist3 p q
 'PlanarAngleClass.dist3_pos_of_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
 @PlanarAngleClass.dist3_regTet : ∀ {i j : Fin 4},
@@ -915,6 +1021,21 @@ PlanarAngleClass.eqMatrixPin_rank_ge : 34 ≤ PlanarAngleClass.eqMatrixPin.rank
 'PlanarAngleClass.equivClassOf_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 PlanarAngleClass.equivClasses_4_ncard : (PlanarAngleClass.EquivClasses 4).ncard = 8
 'PlanarAngleClass.equivClasses_4_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleClass.exists_chamber_radius : ∀ {N : ℕ} {P : Fin N → PlanarAngleClass.Pt2},
+  PlanarAngleClass.IsConfig P →
+    ∃ δ,
+      0 < δ ∧
+        ∀ (Q : Fin N → PlanarAngleClass.Pt2),
+          (∀ (i : Fin N), PlanarAngleClass.dist2 (Q i) (P i) < δ) →
+            PlanarAngleClass.IsConfig Q ∧
+              PlanarAngleClass.chirotopeOf Q = PlanarAngleClass.chirotopeOf P ∧
+                ∀ (x y : Fin N),
+                  x ≠ y →
+                    ‖(PlanarAngleClass.toC (Q y) - PlanarAngleClass.toC (Q x)) /
+                            (PlanarAngleClass.toC (P y) - PlanarAngleClass.toC (P x)) -
+                          1‖ <
+                      1 / 4
+'PlanarAngleClass.exists_chamber_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
 @PlanarAngleClass.exists_config_of_valid5 : ∀ {m : PlanarAngleClass.Key5},
   PlanarAngleClass.valid5 m = true → ∃ P, PlanarAngleClass.IsConfig P ∧ PlanarAngleClass.key5Of P = m
 'PlanarAngleClass.exists_config_of_valid5' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -924,6 +1045,29 @@ PlanarAngleClass.equivClasses_4_ncard : (PlanarAngleClass.EquivClasses 4).ncard 
 @PlanarAngleClass.exists_config_of_validP4_4 : ∀ {k : PlanarAngleClass.Key4},
   PlanarAngleClass.validP4_4 k = true → ∃ P, PlanarAngleClass.IsConfig P ∧ PlanarAngleClass.key4Of P = k
 'PlanarAngleClass.exists_config_of_validP4_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleClass.exists_four_corner_edge_args : ∀ {N : ℕ} {P : Fin N → PlanarAngleClass.Pt2},
+  Function.Injective P →
+    ∀ {a b : Fin N},
+      a < b →
+        ∀ {r : ℝ},
+          0 < r →
+            ∃ Q11 Q10 Q01 c,
+              c ≠ 0 ∧
+                (∀ (i : Fin N), PlanarAngleClass.dist2 (Q11 i) (P i) < r) ∧
+                  (∀ (i : Fin N), PlanarAngleClass.dist2 (Q10 i) (P i) < r) ∧
+                    (∀ (i : Fin N), PlanarAngleClass.dist2 (Q01 i) (P i) < r) ∧
+                      ∀ (x y : Fin N),
+                        x < y →
+                          ((PlanarAngleClass.toC (Q11 y) - PlanarAngleClass.toC (Q11 x)) /
+                                    (PlanarAngleClass.toC (P y) - PlanarAngleClass.toC (P x))).arg -
+                                ((PlanarAngleClass.toC (Q10 y) - PlanarAngleClass.toC (Q10 x)) /
+                                    (PlanarAngleClass.toC (P y) - PlanarAngleClass.toC (P x))).arg -
+                              (((PlanarAngleClass.toC (Q01 y) - PlanarAngleClass.toC (Q01 x)) /
+                                    (PlanarAngleClass.toC (P y) - PlanarAngleClass.toC (P x))).arg -
+                                ((PlanarAngleClass.toC (P y) - PlanarAngleClass.toC (P x)) /
+                                    (PlanarAngleClass.toC (P y) - PlanarAngleClass.toC (P x))).arg) =
+                            if (x, y) = (a, b) then c else 0
+'PlanarAngleClass.exists_four_corner_edge_args' depends on axioms: [propext, Classical.choice, Quot.sound]
 @PlanarAngleClass.exists_hull_sector : ∀ {N : ℕ},
   3 ≤ N →
     ∀ {P : Fin N → PlanarAngleClass.Pt2},
@@ -1112,6 +1256,12 @@ PlanarAngleClass.isSpatialWitness_squarePyramid5 : PlanarAngleClass.IsSpatialWit
                                 PlanarAngleClass.chirotopeOf P x y1 z1 = s →
                                   PlanarAngleClass.SatisfiesKawasaki (PlanarAngleClass.angleVec P) x y0 y1 z0 z1
 'PlanarAngleClass.kawasaki_of_const_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleClass.kernel_family_basis_iff_card : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  [FiniteDimensional ℝ V] (K : Submodule ℝ V) {L : ℕ} (ρ : Fin L → V),
+  (LinearIndependent ℝ ρ ∧ Submodule.span ℝ (Set.range ρ) = K ↔
+      L = Module.finrank ℝ ↥K ∧ Submodule.span ℝ (Set.range ρ) = K) ∧
+    ((∀ (l : Fin L), ρ l ∈ K) → LinearIndependent ℝ ρ → (Submodule.span ℝ (Set.range ρ) = K ↔ L = Module.finrank ℝ ↥K))
+'PlanarAngleClass.kernel_family_basis_iff_card' depends on axioms: [propext, Classical.choice, Quot.sound]
 PlanarAngleClass.key4Of_P4_conv : PlanarAngleClass.key4Of PlanarAngleClass.P4_conv = PlanarAngleClass.k_conv4
 'PlanarAngleClass.key4Of_P4_conv' depends on axioms: [propext, Classical.choice, Quot.sound]
 PlanarAngleClass.key4Of_P4_plus : PlanarAngleClass.key4Of PlanarAngleClass.P4_plus = PlanarAngleClass.k_tri4
@@ -1296,6 +1446,15 @@ PlanarAngleClass.main_classification_4_to_6 : ∀ (N : ℕ),
     ∀ (B : Fin k → Fin k → ℤ) (D : ℤ),
       D ≠ 0 → (∀ (i j : Fin k), ∑ m, M (r i) (c m) * ↑(B m j) = if i = j then ↑D else 0) → k ≤ M.rank
 'PlanarAngleClass.matrix_rank_ge_of_right_inv_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleClass.mem_affineSpan_range_iff_equations : ∀ {ι : Type u_1} {τ : Type u_2} [inst : Fintype ι] [Nonempty τ]
+  (θ : τ → ι → ℝ) (v : ι → ℝ),
+  v ∈ affineSpan ℝ (Set.range θ) ↔ ∀ (c : ι → ℝ) (b : ℝ), (∀ (t : τ), ∑ s, c s * θ t s = b) → ∑ s, c s * v s = b
+'PlanarAngleClass.mem_affineSpan_range_iff_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleClass.mem_affineSpan_range_iff_kernel_family : ∀ {ι : Type u_1} {τ : Type u_2} {κ : Type u_3}
+  [inst : Fintype ι] [Nonempty τ] (θ : τ → ι → ℝ) (ρ : κ → ι ⊕ Unit → ℝ),
+  Submodule.span ℝ (Set.range ρ) = (Matrix.of fun t => Sum.elim (θ t) fun x => -1).mulVecLin.ker →
+    ∀ (v : ι → ℝ), v ∈ affineSpan ℝ (Set.range θ) ↔ ∀ (l : κ), ∑ s, ρ l s * Sum.elim v (fun x => -1) s = 0
+'PlanarAngleClass.mem_affineSpan_range_iff_kernel_family' depends on axioms: [propext, Classical.choice, Quot.sound]
 @PlanarAngleClass.mem_equivClassOf_self : ∀ {N : ℕ} {P : Fin N → PlanarAngleClass.Pt2},
   PlanarAngleClass.IsConfig P → P ∈ PlanarAngleClass.equivClassOf P
 'PlanarAngleClass.mem_equivClassOf_self' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1415,6 +1574,18 @@ PlanarAngleClass.planar_caratheodory_aux : ∀ (k : ℕ) (s : Finset PlanarAngle
               (∀ (i j : Fin N), PlanarAngleClass.dist2 (Q i) (Q j) = lam * PlanarAngleClass.dist2 (P i) (P j)) →
                 PlanarAngleClass.IsSimilar P Q
 'PlanarAngleClass.planar_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleClass.planar_rigidity_of_triangle : ∀ {N : ℕ} {P Q : Fin N → PlanarAngleClass.Pt2} {i0 i1 i2 : Fin N},
+  PlanarAngleClass.orientDet (P i0) (P i1) (P i2) ≠ 0 →
+    ∀ {lam : ℝ},
+      0 < lam →
+        (∀ (i j : Fin N), PlanarAngleClass.dist2 (Q i) (Q j) = lam * PlanarAngleClass.dist2 (P i) (P j)) →
+          (∃ c s tx ty,
+              c ^ 2 + s ^ 2 = 1 ∧
+                ∀ (i : Fin N), Q i = (lam * (c * (P i).1 - s * (P i).2) + tx, lam * (s * (P i).1 + c * (P i).2) + ty)) ∨
+            ∃ c s tx ty,
+              c ^ 2 + s ^ 2 = 1 ∧
+                ∀ (i : Fin N), Q i = (lam * (c * (P i).1 + s * (P i).2) + tx, lam * (s * (P i).1 - c * (P i).2) + ty)
+'PlanarAngleClass.planar_rigidity_of_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
 PlanarAngleClass.prop10_link_N4 : PlanarAngleClass.equivClassOf
       (PlanarAngleClass.parabolaChain 3 ⟨0, PlanarAngleClass.prop10_link_N4._proof_2⟩) =
     PlanarAngleClass.equivClassOf PlanarAngleClass.P4_plus ∨
@@ -1437,21 +1608,14 @@ PlanarAngleClass.prop10_parabola_chains : (∀ (m : ℕ) (hm : 3 ≤ m),
             PlanarAngleClass.DiffersByEdgeFlip (PlanarAngleClass.chirotopeOf (PlanarAngleClass.parabolaChain m ⟨c, ⋯⟩))
               (PlanarAngleClass.chirotopeOf (PlanarAngleClass.parabolaChain m ⟨c + 1, hc⟩)) ⟨c, ⋯⟩ (Fin.last m)) ∧
           ¬PlanarAngleClass.ClassConj1 E_N ∧ ¬PlanarAngleClass.ClassConj2 E_N) ∧
-  (PlanarAngleClass.equivClassOf
-          (PlanarAngleClass.parabolaChain 3 ⟨0, PlanarAngleClass.prop10_parabola_chains._proof_8⟩) =
+  (PlanarAngleClass.equivClassOf (PlanarAngleClass.parabolaChain 3 ⟨0, ⋯⟩) =
         PlanarAngleClass.equivClassOf PlanarAngleClass.P4_plus ∨
-      PlanarAngleClass.equivClassOf
-          (PlanarAngleClass.parabolaChain 3 ⟨0, PlanarAngleClass.prop10_parabola_chains._proof_8⟩) =
+      PlanarAngleClass.equivClassOf (PlanarAngleClass.parabolaChain 3 ⟨0, ⋯⟩) =
         PlanarAngleClass.reflectClass (PlanarAngleClass.equivClassOf PlanarAngleClass.P4_plus)) ∧
-    PlanarAngleClass.equivClassOf
-          (PlanarAngleClass.parabolaChain 4 ⟨0, PlanarAngleClass.prop10_parabola_chains._proof_10⟩) ∈
-        PlanarAngleClass.EquivClasses 5 ∧
-      ¬PlanarAngleClass.IsSingleChirotope
-            (PlanarAngleClass.equivClassOf
-              (PlanarAngleClass.parabolaChain 4 ⟨0, PlanarAngleClass.prop10_parabola_chains._proof_10⟩)) ∧
+    PlanarAngleClass.equivClassOf (PlanarAngleClass.parabolaChain 4 ⟨0, ⋯⟩) ∈ PlanarAngleClass.EquivClasses 5 ∧
+      ¬PlanarAngleClass.IsSingleChirotope (PlanarAngleClass.equivClassOf (PlanarAngleClass.parabolaChain 4 ⟨0, ⋯⟩)) ∧
         (PlanarAngleClass.classChirotopes
-              (PlanarAngleClass.equivClassOf
-                (PlanarAngleClass.parabolaChain 4 ⟨0, PlanarAngleClass.prop10_parabola_chains._proof_10⟩))).ncard =
+              (PlanarAngleClass.equivClassOf (PlanarAngleClass.parabolaChain 4 ⟨0, ⋯⟩))).ncard =
           4
 'PlanarAngleClass.prop10_parabola_chains' depends on axioms: [propext, Classical.choice, Quot.sound]
 PlanarAngleClass.prop10_parabola_chains_general : ∀ (m : ℕ) (hm : 3 ≤ m),
@@ -1710,6 +1874,16 @@ PlanarAngleClass.rot5_inv_int : ∀ (i j : Fin 17),
 @PlanarAngleClass.sameRadialSystem_trans : ∀ {N : ℕ} {P Q R : Fin N → PlanarAngleClass.Pt2},
   PlanarAngleClass.SameRadialSystem P Q → PlanarAngleClass.SameRadialSystem Q R → PlanarAngleClass.SameRadialSystem P R
 'PlanarAngleClass.sameRadialSystem_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlanarAngleClass.sample_affineSpan_eq_classAffineHull_iff : ∀ {N : ℕ} {τ : Type u_1} [Nonempty τ]
+  {E : Set (Fin N → PlanarAngleClass.Pt2)} (P : τ → Fin N → PlanarAngleClass.Pt2),
+  (∀ (t : τ), P t ∈ E) →
+    affineSpan ℝ (Set.range fun t => PlanarAngleClass.angleVec (P t)) ≤ PlanarAngleClass.classAffineHull E ∧
+      (affineSpan ℝ (Set.range fun t => PlanarAngleClass.angleVec (P t)) = PlanarAngleClass.classAffineHull E ↔
+          Module.finrank ℝ ↥(vectorSpan ℝ (Set.range fun t => PlanarAngleClass.angleVec (P t))) =
+            Module.finrank ℝ ↥(PlanarAngleClass.classTransSpace E)) ∧
+        (affineSpan ℝ (Set.range fun t => PlanarAngleClass.angleVec (P t)) = PlanarAngleClass.classAffineHull E ↔
+          ∃ g, AffineIndependent ℝ fun i => PlanarAngleClass.angleVec (P (g i)))
+'PlanarAngleClass.sample_affineSpan_eq_classAffineHull_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 @PlanarAngleClass.satisfiesS_mod_two_pi : ∀ {N : ℕ} {χ : Fin N → Fin N → Fin N → ℤ} {θ : PlanarAngleClass.AngleVec N},
   PlanarAngleClass.SatisfiesS χ θ →
     ∀ {i j k l : Fin N},
@@ -1850,6 +2024,43 @@ PlanarAngleClass.sin_ratio_cross_sub : ∀ (c x y : ℝ),
 PlanarAngleClass.sqPyrSlotKind_counts : {s | PlanarAngleClass.sqPyrSlotKind s = 0}.card = 6 ∧
   {s | PlanarAngleClass.sqPyrSlotKind s = 1}.card = 12 ∧ {s | PlanarAngleClass.sqPyrSlotKind s = 2}.card = 12
 'PlanarAngleClass.sqPyrSlotKind_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleClass.squarePyramid5_angleVec3_indep : ∀ (π₁ π₂ : Equiv.Perm (Fin 5)),
+  π₁ 4 = π₂ 4 →
+    (∀ (x y z : Fin 5),
+        x ≠ π₁ 4 →
+          y ≠ π₁ 4 →
+            z ≠ π₁ 4 →
+              PlanarAngleClass.chirotopeOf (PlanarAngleClass.relabelConfig π₁ PlanarAngleClass.P5_rep) x y z =
+                PlanarAngleClass.chirotopeOf (PlanarAngleClass.relabelConfig π₂ PlanarAngleClass.P5_rep) x y z) →
+      (∃ k, Equiv.symm π₁ * π₂ = PlanarAngleClass.liftPerm45 (Equiv.addRight k)) ∧
+        (∃ R,
+            (∀ (p q : PlanarAngleClass.Pt3), PlanarAngleClass.dist3 (R p) (R q) = PlanarAngleClass.dist3 p q) ∧
+              ∀ (i : Fin 5),
+                R (PlanarAngleClass.squarePyramid5 ((Equiv.symm π₂) i)) =
+                  PlanarAngleClass.squarePyramid5 ((Equiv.symm π₁) i)) ∧
+          (PlanarAngleClass.angleVec3 fun i => PlanarAngleClass.squarePyramid5 ((Equiv.symm π₁) i)) =
+            PlanarAngleClass.angleVec3 fun i => PlanarAngleClass.squarePyramid5 ((Equiv.symm π₂) i)
+'PlanarAngleClass.squarePyramid5_angleVec3_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarAngleClass.squarePyramid5_angleVec3_indep_of_relabelClass : ∀ (π₁ π₂ : Equiv.Perm (Fin 5)),
+  PlanarAngleClass.relabelClass π₁ (PlanarAngleClass.equivClassOf PlanarAngleClass.P5_rep) =
+      PlanarAngleClass.relabelClass π₂ (PlanarAngleClass.equivClassOf PlanarAngleClass.P5_rep) →
+    π₁ 4 = π₂ 4 ∧
+      (∀ (x y z : Fin 5),
+          x ≠ π₁ 4 →
+            y ≠ π₁ 4 →
+              z ≠ π₁ 4 →
+                PlanarAngleClass.chirotopeOf (PlanarAngleClass.relabelConfig π₁ PlanarAngleClass.P5_rep) x y z =
+                  PlanarAngleClass.chirotopeOf (PlanarAngleClass.relabelConfig π₂ PlanarAngleClass.P5_rep) x y z) ∧
+        (PlanarAngleClass.angleVec3 fun i => PlanarAngleClass.squarePyramid5 ((Equiv.symm π₁) i)) =
+          PlanarAngleClass.angleVec3 fun i => PlanarAngleClass.squarePyramid5 ((Equiv.symm π₂) i)
+'PlanarAngleClass.squarePyramid5_angleVec3_indep_of_relabelClass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PlanarAngleClass.squarePyramid5_violates_fixed_S : ∀ (π : Equiv.Perm (Fin 5)) (χ : Fin 5 → Fin 5 → Fin 5 → ℤ),
+  PlanarAngleClass.IsAltSign χ →
+    ¬PlanarAngleClass.SatisfiesS χ
+        (PlanarAngleClass.angleVec3 fun i => PlanarAngleClass.squarePyramid5 ((Equiv.symm π) i))
+'PlanarAngleClass.squarePyramid5_violates_fixed_S' depends on axioms: [propext, Classical.choice, Quot.sound]
 @PlanarAngleClass.sum_eq_list_foldl : ∀ {k : ℕ} (l : List (Fin k × ℤ)) (f g : Fin k → ℤ),
   (List.map Prod.fst l).Nodup →
     (∀ p ∈ l, f p.1 = p.2) →
@@ -2007,27 +2218,45 @@ PlanarAngleClass.IsConfig PlanarAngleClass.P_pin_plus ∧
                                                           (PlanarAngleClass.angleVec PlanarAngleClass.D'_pin) ∧
                                                         PlanarAngleClass.angleVec PlanarAngleClass.D'_pin ∉
                                                             PlanarAngleClass.angleImage PlanarAngleClass.E_pin ∧
-                                                          ∀ E' ∈ PlanarAngleClass.symmOrbitClass PlanarAngleClass.E_pin,
-                                                            ¬PlanarAngleClass.ClassConj1 E' ∧
-                                                              ¬PlanarAngleClass.ClassConj2 E' ∧
-                                                                ∃ π refl,
-                                                                  have T := fun Q =>
-                                                                    if refl = true then
-                                                                      PlanarAngleClass.reflectConfig
-                                                                        (PlanarAngleClass.relabelConfig π Q)
-                                                                    else PlanarAngleClass.relabelConfig π Q;
-                                                                  have P'P := T PlanarAngleClass.P_pin_plus;
-                                                                  have P'M := T PlanarAngleClass.P_pin_minus;
-                                                                  have χ'P := PlanarAngleClass.chirotopeOf P'P;
-                                                                  have χ'M := PlanarAngleClass.chirotopeOf P'M;
-                                                                  have permInvΘ := fun θ s =>
-                                                                    PlanarAngleClass.slotVal θ (π s.node) (π s.p1)
-                                                                      (π s.p2);
-                                                                  have permD := fun d x y =>
-                                                                    d ((Equiv.symm π) x) ((Equiv.symm π) y);
-                                                                  E' = PlanarAngleClass.equivClassOf P'P ∧
-                                                                    PlanarAngleClass.IsConfig P'P ∧
-                                                                      PlanarAngleClass.IsConfig P'M ∧ P'M ∈ E' ∧ ⋯
+                                                          ∃ astar bstar cstar,
+                                                            0 < astar ∧
+                                                              0 < bstar ∧
+                                                                0 < cstar ∧
+                                                                  15807105787 / 5000000000 ≤ astar ∧
+                                                                    astar ≤ 1264568463 / 400000000 ∧
+                                                                      have d := fun x y =>
+                                                                        if x = 0 ∧ y = 5 ∨ x = 5 ∧ y = 0 then astar
+                                                                        else
+                                                                          if x = 1 ∧ y = 2 ∨ x = 2 ∧ y = 1 then bstar
+                                                                          else
+                                                                            if x = 3 ∧ y = 4 ∨ x = 4 ∧ y = 3 then cstar
+                                                                            else
+                                                                              PlanarAngleClass.dist2
+                                                                                (PlanarAngleClass.Delta_pin x)
+                                                                                (PlanarAngleClass.Delta_pin y);
+                                                                      ∀
+                                                                        E' ∈
+                                                                          PlanarAngleClass.symmOrbitClass
+                                                                            PlanarAngleClass.E_pin,
+                                                                        ¬PlanarAngleClass.ClassConj1 E' ∧
+                                                                          ¬PlanarAngleClass.ClassConj2 E' ∧
+                                                                            ∀ (π : Equiv.Perm (Fin 6)) (refl : Bool),
+                                                                              (E' =
+                                                                                  if refl = true then
+                                                                                    PlanarAngleClass.reflectClass
+                                                                                      (PlanarAngleClass.relabelClass π
+                                                                                        PlanarAngleClass.E_pin)
+                                                                                  else
+                                                                                    PlanarAngleClass.relabelClass π
+                                                                                      PlanarAngleClass.E_pin) →
+                                                                                have T := fun Q =>
+                                                                                  if refl = true then
+                                                                                    PlanarAngleClass.reflectConfig
+                                                                                      (PlanarAngleClass.relabelConfig π
+                                                                                        Q)
+                                                                                  else
+                                                                                    PlanarAngleClass.relabelConfig π Q;
+                                                                                ⋯
 'PlanarAngleClass.theorem13_pinwheel_class' depends on axioms: [propext, Classical.choice, Quot.sound]
 @PlanarAngleClass.theorem14_length_form : ∀ {N : ℕ} (hN : 3 ≤ N),
   (∀ (θ : PlanarAngleClass.AngleVec N),

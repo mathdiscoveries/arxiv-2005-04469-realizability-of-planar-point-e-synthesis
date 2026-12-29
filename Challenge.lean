@@ -22,7 +22,7 @@ public import Mathlib.Topology.MetricSpace.Basic
 
 Formal specification and all 18 compared theorems (`C1`–`C18`) for the class-wide
 formulations of Dümbgen, El Helou, and Scholefield's Conjectures 1 and 2
-(`arXiv:2005.04469v1`, ICASSP 2020, §4.4).
+(`arXiv:2005.04469v1`, ICASSP 2020, §4.4). Theorem numbers in parentheses are those of the preprint.
 -/
 
 @[expose] public section
@@ -229,7 +229,7 @@ def symmOrbitClass {N : ℕ} (E : Set (Fin N → Pt2)) : Set (Set (Fin N → Pt2
 /-- Convex-hull vertex: `P i` does not lie in the convex hull of the remaining points. -/
 def IsHullVertex {N : ℕ} (P : Fin N → Pt2) (i : Fin N) : Prop :=
   P i ∉ convexHull ℝ (P '' { j : Fin N | j ≠ i })
-/-- Number of vertices of the convex hull of `P`. -/
+/-- Number of labels satisfying `IsHullVertex`: the number of convex-hull vertices when `P` is injective. -/
 noncomputable def hullSize {N : ℕ} (P : Fin N → Pt2) : ℕ :=
   @Finset.card (Fin N) (@Finset.filter (Fin N) (fun i => IsHullVertex P i)
     (Classical.decPred _) Finset.univ)
@@ -271,7 +271,8 @@ def facePlane {N : ℕ} (u v w : Fin N) : Submodule ℝ (AngleVec N) :=
     LinearMap.ker (LinearMap.proj (R := ℝ) (φ := fun _ : Slot N => ℝ) s)) ⊓
   LinearMap.ker (slotLin u v w + slotLin v u w + slotLin w u v)
 
-/-- Length array `d`: symmetric, strictly positive off-diagonal, strict triangle inequalities. -/
+/-- Length array `d`: symmetric, zero on the diagonal, strictly positive off it, and with strict
+triangle inequalities on distinct triples. -/
 def IsLengthArray {N : ℕ} (d : Fin N → Fin N → ℝ) : Prop :=
   (∀ x : Fin N, d x x = 0) ∧
   (∀ x y : Fin N, d x y = d y x) ∧
@@ -308,7 +309,7 @@ def cayleyMenger4 {N : ℕ} (d : Fin N → Fin N → ℝ) (w x y z : Fin N) : �
 def SatisfiesKawasaki {N : ℕ} (θ : AngleVec N) (x y0 y1 z0 z1 : Fin N) : Prop :=
   slotVal θ x y0 z0 - slotVal θ x y0 z1 + slotVal θ x y1 z1 - slotVal θ x y1 z0 = 0
 
-/-- Perturbed length array `d^ε` obtained from configuration `R` by replacing `d_{uv}` by `d_{uv} + ε`. -/
+/-- Array `d^ε`: the distances between the points of `R`, with `ε` added at the entries `(u, v)` and `(v, u)`. -/
 noncomputable def perturbedLengths {N : ℕ} (R : Fin N → Pt2) (u v : Fin N) (ε : ℝ) :
     Fin N → Fin N → ℝ :=
   fun x y =>
@@ -359,7 +360,7 @@ def ellPin (θ : AngleVec 6) : ℝ :=
 def Delta_pin : Fin 6 → Pt2 := ![(3, 1), (-5, 4), (-11, 5), (-14, -9), (-6, 2), (6, 0)]
 /-- Explicit polynomial family `U(t)` for `t > 2` (Theorem 15). -/
 def U_pin (t : ℝ) : Fin 6 → Pt2 := ![(-3, -3), (0, t), (0, -1), (2, -2), (3, -3), (-2, -2)]
-/-- Modified length array `d(t)` of Theorem 15: distances of `U(t)` except `d_{12}(t) = √(t²+1)`. -/
+/-- Modified length array `d(t)` of Theorem 15: distances of `U(t)` except `d_{12}(t) = √(t²+1)` (0-based). -/
 noncomputable def d_pin (t : ℝ) : Fin 6 → Fin 6 → ℝ :=
   fun x y => if (x = 1 ∧ y = 2) ∨ (x = 2 ∧ y = 1) then Real.sqrt (t ^ 2 + 1) else dist2 (U_pin t x) (U_pin t y)
 /-- Witness configuration `D'` whose angle vector `θ(D')` lies in `(Λ(E_pin) ∩ Σ) \ R(E_pin)` (Theorem 15). -/
@@ -448,7 +449,7 @@ theorem main_classification_4_to_6 (N : ℕ) (hN : 4 ≤ N ∧ N ≤ 6)
     (E : Set (Fin N → Pt2)) (hE : IsEquivClass E) :
     (ClassConj1 E ↔ ClassConj2 E) ∧ (ClassConj2 E ↔ IsSingleChirotope E) := by sorry
 
-/-- **C2 (Theorem 0, `N = 3`):** One class `E₃` with `2` chirotopes; both conjectures hold. -/
+/-- **C2 (Theorem 0, `N = 3`):** One class `E₃` with `2` chirotopes; both conjectures hold for it. -/
 theorem theorem0_three_points :
     (EquivClasses 3).ncard = 1 ∧
     ∀ E : Set (Fin 3 → Pt2), IsEquivClass E →
@@ -460,7 +461,10 @@ theorem theorem0_three_points :
       angleImage E = { θ | InOpenCube θ ∧ SatisfiesT θ } ∧
       ClassConj1 E ∧ ClassConj2 E := by sorry
 
-/-- **C3 (Theorem 1, `N ≥ 4`):** Single-chirotope class ⇒ both conjectures and hub reconstruction. -/
+/-- **C3 (Theorem 1, `N ≥ 4`):** For a single-chirotope class `E` with chirotope `χ`: both
+conjectures hold; every `θ ∈ (0, π)^M` satisfying `(S_χ)`, `(T)` and the hub sine constraints is
+`θ(P)` for some `P ∈ E`; and `θ(Q) = θ(P)` with `P ∈ E` exactly for similarity images `Q` of `P`,
+which lie in `E` exactly when the similarity preserves orientation. -/
 theorem theorem1_single_chirotope {N : ℕ} (hN : 4 ≤ N)
     (E : Set (Fin N → Pt2)) (hE : IsEquivClass E) (hsingle : IsSingleChirotope E)
     (χ : Fin N → Fin N → Fin N → ℤ) (hχ : ∀ P ∈ E, chirotopeOf P = χ) :
@@ -473,7 +477,10 @@ theorem theorem1_single_chirotope {N : ℕ} (hN : 4 ≤ N)
       (IsConfig Q ∧ angleVec Q = angleVec P ↔ IsSimilar P Q) ∧
       (Q ∈ E ∧ angleVec Q = angleVec P ↔ IsOrientPresSim P Q)) := by sorry
 
-/-- **C4 (Theorem 2, `N ≥ 4`):** Fixed-sign reconstruction, similarity rigidity, and `(S_χ)` failure. -/
+/-- **C4 (Theorem 2, `N ≥ 4`):** For any alternating sign function `χ`: every `θ ∈ (0, π)^M`
+satisfying `(S_χ)`, `(T)` and the hub sine constraints is `θ(P)` for a configuration `P` with
+chirotope `χ`, unique up to similarity. If a multi-chirotope class `E` has a member with chirotope
+`χ`, then `θ(P')` violates `(S_χ)` for every `P' ∈ E` whose chirotope is not `χ`. -/
 theorem theorem1_prime_fixed_sign {N : ℕ} (hN : 4 ≤ N)
     (χ : Fin N → Fin N → Fin N → ℤ) (hχ : IsAltSign χ) :
     (∀ θ : AngleVec N, InOpenCube θ → SatisfiesS χ θ → SatisfiesT θ →
@@ -489,7 +496,11 @@ theorem theorem1_prime_fixed_sign {N : ℕ} (hN : 4 ≤ N)
       ∀ P ∈ E, ∀ P' ∈ E, chirotopeOf P = χ → chirotopeOf P' ≠ χ →
         ¬ SatisfiesS χ (angleVec P')) := by sorry
 
-/-- **C5 (Proposition 5, `N ≥ 4`):** Edge rotations lie in `T(E)` and witness hub irredundancy. -/
+/-- **C5 (Proposition 5, `N ≥ 4`):** For `P ∈ E` with chirotope `χ`, `δ^{ab}(χ) ∈ T(E)` for all
+`a ≠ b`. For a hub pair `2 ≤ j < k` (0-based) and `δ = δ^{jk}(χ)`, if `t ≠ 0` and
+`|t| < min(θ_s(P), π - θ_s(P))` on every slot `s` with `δ_s ≠ 0`, then `θ(P) + t δ` lies in
+`Λ(E) ∩ (0, π)^M`, satisfies `(S_χ)`, `(T)` and every hub sine constraint except the one for
+`(j, k)`, which it violates, and is not realizable. -/
 theorem prop2_edge_rotations {N : ℕ} (hN : 4 ≤ N)
     (E : Set (Fin N → Pt2)) (hE : IsEquivClass E) (P : Fin N → Pt2) (hP : P ∈ E) :
     let χ := chirotopeOf P
@@ -514,7 +525,9 @@ theorem prop2_edge_rotations {N : ℕ} (hN : 4 ≤ N)
             ⟨1, Nat.lt_of_lt_of_le (Nat.succ_lt_succ (Nat.zero_lt_succ 2)) hN⟩ j k ∧
         ¬ IsRealizable θ') := by sorry
 
-/-- **C6 (Proposition 4):** Spatial witness in `Λ(E)` lies in `Λ(E) ∩ Σ`, is non-planar, and refutes both conjectures. -/
+/-- **C6 (Proposition 4):** If `X` is a spatial witness (points of `ℝ³` pairwise distinct, no three
+collinear, not all coplanar) with `θ(X) ∈ Λ(E)`, then `θ(X) ∈ Λ(E) ∩ Σ`, `θ(X)` is not realizable
+in the plane, and both conjectures fail for `E`. -/
 theorem prop3_spatial_witness {N : ℕ}
     (E : Set (Fin N → Pt2)) (hE : IsEquivClass E)
     (X : Fin N → Pt3) (hX : IsSpatialWitness X)
@@ -549,8 +562,7 @@ theorem theorem4_classification_N4 :
       (∃ Q1 Q2 Q3 Q4 : Fin 4 → Pt2, Q1 ∈ E ∧ Q2 ∈ E ∧ Q3 ∈ E ∧ Q4 ∈ E ∧
         (fun _ : Slot 4 => Real.pi / 3) =
           (1 / 4 : ℝ) • (angleVec Q1 + angleVec Q2 + angleVec Q3 + angleVec Q4)) ∧
-      ¬ ClassConj1 E ∧ ¬ ClassConj2 E := by
-  sorry
+      ¬ ClassConj1 E ∧ ¬ ClassConj2 E := by sorry
 
 /-- **C8 (Theorem 9, `N = 5`):** `264` chirotopes, `174` classes (`144` single, `30` four-chirotope). -/
 theorem theorem5_classification_N5 :
@@ -600,10 +612,12 @@ theorem theorem5_classification_N5 :
     (∀ E ∈ EquivClasses 5,
       (ClassConj1 E ↔ ClassConj2 E) ∧
       (ClassConj2 E ↔ IsSingleChirotope E) ∧
-      (IsSingleChirotope E ↔ ∀ P ∈ E, 4 ≤ hullSize P)) := by
-  sorry
+      (IsSingleChirotope E ↔ ∀ P ∈ E, 4 ≤ hullSize P)) := by sorry
 
-/-- **C9 (Lemma 10, extreme vertex):** Radial-system agreement plus star or sector signs fix `χ_Q = χ_P`. -/
+/-- **C9 (Lemma 10, extreme vertex):** Let configurations `P, Q` share a radial system and let
+`A, B, C` be distinct. Then `χ_Q = χ_P` if (a) `χ_Q(A, x, y) = χ_P(A, x, y)` for all `x, y ≠ A`, or
+if (b) every other point of `P` lies in the open sector at `P_A` between the rays to `P_B` and
+`P_C`, and `χ_Q(A, B, C) = χ_P(A, B, C)`. -/
 theorem lemmaX_extreme_vertex {N : ℕ}
     (P Q : Fin N → Pt2) (hP : IsConfig P) (hQ : IsConfig Q)
     (hrad : SameRadialSystem P Q) (A B C : Fin N) (hAB : A ≠ B) (hAC : A ≠ C) (hBC : B ≠ C) :
@@ -614,7 +628,10 @@ theorem lemmaX_extreme_vertex {N : ℕ}
       chirotopeOf Q A B C = chirotopeOf P A B C →
       chirotopeOf Q = chirotopeOf P) := by sorry
 
-/-- **C10 (Theorem 11, `N ≥ 4`):** Hull size `≥ 4` ⇒ single-chirotope and both conjectures. -/
+/-- **C10 (Theorem 11, `N ≥ 4`):** A class with a member of hull size `≥ 4` is single-chirotope, has
+constant hull size and satisfies both conjectures; every `θ ∈ (0, π)^M` satisfying `(S_χ)`, `(T)`
+and the hub sine constraints is realized in it. A class failing Conjecture 1 has only members of
+hull size `3`. -/
 theorem theorem6_hull_ge_four {N : ℕ} (hN : 4 ≤ N)
     (E : Set (Fin N → Pt2)) (hE : IsEquivClass E) :
     ((∃ P ∈ E, 4 ≤ hullSize P) →
@@ -626,7 +643,8 @@ theorem theorem6_hull_ge_four {N : ℕ} (hN : 4 ≤ N)
         ∃ Q ∈ E, chirotopeOf Q = chirotopeOf P ∧ angleVec Q = θ)) ∧
     (¬ ClassConj1 E → ∀ P ∈ E, hullSize P = 3) := by sorry
 
-/-- **C11 (Proposition 12, `N = 6`):** Triangular single-chirotope witness `P₆` (hull `{1, 3, 4}`). -/
+/-- **C11 (Proposition 12, `N = 6`):** `P₆` is triangular (hull vertices `1, 3, 4`, 0-based), and its
+class is single-chirotope and satisfies both conjectures. -/
 theorem prop7_N6_triangular_single :
     IsConfig P6_witness ∧
     hullSize P6_witness = 3 ∧
@@ -635,7 +653,10 @@ theorem prop7_N6_triangular_single :
     ClassConj1 (equivClassOf P6_witness) ∧
     ClassConj2 (equivClassOf P6_witness) := by sorry
 
-/-- **C12 (Proposition 13, `N ≥ 6`):** Interior insertion preserves triangular single-chirotope (`P₇` at `N = 7`). -/
+/-- **C12 (Proposition 13, `N ≥ 6`):** If a configuration (points pairwise distinct, no three
+collinear) extends `P₆` by `N - 6` points strictly inside the hull triangle of `P₆`, then it is
+triangular and its class is single-chirotope and satisfies both conjectures. Such configurations
+exist for every `N ≥ 6`, and the conclusions hold for the explicit `P₇` at `N = 7`. -/
 theorem prop8_insertion_all_N_ge_6 :
     (∀ (N : ℕ) (hN : 6 ≤ N) (P : Fin N → Pt2),
       IsConfig P →
@@ -662,10 +683,13 @@ theorem prop8_insertion_all_N_ge_6 :
     (IsConfig P7_witness ∧ hullSize P7_witness = 3 ∧
       IsSingleChirotope (equivClassOf P7_witness) ∧
       ClassConj1 (equivClassOf P7_witness) ∧
-      ClassConj2 (equivClassOf P7_witness)) := by
-  sorry
+      ClassConj2 (equivClassOf P7_witness)) := by sorry
 
-/-- **C13 (Theorem 6, `N ≥ 4`):** One-edge flip ⇒ face planes in `T(E)` and failure of both conjectures. -/
+/-- **C13 (Theorem 6, `N ≥ 4`):** If two members of `E` differ by a one-edge flip on `{u, v}`, then
+`F_{uvw} ⊆ T(E)` for all `w ∉ {u, v}` and both conjectures fail for `E`. For every `R ∈ E`, changing
+`d_{uv}` by `ε` with `|ε|` below the strict triangle-inequality bounds gives a vector of
+`Λ(E) ∩ Σ` tending to `θ(R)` as `ε → 0`; it is not realizable if `ε ≠ 0` and, when `N = 4`, also
+`ε ≠ ε*`, where `ε* ≠ 0` is the change made by reflecting `R_v` in the line of the other two. -/
 theorem theorem9_one_edge_flip {N : ℕ} (hN : 4 ≤ N)
     (E : Set (Fin N → Pt2)) (hE : IsEquivClass E)
     (P P' : Fin N → Pt2) (hP : P ∈ E) (hP' : P' ∈ E)
@@ -704,13 +728,15 @@ theorem theorem9_one_edge_flip {N : ℕ} (hN : 4 ≤ N)
             |ε| < min (dist2 (R u) (R w) + dist2 (R v) (R w) - dist2 (R u) (R v))
                       (dist2 (R u) (R v) - |dist2 (R u) (R w) - dist2 (R v) (R w)|)) →
           ¬ IsRealizable (angleVecOfLengths (perturbedLengths R u v ε)))) ∧
-    ¬ ClassConj1 E ∧ ¬ ClassConj2 E := by
-  sorry
+    ¬ ClassConj1 E ∧ ¬ ClassConj2 E := by sorry
 
-/-- **C14 (Proposition 7, `N = m + 1 ≥ 4`):** Parabola chains give failing triangular classes with at least `m` distinct chirotopes (hull vertices `a, b₀, b_{m-1}`). -/
+/-- **C14 (Proposition 7, `N = m + 1 ≥ 4`):** The `m` parabola chains are triangular (hull vertices
+`a, b₀, b_{m-1}`), lie in one class `E_N` and have pairwise distinct chirotopes; consecutive ones
+differ by a one-edge flip, and both conjectures fail for `E_N`. Also `E_4 ∈ {C⁺, C⁻}`, and `E_5` has
+exactly `4` chirotopes. -/
 theorem prop10_parabola_chains :
     (∀ (m : ℕ) (hm : 3 ≤ m),
-      let E_N := equivClassOf (parabolaChain m ⟨0, by omega⟩)
+      let E_N := equivClassOf (parabolaChain m ⟨0, Nat.lt_of_lt_of_le (Nat.zero_lt_succ 2) hm⟩)
       (∀ c : Fin m, IsConfig (parabolaChain m c) ∧
         hullSize (parabolaChain m c) = 3 ∧
         (∀ j : Fin (m + 1), IsHullVertex (parabolaChain m c) j ↔
@@ -721,16 +747,15 @@ theorem prop10_parabola_chains :
       Function.Injective (fun c : Fin m => chirotopeOf (parabolaChain m c)) ∧
       (∀ (c : ℕ) (hc : c + 1 < m),
         DiffersByEdgeFlip
-          (chirotopeOf (parabolaChain m ⟨c, by omega⟩))
+          (chirotopeOf (parabolaChain m ⟨c, Nat.lt_of_succ_lt hc⟩))
           (chirotopeOf (parabolaChain m ⟨c + 1, hc⟩))
-          ⟨c, by omega⟩ (Fin.last m)) ∧
+          ⟨c, Nat.lt_succ_of_lt (Nat.lt_of_succ_lt hc)⟩ (Fin.last m)) ∧
       ¬ ClassConj1 E_N ∧ ¬ ClassConj2 E_N) ∧
-    (equivClassOf (parabolaChain 3 ⟨0, by omega⟩) = equivClassOf P4_plus ∨
-     equivClassOf (parabolaChain 3 ⟨0, by omega⟩) = reflectClass (equivClassOf P4_plus)) ∧
-    (equivClassOf (parabolaChain 4 ⟨0, by omega⟩) ∈ EquivClasses 5 ∧
-     ¬ IsSingleChirotope (equivClassOf (parabolaChain 4 ⟨0, by omega⟩)) ∧
-     (classChirotopes (equivClassOf (parabolaChain 4 ⟨0, by omega⟩))).ncard = 4) := by
-  sorry
+    (equivClassOf (parabolaChain 3 ⟨0, Nat.zero_lt_succ 2⟩) = equivClassOf P4_plus ∨
+     equivClassOf (parabolaChain 3 ⟨0, Nat.zero_lt_succ 2⟩) = reflectClass (equivClassOf P4_plus)) ∧
+    (equivClassOf (parabolaChain 4 ⟨0, Nat.zero_lt_succ 3⟩) ∈ EquivClasses 5 ∧
+     ¬ IsSingleChirotope (equivClassOf (parabolaChain 4 ⟨0, Nat.zero_lt_succ 3⟩)) ∧
+     (classChirotopes (equivClassOf (parabolaChain 4 ⟨0, Nat.zero_lt_succ 3⟩))).ncard = 4) := by sorry
 
 /-- **C15 (Theorem 14, `N = 6`):** `11,904` chirotopes, `9,048` classes (`7,344` single + `1,704` multi: `1,584` flip + `120` pinwheel). -/
 theorem theorem12_classification_N6 :
@@ -746,10 +771,15 @@ theorem theorem12_classification_N6 :
       symmOrbitClass E_pin ∧
     (∀ E ∈ symmOrbitClass E_pin, (classChirotopes E).ncard = 2 ∧ ¬ HasOneEdgeFlip E) ∧
     (∀ E ∈ EquivClasses 6,
-      (ClassConj1 E ↔ ClassConj2 E) ∧ (ClassConj2 E ↔ IsSingleChirotope E)) := by
-  sorry
+      (ClassConj1 E ↔ ClassConj2 E) ∧ (ClassConj2 E ↔ IsSingleChirotope E)) := by sorry
 
-/-- **C16 (Theorem 15, `N = 6`):** Complete characterization of the flip-free pinwheel class `E_pin` and its `120`-class orbit. -/
+/-- **C16 (Theorem 15, `N = 6`):** The flip-free class `E_pin` has the two chirotopes `χ₊, χ₋`; parts
+`(o), (a), (b), (b'), (c)` describe it. Part `(d)`: both conjectures fail for each class `E'` in its
+orbit (`120` classes by C15), and for every relabelling `π` and optional reflection taking `E_pin` to
+`E'` the transported data hold: signs, hull vertices `π{2,3,5}` and `π{0,1,4}` (0-based), equations,
+dimensions, coincident rotations exactly at the images of `{0,5}, {1,2}, {3,4}`, functional, `D'`,
+arrays `d(t)` for `t > 2`, and the array `d` of `(b)`, as `d'(π x, π y) = d(x, y)`, with one choice of
+`a*, b*, c*` for all `E'`, all `π` and both values of `refl`. -/
 theorem theorem13_pinwheel_class :
     let χP := chirotopeOf P_pin_plus
     let χM := chirotopeOf P_pin_minus
@@ -822,47 +852,59 @@ theorem theorem13_pinwheel_class :
     angleVec D'_pin ∈ (classAffineHull E_pin : Set (AngleVec 6)) ∩ SineSet 6 ∧
     IsRealizable (angleVec D'_pin) ∧
     angleVec D'_pin ∉ angleImage E_pin ∧
-    -- (d) Full transfer of (o), (a), (b), (b'), (c), and failure of both conjectures to all 120 orbit classes
-    (∀ E' ∈ symmOrbitClass E_pin,
+    -- (d) transfer to the 120 orbit classes, for every presentation, with one array `d` for all
+    (∃ astar bstar cstar : ℝ, 0 < astar ∧ 0 < bstar ∧ 0 < cstar ∧
+      (15807105787 / 5000000000 : ℝ) ≤ astar ∧ astar ≤ (1264568463 / 400000000 : ℝ) ∧
+      let d : Fin 6 → Fin 6 → ℝ := fun x y =>
+        if (x = 0 ∧ y = 5) ∨ (x = 5 ∧ y = 0) then astar
+        else if (x = 1 ∧ y = 2) ∨ (x = 2 ∧ y = 1) then bstar
+        else if (x = 3 ∧ y = 4) ∨ (x = 4 ∧ y = 3) then cstar
+        else dist2 (Delta_pin x) (Delta_pin y);
+      ∀ E' ∈ symmOrbitClass E_pin,
       ¬ ClassConj1 E' ∧ ¬ ClassConj2 E' ∧
-      ∃ (π : Equiv.Perm (Fin 6)) (refl : Bool),
+      ∀ (π : Equiv.Perm (Fin 6)) (refl : Bool),
+        E' = (if refl then reflectClass (relabelClass π E_pin) else relabelClass π E_pin) →
         let T : (Fin 6 → Pt2) → (Fin 6 → Pt2) :=
           fun Q => if refl then reflectConfig (relabelConfig π Q) else relabelConfig π Q
-        let P'P := T P_pin_plus
-        let P'M := T P_pin_minus
+        let P'P := T P_pin_plus; let P'M := T P_pin_minus
         let χ'P := chirotopeOf P'P
         let χ'M := chirotopeOf P'M
         let permInvΘ : AngleVec 6 → AngleVec 6 :=
           fun θ s => slotVal θ (π s.node) (π s.p1) (π s.p2)
         let permD : (Fin 6 → Fin 6 → ℝ) → (Fin 6 → Fin 6 → ℝ) :=
           fun d x y => d (π.symm x) (π.symm y)
-        E' = equivClassOf P'P ∧
-        IsConfig P'P ∧ IsConfig P'M ∧ P'M ∈ E' ∧
+        E' = equivClassOf P'P ∧ IsConfig P'P ∧ IsConfig P'M ∧ P'M ∈ E' ∧
         classChirotopes E' = {χ'P, χ'M} ∧ χ'P ≠ χ'M ∧
+        (∀ i j k : Fin 6, χ'P (π i) (π j) (π k) = (if refl then -(χP i j k) else χP i j k) ∧
+          χ'M (π i) (π j) (π k) = (if refl then -(χM i j k) else χM i j k)) ∧
         (∀ i j k : Fin 6, χ'P (π i) (π j) (π k) ≠ χ'M (π i) (π j) (π k) ↔ χP i j k ≠ χM i j k) ∧
-        ¬ HasOneEdgeFlip E' ∧ hullSize P'P = 3 ∧ hullSize P'M = 3 ∧
+        ¬ HasOneEdgeFlip E' ∧
+        hullSize P'P = 3 ∧ (∀ i : Fin 6, IsHullVertex P'P (π i) ↔ (i = 2 ∨ i = 3 ∨ i = 5)) ∧
+        hullSize P'M = 3 ∧ (∀ i : Fin 6, IsHullVertex P'M (π i) ↔ (i = 0 ∨ i = 1 ∨ i = 4)) ∧
         (classAffineHull E' : Set (AngleVec 6)) =
           { θ | eqMatrixPin.mulVec (permInvΘ θ) = eqRhsPin } ∧
         Module.finrank ℝ (classTransSpace E') = 26 ∧
         (let rotSet' : Set (AngleVec 6) :=
             { v | ∃ χ ∈ ({χ'P, χ'M} : Set _), ∃ a b : Fin 6, a < b ∧ v = edgeRotVec χ a b };
           rotSet'.ncard = 27 ∧
+          (∀ a b : Fin 6, a < b → (edgeRotVec χ'P (π a) (π b) = edgeRotVec χ'M (π a) (π b) ↔
+            (a = 0 ∧ b = 5) ∨ (a = 1 ∧ b = 2) ∨ (a = 3 ∧ b = 4))) ∧
           Module.finrank ℝ (Submodule.span ℝ rotSet') = 25 ∧
           (∀ v ∈ rotSet', ellPin (permInvΘ v) = 0)) ∧
         (∀ P : Fin 6 → Pt2, IsConfig P → chirotopeOf P = χ'P →
           ellPin (permInvΘ (angleVec P)) = -(3 * Real.pi)) ∧
         (∀ P : Fin 6 → Pt2, IsConfig P → chirotopeOf P = χ'M →
           ellPin (permInvΘ (angleVec P)) = Real.pi) ∧
-        (∃ d : Fin 6 → Fin 6 → ℝ, IsLengthArray d ∧
+        (IsLengthArray (permD d) ∧
           (∀ blk : Fin 4 → Fin 6,
             (blk = ![0, 1, 2, 5] ∨ blk = ![1, 2, 3, 4] ∨ blk = ![0, 3, 4, 5]) →
             ∃ Q : Fin 4 → Pt2, IsConfig Q ∧
               (∀ i j k : Fin 4, chirotopeOf Q i j k = χ'P (π (blk i)) (π (blk j)) (π (blk k))) ∧
-              (∀ i j : Fin 4, dist2 (Q i) (Q j) = d (π (blk i)) (π (blk j)))) ∧
-          angleVecOfLengths d ∈ (classAffineHull E' : Set (AngleVec 6)) ∩ SineSet 6 ∧
-          cayleyMenger4 d (π 1) (π 2) (π 3) (π 5) < 0 ∧
-          cayleyMenger4 d (π 0) (π 1) (π 2) (π 3) < 0 ∧
-          ¬ IsRealizable (angleVecOfLengths d)) ∧
+              (∀ i j : Fin 4, dist2 (Q i) (Q j) = permD d (π (blk i)) (π (blk j)))) ∧
+          angleVecOfLengths (permD d) ∈ (classAffineHull E' : Set (AngleVec 6)) ∩ SineSet 6 ∧
+          cayleyMenger4 (permD d) (π 1) (π 2) (π 3) (π 5) < 0 ∧
+          cayleyMenger4 (permD d) (π 0) (π 1) (π 2) (π 3) < 0 ∧
+          ¬ IsRealizable (angleVecOfLengths (permD d))) ∧
         (∀ t : ℝ, 2 < t →
           IsLengthArray (permD (d_pin t)) ∧
           angleVecOfLengths (permD (d_pin t)) ∈ (classAffineHull E' : Set (AngleVec 6)) ∩ SineSet 6 ∧
@@ -875,11 +917,13 @@ theorem theorem13_pinwheel_class :
         (∃ i j k, chirotopeOf (T D'_pin) i j k ≠ -(χ'P i j k)) ∧
         (∃ i j k, chirotopeOf (T D'_pin) i j k ≠ -(χ'M i j k)) ∧
         angleVec (T D'_pin) ∈ (classAffineHull E' : Set (AngleVec 6)) ∩ SineSet 6 ∧
-        IsRealizable (angleVec (T D'_pin)) ∧
-        angleVec (T D'_pin) ∉ angleImage E') := by
-  sorry
+        IsRealizable (angleVec (T D'_pin)) ∧ angleVec (T D'_pin) ∉ angleImage E') := by sorry
 
-/-- **C17 (Theorem 3, `N ≥ 3`):** Length-array characterization of `(T)` and `Σ`, `Λ(E) ∩ Σ`, and constant-chirotope blocks. -/
+/-- **C17 (Theorem 3, `N ≥ 3`):** A vector `θ ∈ (0, π)^M` satisfies `(T)` and lies in `Σ` iff
+`θ = θ(d)` for a length array `d`, unique up to positive scale; `θ(d)` is realizable iff `d` is
+planar up to scale; `Λ(E) ∩ Σ` is the set of `θ(d) ∈ Λ(E)`. If the chirotope is constant over `E` on
+a set of at least `4` labels, every length array `d` with `θ(d) ∈ Λ(E)` restricts there to the
+distances of a planar configuration with that chirotope. -/
 theorem theorem14_length_form {N : ℕ} (hN : 3 ≤ N) :
     (∀ θ : AngleVec N, InOpenCube θ →
       ((SatisfiesT θ ∧ θ ∈ SineSet N) ↔
@@ -913,14 +957,14 @@ theorem theorem14_length_form {N : ℕ} (hN : 3 ≤ N) :
       ∀ d : Fin N → Fin N → ℝ, IsLengthArray d →
       angleVecOfLengths d ∈ (classAffineHull E : Set (AngleVec N)) →
       ∃ Q : Fin k → Pt2, IsConfig Q ∧ chirotopeOf Q = χ_S ∧
-        ∀ a b : Fin k, dist2 (Q a) (Q b) = d (emb a) (emb b)) := by
-  sorry
+        ∀ a b : Fin k, dist2 (Q a) (Q b) = d (emb a) (emb b)) := by sorry
 
-/-- **C18 (Corollary 16):** Unified summary across `N = 3`, `4 ≤ N ≤ 6`, and general `N ≥ 3`. -/
+/-- **C18 (Corollary 16):** Summary for `N = 3`, `N = 4, 5`, all `N ≥ 4`, all `N ≥ 6`, `N = 6`, and the
+length-array forms of both conjectures for all `N ≥ 3`; clauses (a)-(f) give each range. -/
 theorem corollary11_summary :
     -- (a) N = 3
     (∀ E ∈ EquivClasses 3, ClassConj1 E ∧ ClassConj2 E) ∧
-    -- (b) N = 4, 5: equivalence with hull >= 4 and universal one-edge-flip pairs
+    -- (b) N = 4, 5: single-chirotope iff every member has hull size >= 4; otherwise E has a flip pair
     (∀ E ∈ EquivClasses 4,
       (ClassConj1 E ↔ ClassConj2 E) ∧ (ClassConj2 E ↔ IsSingleChirotope E) ∧
       (IsSingleChirotope E ↔ ∀ P ∈ E, 4 ≤ hullSize P) ∧
@@ -950,7 +994,6 @@ theorem corollary11_summary :
       (ClassConj2 E ↔ ∀ d : Fin N → Fin N → ℝ, IsLengthArray d →
         angleVecOfLengths d ∈ (classAffineHull E : Set (AngleVec N)) →
         ∃ (lam : ℝ) (Q : Fin N → Pt2), 0 < lam ∧ Q ∈ E ∧
-          ∀ x y : Fin N, x ≠ y → dist2 (Q x) (Q y) = lam * d x y)) := by
-  sorry
+          ∀ x y : Fin N, x ≠ y → dist2 (Q x) (Q y) = lam * d x y)) := by sorry
 
 end PlanarAngleClass

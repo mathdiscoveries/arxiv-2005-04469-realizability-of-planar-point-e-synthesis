@@ -25,8 +25,8 @@ of Theorem 15 (`C16`) for the flip-free class `E_pin` and its `120`-class `S₆ 
 - Verified rational interval arithmetic (`QIv`) + Mathlib's `intermediate_value_Icc'` certifying the
   non-realizable length array on `Δ` with exact factored quadratic Cayley–Menger determinants
   `CM_{1235} < 0` and `CM_{0123} < 0`.
-- Explicit polynomial family `d_pin t` (`t > 2`) with elementary midpoint/parallelogram refutation
-  in every Euclidean dimension `ℝ^k`.
+- Explicit family `d_pin t` (`t > 2`), whose squared lengths are polynomials in `t`, with elementary
+  midpoint/parallelogram refutation in every Euclidean dimension `ℝ^k`.
 - Realizable outsider `D'_pin` and transfer across `symmOrbitClass E_pin`.
 -/
 
@@ -1727,7 +1727,8 @@ theorem QVal.max_toReal (a b : QVal) : (a.max b).toReal = Max.max a.toReal b.toR
       linarith
     exact (max_eq_left hgt).symm
 
-/-- Exact rational interval `[lo, hi]` with `lo ≤ hi` (verified in `QVal`, cast to `ℝ`). -/
+/-- Rational endpoints of an interval `[lo, hi]`. The order `lo ≤ hi` is not required: `QIv.Mem` asks
+for both bounds after the cast to `ℝ`, so an interval with a member has `lo ≤ hi`. -/
 structure QIv where
   lo : QVal
   hi : QVal
@@ -1851,8 +1852,10 @@ theorem QIv.sqrt_mem {I W : QIv} {x : ℝ} (hx : I.Mem x)
 
 /-! #### Exact Real & Rational-Interval Block Step Functions -/
 
-/-- Exact real block step: place `x0` at `(0, 0)`, `x1` at `(x, 0)`, and `y0, y1` at distances
-`√dp0, √dq0` and `√dp1, √dq1` on sides `s0, s1 ∈ {+1, -1}`; return `p_y0, p_y1`, and `dist2 p_y0 p_y1`. -/
+/-- First coordinate of `blockPt`. For `x > 0`, `dp2, dq2 ≥ 0`, `blockH2 dp2 dq2 x ≥ 0` and `s = ±1`,
+the point `blockPt dp2 dq2 s x` has distance `√dp2` from `(0, 0)` and `√dq2` from `(x, 0)`
+(`blockPt_dists`), on the side given by `s` when `blockH2 dp2 dq2 x > 0`. `blockStep` is the distance
+between two such points. -/
 noncomputable def blockU (dp2 dq2 x : ℝ) : ℝ := (dp2 - dq2 + x ^ 2) / (2 * x)
 noncomputable def blockH2 (dp2 dq2 x : ℝ) : ℝ := dp2 - blockU dp2 dq2 x ^ 2
 noncomputable def blockPt (dp2 dq2 s x : ℝ) : Pt2 :=
@@ -2861,7 +2864,7 @@ theorem E_pin_part_b :
     · exact ⟨Q_BC, hBC_ok⟩
     · exact ⟨Q_CA, hCA_ok⟩
 
-/-! ### 6. Part (b'): Explicit Polynomial Family `d_pin t` (`t > 2`) -/
+/-! ### 6. Part (b'): Explicit Family `d_pin t` with Polynomial Squared Lengths (`t > 2`) -/
 
 /-- Helper: `distEuclid` satisfies the triangle inequality via Lagrange's Cauchy–Schwarz identity. -/
 theorem distEuclid_triangle {k : ℕ} (x y z : Fin k → ℝ) :
@@ -2983,7 +2986,8 @@ theorem E_pin_part_b_prime :
     rcases ha with rfl | rfl <;> rcases hb with rfl | rfl <;> rcases hc with rfl | rfl <;>
       (unfold chirotopeOf; rw [signR_eq_neg_one_iff]; unfold orientDet U_pin;
        simp only [fin6_0, fin6_1, fin6_2, fin6_3, fin6_4, fin6_5]; linarith)
-  -- Helper: given a 4-point config Q with chirotope ±χP on block blk, derive the 4 block (S) equations
+  -- Recover one (S) equation from the equation with all three signs negated. The case sgn = -1 of
+  -- hblkS_sgn below uses this step.
   have hS_neg : ∀ (s1 s2 s3 : ℤ) (a b c : ℝ),
       ((-s1 : ℤ) : ℝ) * a + ((-s2 : ℤ) : ℝ) * b + ((-s3 : ℤ) : ℝ) * c = sRhs (-s1) (-s2) (-s3) →
       (s1 : ℝ) * a + (s2 : ℝ) * b + (s3 : ℝ) * c = sRhs s1 s2 s3 := by
@@ -3508,10 +3512,22 @@ private theorem hullSize_relabel_pin (π : Equiv.Perm (Fin 6)) {P : Fin 6 → Pt
     · simpa [relabelConfig_chirotope] using h1
     · simpa [relabelConfig_chirotope] using h2
 
-private theorem hullSize_reflect_pin {P : Fin 6 → Pt2} (hP : IsConfig P) :
-    hullSize (reflectConfig P) = hullSize P := by
-  unfold hullSize; congr 1; ext i
-  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+private theorem isHullVertex_relabel_pin (π : Equiv.Perm (Fin 6)) (P : Fin 6 → Pt2) (i : Fin 6) :
+    IsHullVertex (relabelConfig π P) (π i) ↔ IsHullVertex P i := by
+  have himg : relabelConfig π P '' { j : Fin 6 | j ≠ π i } = P '' { j : Fin 6 | j ≠ i } := by
+    ext q; constructor
+    · rintro ⟨j, hj, rfl⟩
+      have hj' : j ≠ π i := hj
+      exact ⟨π.symm j, fun h => hj' (by rw [← h, Equiv.apply_symm_apply]), rfl⟩
+    · rintro ⟨j, hj, rfl⟩
+      have hj' : j ≠ i := hj
+      exact ⟨π j, fun h => hj' (π.injective h), by simp only [relabelConfig, Equiv.symm_apply_apply]⟩
+  unfold IsHullVertex
+  rw [himg]
+  simp only [relabelConfig, Equiv.symm_apply_apply]
+
+private theorem isHullVertex_reflect_pin {P : Fin 6 → Pt2} (hP : IsConfig P) (i : Fin 6) :
+    IsHullVertex (reflectConfig P) i ↔ IsHullVertex P i := by
   rw [← not_iff_not, not_isHullVertex_iff (reflectConfig_isConfig hP) i, not_isHullVertex_iff hP i]
   constructor
   · rintro ⟨a, b, d, ha, hb, hd, hab, had, hbd, h1, h2⟩
@@ -3521,6 +3537,12 @@ private theorem hullSize_reflect_pin {P : Fin 6 → Pt2} (hP : IsConfig P) :
     refine ⟨a, b, d, ha, hb, hd, hab, had, hbd, ?_, ?_⟩
     · simp only [reflectConfig_chirotope hP]; rw [h1]
     · simp only [reflectConfig_chirotope hP]; rw [h2]
+
+private theorem hullSize_reflect_pin {P : Fin 6 → Pt2} (hP : IsConfig P) :
+    hullSize (reflectConfig P) = hullSize P := by
+  unfold hullSize; congr 1; ext i
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+  exact isHullVertex_reflect_pin hP i
 
 private theorem edgeRotVec_symm_pin (χ : Fin 6 → Fin 6 → Fin 6 → ℤ) (a b : Fin 6) :
     edgeRotVec χ a b = edgeRotVec χ b a := by
@@ -3602,8 +3624,13 @@ private theorem edgeRotVec_relabel_pin (π : Equiv.Perm (Fin 6))
   simp only [ha, hn1, hn2, hp1a, hp1b, hp2a, hp2b, Equiv.symm_apply_apply]
 
 set_option maxHeartbeats 1200000 in
-/-- **C16 (Theorem 15, the flip-free two-chirotope class `E_pin` at `N = 6`):**
-Complete characterization of `E_pin` and its `120`-class orbit `(o), (a), (b), (b'), (c), (d)`. -/
+/-- **C16 (Theorem 15, `N = 6`):** The flip-free class `E_pin` has the two chirotopes `χ₊, χ₋`; parts
+`(o), (a), (b), (b'), (c)` describe it. Part `(d)`: both conjectures fail for each class `E'` in its
+orbit (`120` classes by C15), and for every relabelling `π` and optional reflection taking `E_pin` to
+`E'` the transported data hold: signs, hull vertices `π{2,3,5}` and `π{0,1,4}` (0-based), equations,
+dimensions, coincident rotations exactly at the images of `{0,5}, {1,2}, {3,4}`, functional, `D'`,
+arrays `d(t)` for `t > 2`, and the array `d` of `(b)`, as `d'(π x, π y) = d(x, y)`, with one choice of
+`a*, b*, c*` for all `E'`, all `π` and both values of `refl`. -/
 theorem theorem13_pinwheel_class :
     let χP := chirotopeOf P_pin_plus
     let χM := chirotopeOf P_pin_minus
@@ -3676,47 +3703,59 @@ theorem theorem13_pinwheel_class :
     angleVec D'_pin ∈ (classAffineHull E_pin : Set (AngleVec 6)) ∩ SineSet 6 ∧
     IsRealizable (angleVec D'_pin) ∧
     angleVec D'_pin ∉ angleImage E_pin ∧
-    -- (d) Full transfer of (o), (a), (b), (b'), (c), and failure of both conjectures to all 120 orbit classes
-    (∀ E' ∈ symmOrbitClass E_pin,
+    -- (d) transfer to the 120 orbit classes, for every presentation, with one array `d` for all
+    (∃ astar bstar cstar : ℝ, 0 < astar ∧ 0 < bstar ∧ 0 < cstar ∧
+      (15807105787 / 5000000000 : ℝ) ≤ astar ∧ astar ≤ (1264568463 / 400000000 : ℝ) ∧
+      let d : Fin 6 → Fin 6 → ℝ := fun x y =>
+        if (x = 0 ∧ y = 5) ∨ (x = 5 ∧ y = 0) then astar
+        else if (x = 1 ∧ y = 2) ∨ (x = 2 ∧ y = 1) then bstar
+        else if (x = 3 ∧ y = 4) ∨ (x = 4 ∧ y = 3) then cstar
+        else dist2 (Delta_pin x) (Delta_pin y);
+      ∀ E' ∈ symmOrbitClass E_pin,
       ¬ ClassConj1 E' ∧ ¬ ClassConj2 E' ∧
-      ∃ (π : Equiv.Perm (Fin 6)) (refl : Bool),
+      ∀ (π : Equiv.Perm (Fin 6)) (refl : Bool),
+        E' = (if refl then reflectClass (relabelClass π E_pin) else relabelClass π E_pin) →
         let T : (Fin 6 → Pt2) → (Fin 6 → Pt2) :=
           fun Q => if refl then reflectConfig (relabelConfig π Q) else relabelConfig π Q
-        let P'P := T P_pin_plus
-        let P'M := T P_pin_minus
+        let P'P := T P_pin_plus; let P'M := T P_pin_minus
         let χ'P := chirotopeOf P'P
         let χ'M := chirotopeOf P'M
         let permInvΘ : AngleVec 6 → AngleVec 6 :=
           fun θ s => slotVal θ (π s.node) (π s.p1) (π s.p2)
         let permD : (Fin 6 → Fin 6 → ℝ) → (Fin 6 → Fin 6 → ℝ) :=
           fun d x y => d (π.symm x) (π.symm y)
-        E' = equivClassOf P'P ∧
-        IsConfig P'P ∧ IsConfig P'M ∧ P'M ∈ E' ∧
+        E' = equivClassOf P'P ∧ IsConfig P'P ∧ IsConfig P'M ∧ P'M ∈ E' ∧
         classChirotopes E' = {χ'P, χ'M} ∧ χ'P ≠ χ'M ∧
+        (∀ i j k : Fin 6, χ'P (π i) (π j) (π k) = (if refl then -(χP i j k) else χP i j k) ∧
+          χ'M (π i) (π j) (π k) = (if refl then -(χM i j k) else χM i j k)) ∧
         (∀ i j k : Fin 6, χ'P (π i) (π j) (π k) ≠ χ'M (π i) (π j) (π k) ↔ χP i j k ≠ χM i j k) ∧
-        ¬ HasOneEdgeFlip E' ∧ hullSize P'P = 3 ∧ hullSize P'M = 3 ∧
+        ¬ HasOneEdgeFlip E' ∧
+        hullSize P'P = 3 ∧ (∀ i : Fin 6, IsHullVertex P'P (π i) ↔ (i = 2 ∨ i = 3 ∨ i = 5)) ∧
+        hullSize P'M = 3 ∧ (∀ i : Fin 6, IsHullVertex P'M (π i) ↔ (i = 0 ∨ i = 1 ∨ i = 4)) ∧
         (classAffineHull E' : Set (AngleVec 6)) =
           { θ | eqMatrixPin.mulVec (permInvΘ θ) = eqRhsPin } ∧
         Module.finrank ℝ (classTransSpace E') = 26 ∧
         (let rotSet' : Set (AngleVec 6) :=
             { v | ∃ χ ∈ ({χ'P, χ'M} : Set _), ∃ a b : Fin 6, a < b ∧ v = edgeRotVec χ a b };
           rotSet'.ncard = 27 ∧
+          (∀ a b : Fin 6, a < b → (edgeRotVec χ'P (π a) (π b) = edgeRotVec χ'M (π a) (π b) ↔
+            (a = 0 ∧ b = 5) ∨ (a = 1 ∧ b = 2) ∨ (a = 3 ∧ b = 4))) ∧
           Module.finrank ℝ (Submodule.span ℝ rotSet') = 25 ∧
           (∀ v ∈ rotSet', ellPin (permInvΘ v) = 0)) ∧
         (∀ P : Fin 6 → Pt2, IsConfig P → chirotopeOf P = χ'P →
           ellPin (permInvΘ (angleVec P)) = -(3 * Real.pi)) ∧
         (∀ P : Fin 6 → Pt2, IsConfig P → chirotopeOf P = χ'M →
           ellPin (permInvΘ (angleVec P)) = Real.pi) ∧
-        (∃ d : Fin 6 → Fin 6 → ℝ, IsLengthArray d ∧
+        (IsLengthArray (permD d) ∧
           (∀ blk : Fin 4 → Fin 6,
             (blk = ![0, 1, 2, 5] ∨ blk = ![1, 2, 3, 4] ∨ blk = ![0, 3, 4, 5]) →
             ∃ Q : Fin 4 → Pt2, IsConfig Q ∧
               (∀ i j k : Fin 4, chirotopeOf Q i j k = χ'P (π (blk i)) (π (blk j)) (π (blk k))) ∧
-              (∀ i j : Fin 4, dist2 (Q i) (Q j) = d (π (blk i)) (π (blk j)))) ∧
-          angleVecOfLengths d ∈ (classAffineHull E' : Set (AngleVec 6)) ∩ SineSet 6 ∧
-          cayleyMenger4 d (π 1) (π 2) (π 3) (π 5) < 0 ∧
-          cayleyMenger4 d (π 0) (π 1) (π 2) (π 3) < 0 ∧
-          ¬ IsRealizable (angleVecOfLengths d)) ∧
+              (∀ i j : Fin 4, dist2 (Q i) (Q j) = permD d (π (blk i)) (π (blk j)))) ∧
+          angleVecOfLengths (permD d) ∈ (classAffineHull E' : Set (AngleVec 6)) ∩ SineSet 6 ∧
+          cayleyMenger4 (permD d) (π 1) (π 2) (π 3) (π 5) < 0 ∧
+          cayleyMenger4 (permD d) (π 0) (π 1) (π 2) (π 3) < 0 ∧
+          ¬ IsRealizable (angleVecOfLengths (permD d))) ∧
         (∀ t : ℝ, 2 < t →
           IsLengthArray (permD (d_pin t)) ∧
           angleVecOfLengths (permD (d_pin t)) ∈ (classAffineHull E' : Set (AngleVec 6)) ∩ SineSet 6 ∧
@@ -3729,8 +3768,7 @@ theorem theorem13_pinwheel_class :
         (∃ i j k, chirotopeOf (T D'_pin) i j k ≠ -(χ'P i j k)) ∧
         (∃ i j k, chirotopeOf (T D'_pin) i j k ≠ -(χ'M i j k)) ∧
         angleVec (T D'_pin) ∈ (classAffineHull E' : Set (AngleVec 6)) ∩ SineSet 6 ∧
-        IsRealizable (angleVec (T D'_pin)) ∧
-        angleVec (T D'_pin) ∉ angleImage E') := by
+        IsRealizable (angleVec (T D'_pin)) ∧ angleVec (T D'_pin) ∉ angleImage E') := by
   have ha := E_pin_part_a
   have hb := E_pin_part_b
   have hbp := E_pin_part_b_prime
@@ -3763,47 +3801,59 @@ theorem theorem13_pinwheel_class :
         (i ∈ ({3, 4} : Finset (Fin 6)) ∧ j ∈ ({0, 5} : Finset (Fin 6)) ∧ k ∈ ({1, 2} : Finset (Fin 6))) ∨
         (i ∈ ({3, 4} : Finset (Fin 6)) ∧ j ∈ ({1, 2} : Finset (Fin 6)) ∧ k ∈ ({0, 5} : Finset (Fin 6)))) := by
     rw [chirotopeOf_P_pin_plus, chirotopeOf_P_pin_minus]; decide
-  have hpart_d : ∀ E' ∈ symmOrbitClass E_pin,
+  have hpart_d : ∃ astar bstar cstar : ℝ, 0 < astar ∧ 0 < bstar ∧ 0 < cstar ∧
+      (15807105787 / 5000000000 : ℝ) ≤ astar ∧ astar ≤ (1264568463 / 400000000 : ℝ) ∧
+      let d : Fin 6 → Fin 6 → ℝ := fun x y =>
+        if (x = 0 ∧ y = 5) ∨ (x = 5 ∧ y = 0) then astar
+        else if (x = 1 ∧ y = 2) ∨ (x = 2 ∧ y = 1) then bstar
+        else if (x = 3 ∧ y = 4) ∨ (x = 4 ∧ y = 3) then cstar
+        else dist2 (Delta_pin x) (Delta_pin y);
+      ∀ E' ∈ symmOrbitClass E_pin,
       ¬ ClassConj1 E' ∧ ¬ ClassConj2 E' ∧
-      ∃ (π : Equiv.Perm (Fin 6)) (refl : Bool),
+      ∀ (π : Equiv.Perm (Fin 6)) (refl : Bool),
+        E' = (if refl then reflectClass (relabelClass π E_pin) else relabelClass π E_pin) →
         let T : (Fin 6 → Pt2) → (Fin 6 → Pt2) :=
           fun Q => if refl then reflectConfig (relabelConfig π Q) else relabelConfig π Q
-        let P'P := T P_pin_plus
-        let P'M := T P_pin_minus
+        let P'P := T P_pin_plus; let P'M := T P_pin_minus
         let χ'P := chirotopeOf P'P
         let χ'M := chirotopeOf P'M
         let permInvΘ : AngleVec 6 → AngleVec 6 :=
           fun θ s => slotVal θ (π s.node) (π s.p1) (π s.p2)
         let permD : (Fin 6 → Fin 6 → ℝ) → (Fin 6 → Fin 6 → ℝ) :=
           fun d x y => d (π.symm x) (π.symm y)
-        E' = equivClassOf P'P ∧
-        IsConfig P'P ∧ IsConfig P'M ∧ P'M ∈ E' ∧
+        E' = equivClassOf P'P ∧ IsConfig P'P ∧ IsConfig P'M ∧ P'M ∈ E' ∧
         classChirotopes E' = {χ'P, χ'M} ∧ χ'P ≠ χ'M ∧
+        (∀ i j k : Fin 6, χ'P (π i) (π j) (π k) = (if refl then -(chirotopeOf P_pin_plus i j k) else chirotopeOf P_pin_plus i j k) ∧
+          χ'M (π i) (π j) (π k) = (if refl then -(chirotopeOf P_pin_minus i j k) else chirotopeOf P_pin_minus i j k)) ∧
         (∀ i j k : Fin 6, χ'P (π i) (π j) (π k) ≠ χ'M (π i) (π j) (π k) ↔
           chirotopeOf P_pin_plus i j k ≠ chirotopeOf P_pin_minus i j k) ∧
-        ¬ HasOneEdgeFlip E' ∧ hullSize P'P = 3 ∧ hullSize P'M = 3 ∧
+        ¬ HasOneEdgeFlip E' ∧
+        hullSize P'P = 3 ∧ (∀ i : Fin 6, IsHullVertex P'P (π i) ↔ (i = 2 ∨ i = 3 ∨ i = 5)) ∧
+        hullSize P'M = 3 ∧ (∀ i : Fin 6, IsHullVertex P'M (π i) ↔ (i = 0 ∨ i = 1 ∨ i = 4)) ∧
         (classAffineHull E' : Set (AngleVec 6)) =
           { θ | eqMatrixPin.mulVec (permInvΘ θ) = eqRhsPin } ∧
         Module.finrank ℝ (classTransSpace E') = 26 ∧
         (let rotSet' : Set (AngleVec 6) :=
             { v | ∃ χ ∈ ({χ'P, χ'M} : Set _), ∃ a b : Fin 6, a < b ∧ v = edgeRotVec χ a b };
           rotSet'.ncard = 27 ∧
+          (∀ a b : Fin 6, a < b → (edgeRotVec χ'P (π a) (π b) = edgeRotVec χ'M (π a) (π b) ↔
+            (a = 0 ∧ b = 5) ∨ (a = 1 ∧ b = 2) ∨ (a = 3 ∧ b = 4))) ∧
           Module.finrank ℝ (Submodule.span ℝ rotSet') = 25 ∧
           (∀ v ∈ rotSet', ellPin (permInvΘ v) = 0)) ∧
         (∀ P : Fin 6 → Pt2, IsConfig P → chirotopeOf P = χ'P →
           ellPin (permInvΘ (angleVec P)) = -(3 * Real.pi)) ∧
         (∀ P : Fin 6 → Pt2, IsConfig P → chirotopeOf P = χ'M →
           ellPin (permInvΘ (angleVec P)) = Real.pi) ∧
-        (∃ d : Fin 6 → Fin 6 → ℝ, IsLengthArray d ∧
+        (IsLengthArray (permD d) ∧
           (∀ blk : Fin 4 → Fin 6,
             (blk = ![0, 1, 2, 5] ∨ blk = ![1, 2, 3, 4] ∨ blk = ![0, 3, 4, 5]) →
             ∃ Q : Fin 4 → Pt2, IsConfig Q ∧
               (∀ i j k : Fin 4, chirotopeOf Q i j k = χ'P (π (blk i)) (π (blk j)) (π (blk k))) ∧
-              (∀ i j : Fin 4, dist2 (Q i) (Q j) = d (π (blk i)) (π (blk j)))) ∧
-          angleVecOfLengths d ∈ (classAffineHull E' : Set (AngleVec 6)) ∩ SineSet 6 ∧
-          cayleyMenger4 d (π 1) (π 2) (π 3) (π 5) < 0 ∧
-          cayleyMenger4 d (π 0) (π 1) (π 2) (π 3) < 0 ∧
-          ¬ IsRealizable (angleVecOfLengths d)) ∧
+              (∀ i j : Fin 4, dist2 (Q i) (Q j) = permD d (π (blk i)) (π (blk j)))) ∧
+          angleVecOfLengths (permD d) ∈ (classAffineHull E' : Set (AngleVec 6)) ∩ SineSet 6 ∧
+          cayleyMenger4 (permD d) (π 1) (π 2) (π 3) (π 5) < 0 ∧
+          cayleyMenger4 (permD d) (π 0) (π 1) (π 2) (π 3) < 0 ∧
+          ¬ IsRealizable (angleVecOfLengths (permD d))) ∧
         (∀ t : ℝ, 2 < t →
           IsLengthArray (permD (d_pin t)) ∧
           angleVecOfLengths (permD (d_pin t)) ∈ (classAffineHull E' : Set (AngleVec 6)) ∩ SineSet 6 ∧
@@ -3816,9 +3866,22 @@ theorem theorem13_pinwheel_class :
         (∃ i j k, chirotopeOf (T D'_pin) i j k ≠ -(χ'P i j k)) ∧
         (∃ i j k, chirotopeOf (T D'_pin) i j k ≠ -(χ'M i j k)) ∧
         angleVec (T D'_pin) ∈ (classAffineHull E' : Set (AngleVec 6)) ∩ SineSet 6 ∧
-        IsRealizable (angleVec (T D'_pin)) ∧
-        angleVec (T D'_pin) ∉ angleImage E' := by
-    rintro E' ⟨π, refl, rfl⟩
+        IsRealizable (angleVec (T D'_pin)) ∧ angleVec (T D'_pin) ∉ angleImage E' := by
+    rcases hb with ⟨astar, bstar, cstar, hapos, hbpos, hcpos, halo, hahi, hb_d⟩
+    refine ⟨astar, bstar, cstar, hapos, hbpos, hcpos, halo, hahi, ?_⟩
+    intro d₀ E' hE'
+    have hC12 : ¬ ClassConj1 E' ∧ ¬ ClassConj2 E' := by
+      rcases hE' with ⟨π, refl, rfl⟩
+      have hEcfg : ∀ P ∈ relabelClass π E_pin, IsConfig P := by
+        rintro _ ⟨Q, hQ, rfl⟩; exact relabelConfig_isConfig π hQ.1
+      cases refl
+      · simp only [Bool.false_eq_true, ↓reduceIte]
+        rw [relabelClass_conj1_iff, relabelClass_conj2_iff]; exact ⟨hnotC1, hnotC2⟩
+      · simp only [↓reduceIte]
+        rw [reflectClass_conj1_iff hEcfg, reflectClass_conj2_iff hEcfg,
+            relabelClass_conj1_iff, relabelClass_conj2_iff]; exact ⟨hnotC1, hnotC2⟩
+    refine ⟨hC12.1, hC12.2, ?_⟩
+    rintro π refl rfl
     let E0 := if refl then reflectClass (relabelClass π E_pin) else relabelClass π E_pin
     let T : (Fin 6 → Pt2) → (Fin 6 → Pt2) :=
       fun Q => if refl then reflectConfig (relabelConfig π Q) else relabelConfig π Q
@@ -3829,14 +3892,6 @@ theorem theorem13_pinwheel_class :
     have hpermInv : ∀ θ, permInvΘ θ = permAngleVec π.symm θ := fun _ => rfl
     have hEcfg : ∀ P ∈ relabelClass π E_pin, IsConfig P := by
       rintro _ ⟨Q, hQ, rfl⟩; exact relabelConfig_isConfig π hQ.1
-    have hC12 : ¬ ClassConj1 E0 ∧ ¬ ClassConj2 E0 := by
-      dsimp only [E0]; cases refl
-      · simp only [Bool.false_eq_true, ↓reduceIte]
-        rw [relabelClass_conj1_iff, relabelClass_conj2_iff]; exact ⟨hnotC1, hnotC2⟩
-      · simp only [↓reduceIte]
-        rw [reflectClass_conj1_iff hEcfg, reflectClass_conj2_iff hEcfg,
-            relabelClass_conj1_iff, relabelClass_conj2_iff]; exact ⟨hnotC1, hnotC2⟩
-    refine ⟨hC12.1, hC12.2, π, refl, ?_⟩
     have hT_cfg : ∀ {Q : Fin 6 → Pt2}, IsConfig Q → IsConfig (T Q) := by
       intro Q hQ; dsimp only [T]; cases refl
       · exact relabelConfig_isConfig π hQ
@@ -3865,6 +3920,16 @@ theorem theorem13_pinwheel_class :
       · exact hullSize_relabel_pin π hQ
       · simp only [↓reduceIte]
         rw [hullSize_reflect_pin (relabelConfig_isConfig π hQ), hullSize_relabel_pin π hQ]
+    have hT_hullVertex : ∀ {Q : Fin 6 → Pt2}, IsConfig Q → ∀ i : Fin 6,
+        IsHullVertex (T Q) (π i) ↔ IsHullVertex Q i := by
+      intro Q hQ i; dsimp only [T]; cases refl
+      · exact isHullVertex_relabel_pin π Q i
+      · exact (isHullVertex_reflect_pin (relabelConfig_isConfig π hQ) (π i)).trans
+          (isHullVertex_relabel_pin π Q i)
+    have hT_sign : ∀ {Q : Fin 6 → Pt2}, IsConfig Q → ∀ i j k : Fin 6,
+        chirotopeOf (T Q) (π i) (π j) (π k) =
+          if refl then -(chirotopeOf Q i j k) else chirotopeOf Q i j k := by
+      intro Q hQ i j k; rw [hT_chi hQ]; simp only [Equiv.symm_apply_apply]
     have hE0_eq : E0 = equivClassOf (T P_pin_plus) := by
       dsimp only [E0, T, E_pin]; cases refl
       · exact relabelClass_eq_equivClassOf π isConfig_P_pin_plus
@@ -3934,6 +3999,10 @@ theorem theorem13_pinwheel_class :
           { v | ∃ χ ∈ ({chirotopeOf (T P_pin_plus), chirotopeOf (T P_pin_minus)} : Set _),
                 ∃ a b : Fin 6, a < b ∧ v = edgeRotVec χ a b }
         rotSet'.ncard = 27 ∧
+        (∀ a b : Fin 6, a < b →
+          (edgeRotVec (chirotopeOf (T P_pin_plus)) (π a) (π b) =
+              edgeRotVec (chirotopeOf (T P_pin_minus)) (π a) (π b) ↔
+            (a = 0 ∧ b = 5) ∨ (a = 1 ∧ b = 2) ∨ (a = 3 ∧ b = 4))) ∧
         Module.finrank ℝ (Submodule.span ℝ rotSet') = 25 ∧
         (∀ v ∈ rotSet', ellPin (permInvΘ v) = 0) := by
       let rotSet : Set (AngleVec 6) :=
@@ -3998,8 +4067,11 @@ theorem theorem13_pinwheel_class :
             · exact ⟨_, Or.inr rfl, π b, π a, hgt, by rw [edgeRotVec_symm_pin, hL_rot isConfig_P_pin_minus]⟩
       dsimp only
       rw [hrot_eq]
-      refine ⟨?_, ?_, ?_⟩
+      refine ⟨?_, ?_, ?_, ?_⟩
       · rw [Set.ncard_image_of_injective rotSet L.injective]; exact ha.2.2.2.1
+      · intro a b hab
+        rw [hL_rot isConfig_P_pin_plus, hL_rot isConfig_P_pin_minus, L.injective.eq_iff]
+        exact ha.2.2.2.2.1 a b hab
       · change Module.finrank ℝ (Submodule.span ℝ (L.toLinearMap '' rotSet)) = 25
         rw [← Submodule.map_span L.toLinearMap rotSet, LinearEquiv.finrank_map_eq]
         exact ha.2.2.2.2.2.1
@@ -4096,23 +4168,18 @@ theorem theorem13_pinwheel_class :
       apply hnr
       refine ⟨relabelConfig π.symm Q, relabelConfig_isConfig π.symm hQ, ?_⟩
       rw [relabelConfig_angleVec, hQa, permAngleVec_symm_eq, LinearEquiv.symm_apply_apply]
-    have hpart_b' : ∃ d : Fin 6 → Fin 6 → ℝ, IsLengthArray d ∧
+    have hpart_b' : IsLengthArray (permD d₀) ∧
         (∀ blk : Fin 4 → Fin 6,
           (blk = ![0, 1, 2, 5] ∨ blk = ![1, 2, 3, 4] ∨ blk = ![0, 3, 4, 5]) →
           ∃ Q : Fin 4 → Pt2, IsConfig Q ∧
             (∀ i j k : Fin 4, chirotopeOf Q i j k = chirotopeOf (T P_pin_plus) (π (blk i)) (π (blk j)) (π (blk k))) ∧
-            (∀ i j : Fin 4, dist2 (Q i) (Q j) = d (π (blk i)) (π (blk j)))) ∧
-        angleVecOfLengths d ∈ (classAffineHull E0 : Set (AngleVec 6)) ∩ SineSet 6 ∧
-        cayleyMenger4 d (π 1) (π 2) (π 3) (π 5) < 0 ∧
-        cayleyMenger4 d (π 0) (π 1) (π 2) (π 3) < 0 ∧
-        ¬ IsRealizable (angleVecOfLengths d) := by
-      rcases hb with ⟨astar, bstar, cstar, _, _, _, _, _, hd, hblks, hmem, hcm1, hcm2, hnr⟩
-      let d₀ : Fin 6 → Fin 6 → ℝ := fun x y =>
-        if (x = 0 ∧ y = 5) ∨ (x = 5 ∧ y = 0) then astar
-        else if (x = 1 ∧ y = 2) ∨ (x = 2 ∧ y = 1) then bstar
-        else if (x = 3 ∧ y = 4) ∨ (x = 4 ∧ y = 3) then cstar
-        else dist2 (Delta_pin x) (Delta_pin y)
-      refine ⟨permD d₀, hpermD_len hd, fun blk hblk => ?_, ?_, ?_, ?_, ?_⟩
+            (∀ i j : Fin 4, dist2 (Q i) (Q j) = permD d₀ (π (blk i)) (π (blk j)))) ∧
+        angleVecOfLengths (permD d₀) ∈ (classAffineHull E0 : Set (AngleVec 6)) ∩ SineSet 6 ∧
+        cayleyMenger4 (permD d₀) (π 1) (π 2) (π 3) (π 5) < 0 ∧
+        cayleyMenger4 (permD d₀) (π 0) (π 1) (π 2) (π 3) < 0 ∧
+        ¬ IsRealizable (angleVecOfLengths (permD d₀)) := by
+      rcases hb_d with ⟨hd, hblks, hmem, hcm1, hcm2, hnr⟩
+      refine ⟨hpermD_len hd, fun blk hblk => ?_, ?_, ?_, ?_, ?_⟩
       · rcases hblks blk hblk with ⟨Q, hQ, hQch, hQd⟩
         let Q' : Fin 4 → Pt2 := if refl then reflectConfig Q else Q
         refine ⟨Q', ?_, fun i j k => ?_, fun i j => ?_⟩
@@ -4186,9 +4253,13 @@ theorem theorem13_pinwheel_class :
       exact hc.2.2.2.2.2.2.2 (hEq ▸ hφ)
     exact ⟨hE0_eq, hT_cfg isConfig_P_pin_plus, hT_cfg isConfig_P_pin_minus,
       (hT_mem_iff _).mpr ⟨P_pin_minus, P_pin_minus_mem_E_pin, rfl⟩,
-      hclassChi, hchi_ne', hdiff_iff', hnoflip',
+      hclassChi, hchi_ne',
+      fun i j k => ⟨hT_sign isConfig_P_pin_plus i j k, hT_sign isConfig_P_pin_minus i j k⟩,
+      hdiff_iff', hnoflip',
       by rw [hT_hull isConfig_P_pin_plus]; exact P_pin_plus_hullVertices.2,
+      fun i => (hT_hullVertex isConfig_P_pin_plus i).trans (P_pin_plus_hullVertices.1 i),
       by rw [hT_hull isConfig_P_pin_minus]; exact P_pin_minus_hullVertices.2,
+      fun i => (hT_hullVertex isConfig_P_pin_minus i).trans (P_pin_minus_hullVertices.1 i),
       haff_eq', by rw [hE0_trans, LinearEquiv.finrank_map_eq, ha.2.2.1],
       hrot_block, hell_P, hell_M, hpart_b', hpart_bp', hbp_inj',
       hT_cfg hc.1, hc_ne1, hc_ne2, hc_ne3, hc_ne4, hc_mem',

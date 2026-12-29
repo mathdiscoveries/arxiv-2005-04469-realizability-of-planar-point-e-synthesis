@@ -1,13 +1,13 @@
 {
   "inputs_sha256": {
-    "Challenge.lean": "cf11e0075cebd04e5b23b13e2b7f07c85e3f0659285702726ab03eb12301cba2",
+    "Challenge.lean": "4bfab194c362c63f17e807b446dec5a3d73480c6bd6b75d28e44778c308ff9a9",
     "lake-manifest.json": "f38a658042250c82ff162a2b84296249f887e7425e430ef603f4dc80b90e9dbb",
     "lakefile.toml": "e141dd85b411a6154615b00a7116458919172037607d9616cb71eb4fe5f75690",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
   },
   "kind": "fidelity-packet-record",
   "open_problems": [],
-  "packet_file_sha256": "ffcf0381f1e15d17048760af7485b2015cd45ce2fa11f68f1d1a5f19b15250e5",
+  "packet_file_sha256": "fa9d4c67f68bd8b28d9827966918ea6ecc6c3ccca09fadeef8022839ec007c1d",
   "rec": {
     "footguns": [
       {
@@ -234,14 +234,14 @@
       "PlanarAngleClass.corollary11_summary": "9454799125b8037fbb274b69ff3ef8efd2e60ab548a00ad6b0499c5b62d0cfbc",
       "PlanarAngleClass.lemmaX_extreme_vertex": "0603c6f269f97329356f7d7b53e3f95746ea6c713793266aa427eac3324a612d",
       "PlanarAngleClass.main_classification_4_to_6": "959dcf8acbf47d2a5ff0127ca3b5baac4546d03b2e5bcb6ae8008679d7936e40",
-      "PlanarAngleClass.prop10_parabola_chains": "704111ea96e8d8484f10a4a366e877fe5edfa51e69000fac0d830efab43f24a7",
+      "PlanarAngleClass.prop10_parabola_chains": "3a706e19504cae1b8be69e3f85361beaf9bf286d46076bd7ea79a8f247c17970",
       "PlanarAngleClass.prop2_edge_rotations": "4ab0ed675f55a767d684b85302e772369f51b900ab5a7c629fdc77e885192a98",
       "PlanarAngleClass.prop3_spatial_witness": "09e77055c3a9c2b35aa4ea88fbe7482e5c68e2b0dc77230e758f2ed3d9b38666",
       "PlanarAngleClass.prop7_N6_triangular_single": "d57b6882306fe754f883694f494d2637b10a8fd078348d9d545447d76fec4da4",
       "PlanarAngleClass.prop8_insertion_all_N_ge_6": "650eefb496c907d378a7df5fedd738c394f11f7c0cbac242363ca10937f81e5a",
       "PlanarAngleClass.theorem0_three_points": "1e9b98b695c002c00f8a0c9c5cfd59ec08e9df306ef3bdd51e014dad231a112e",
       "PlanarAngleClass.theorem12_classification_N6": "012d916555f41c37a745256cb3472a3c39093edd6ab16e8d5386116903750eb9",
-      "PlanarAngleClass.theorem13_pinwheel_class": "33381a6a3a182099bcf29c26551949e9eb1c74af59864d041c6c8a9a5f87b0fb",
+      "PlanarAngleClass.theorem13_pinwheel_class": "ae769e26b349331454f15d1a16d468e09523822f6a588896cd74eb7c55cee525",
       "PlanarAngleClass.theorem14_length_form": "bd00bb418b9c61a2226f7e29ccfec6af4d0121bdadef3375281c986aef89063c",
       "PlanarAngleClass.theorem1_prime_fixed_sign": "de1bc22956e8ff34ff9efb2fe226359d9be37ed7040433fb0c64e77bba0f50ab",
       "PlanarAngleClass.theorem1_single_chirotope": "2789a80a724816ca4c4e3a6ca44b2b9f7e871a7fc861e666761752135f9ee6fb",

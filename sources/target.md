@@ -164,7 +164,7 @@ vanishes on all of them, while ℓ(θ(P)) = −3π for every configuration P wit
 
  15807105787/5000000000 ≤ a* ≤ 1264568463/400000000
 
-such that the array d with d_{xy} = |Δ_x Δ_y| whenever x and y lie in different pairs among A, B, C, and d_{16} = a*, d_{23} = b*, d_{45} = c*, has these properties: d is a length array; for each block S there is a configuration on the labels S with chirotope χ_E restricted to S whose distances are d_{xy}, x, y ∈ S; θ(d) ∈ Λ(E_pin) ∩ Σ; and CM_{2346}(d) < 0, CM_{1234}(d) < 0. Consequently θ(d) is not realizable.
+such that the array d with d_{xx} = 0 for every x, d_{xy} = |Δ_x Δ_y| whenever x and y lie in different pairs among A, B, C, and d_{16} = a*, d_{23} = b*, d_{45} = c*, has these properties: d is a length array; for each block S there is a configuration on the labels S with chirotope χ_E restricted to S whose distances are d_{xy}, x, y ∈ S; θ(d) ∈ Λ(E_pin) ∩ Σ; and CM_{2346}(d) < 0, CM_{1234}(d) < 0. Consequently θ(d) is not realizable.
 
 (b′) *Explicit family.* For every real t > 2 set
 
@@ -174,7 +174,7 @@ Let d(t) agree with its distances except that d_{23}(t) = √(t² + 1). Then d(t
 
 (c) *A globally realizable vector outside the class image.* D′ = ((3,1), (−1,−2), (−4,−3), (1,−4), (4,−2), (−2,1)) is a configuration with χ_{D′} ∉ {χ₊, χ₋} and −χ_{D′} ∉ {χ₊, χ₋}. Its angle vector θ(D′) lies in Λ(E_pin) ∩ Σ and is realizable, but θ(D′) ∉ R(E_pin).
 
-(d) Let E′ be one of the 120 classes of Theorem 12(b), the image of E_pin under a relabelling π, possibly followed by reflection. Then (o), (a), (b′) and (c) hold for E′ with the transformed configurations P₊, P₋, D′, the transformed arrays d(t) and the transformed functional ℓ. Part (b) holds for E′ in existential form: there is a length array d such that each relabelled block π(S) is realized with the chirotope of the transformed P₊ restricted to it, θ(d) ∈ Λ(E′) ∩ Σ, CM_{π(2)π(3)π(4)π(6)}(d) < 0 and CM_{π(1)π(2)π(3)π(4)}(d) < 0, and θ(d) is not realizable. The interval for a* and the formula for d through Δ are stated for E_pin only. Class-wide Conjectures 1 and 2 fail for each E′.
+(d) Let E′ be one of the 120 classes of Theorem 12(b), the image of E_pin under a relabelling π, possibly followed by reflection. Then (o), (a), (b′) and (c) hold for E′ with the transformed configurations P₊, P₋, D′, the transformed arrays d(t) and the transformed functional ℓ. Part (b) holds for E′ with the relabelled array: a*, b*, c* in (b), with the bounds on a* stated there, can be chosen once for all E′, π and reflections so that, for the resulting array d of (b), the array d′ with d′_{π(x)π(y)} = d_{xy} has the following properties. It equals a*, b*, c* at the images under π of the pairs {1,6}, {2,3}, {4,5}, and |Δ_x Δ_y| at the image of every other pair {x,y}. It is a length array, each relabelled block π(S) is realized with the chirotope of the transformed P₊ restricted to it and the distances of d′, θ(d′) ∈ Λ(E′) ∩ Σ, CM_{π(2)π(3)π(4)π(6)}(d′) < 0 and CM_{π(1)π(2)π(3)π(4)}(d′) < 0, and θ(d′) is not realizable. Class-wide Conjectures 1 and 2 fail for each E′.
 
 **Theorem 14 (length form of the test, all N ≥ 3).**
 
