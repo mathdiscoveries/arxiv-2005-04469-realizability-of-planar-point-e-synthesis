@@ -778,9 +778,9 @@
     },
     {
       "path": "sources/proof.md",
-      "source_sha256": "dfe88ccb0d11f460644b38fbbbee0522139b5110f7e5af02022ecf7e92ca4345",
+      "source_sha256": "4956dd4a75a030188156d1c962fa9e011dbf483c4916a88a627a2f9386076d23",
       "source_lines": 603,
-      "reader_sha256": "90eed532ab518b6b932280735373f8999e96cf60fab1c688047a8bcbfcec47f6",
+      "reader_sha256": "15d059aed8b0b1aab673a494fdea1ceff585bdd18bf566f1e1fc06e081035a2b",
       "reader_lines": 605,
       "summary": "standalone reader metadata export"
     }

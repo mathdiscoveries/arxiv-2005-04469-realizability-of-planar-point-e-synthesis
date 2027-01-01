@@ -1,6 +1,6 @@
 # Proof
 
-> This package omits the external scripts described here.
+> This package omits the external script described here.
 
 Notation and definitions are those of `target.md`. Configurations are labelled and pairwise distinct, with no three points collinear. The other notation:
 - θ(·) is the angle vector and χ_P the chirotope.
@@ -8,7 +8,7 @@ Notation and definitions are those of `target.md`. Configurations are labelled a
 - Σ is the set of θ ∈ (0,π)^M satisfying all ordered sine tests (5).
 - H_{jk} is the hub sine constraint, (5) with (a,b,c,d) = (1,2,j,k).
 
-The finite facts are checked in the archived Lean Solution (`PlanarAngleClass`), in pure-kernel Lean with exact integer and rational arithmetic. Where this text names a Lean module or theorem, that check is the basis of the step. Every rank used below is exact: it comes from an exact integer inverse certificate in Lean. The enclosure of Theorem 13(b) is checked in Lean with exact rational interval arithmetic and no floating point. A separate Python script, the external script in the mathdisc repository, is not part of this package. It recomputes many of the same facts by other routes as an external consistency check, and no step of the proof depends on it. It uses 0-based labels: label i there is label i+1 here. §8 lists the Lean checks and the sections of that script.
+The finite facts are checked by the external script, which is standalone, exits 0 and runs in a few seconds; the external script is the basis of every finite computational step below. That script uses 0-based labels: label i there is label i+1 here. Every rank used below is exact, coming from integer determinants or exact rational elimination in the external script. The numerical enclosure certificate of Theorem 13(b) uses outward-rounded interval arithmetic (`mpmath` `iv` at 40 decimal digits in the external script, section L). Non-interval floating point is used only in consistency checks and in printed diagnostics, and no proof step depends on it. §8 gives the map of the external script.
 
 The classification for 4 ≤ N ≤ 6 has two parts. A single chirotope gives signed equations for reconstruction (§3). When signs vary, a flip of one edge permits a perturbation of its length (§12). At six labels the 120 remaining ambiguous classes require a different argument. In §16 the affine hull splits the constraints into equations on three four-point blocks and equations on triples meeting all three pairs. This allows incompatible distances even though each block is planar. The explicit family in §16(b′) proves this independently of the interval calculation in §16(b).
 
@@ -325,7 +325,7 @@ Every rank bound used above is exact and checked in the external script:
 | Theorem 5(c), all 30 classes | relabelling (and direct exact rational rank 13 for each) | relabelling (and direct exact rational rank 17 for each) | F |
 | Theorem 13(a), E_pin | exact rational rank 34 of the 38 rows H, so dim ≤ 26 | exact rational rotation rank 25, plus θ(P₋) − θ(P₊) separated by ℓ | K |
 
-The census of Theorem 12 is computed by exact sign enumeration and exact integer determinants (sections G and J). The enclosure of Theorem 13(b) uses outward-rounded interval arithmetic (`mpmath` `iv`, 40 digits, section L). Floating point is used only in consistency checks and in printed diagnostics (one singular value of a sampled augmented angle matrix in each of sections B and F, and the midpoint diagnostics in section L; no proof step depends on them).
+The census of Theorem 12 is computed by exact sign enumeration and exact integer determinants (sections G and J). The enclosure of Theorem 13(b) uses outward-rounded interval arithmetic (`mpmath` `iv`, 40 digits, section L). Non-interval floating point is used only in consistency checks and in printed diagnostics (one singular value of a sampled augmented angle matrix in each of sections B and F, and the midpoint diagnostics in section L; no proof step depends on them).
 
 *Sections of the external script* (0-based labels):
 - **A:** symbolic identities (P4) and (GP3); exact enumeration of 14 and 264 chirotopes.
