@@ -94,6 +94,11 @@
       "identifier": "https://arxiv.org/abs/2011.12152",
       "relation": "references",
       "scheme": "url"
+    },
+    {
+      "identifier": "https://oeis.org/A006247",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ]
 }

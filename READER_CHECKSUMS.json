@@ -3,6 +3,14 @@
   "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
   "files": [
     {
+      "path": ".zenodo.json",
+      "source_sha256": "e4d21febdb13b35838bded357bc926acb864045bdd45f689087b308234ae7482",
+      "source_lines": 94,
+      "reader_sha256": "c3405e9d1f5b14614455c8bc45b3050a11cbfd747ae890f2cf60a3c1cd61ba87",
+      "reader_lines": 104,
+      "summary": "standalone reader metadata export"
+    },
+    {
       "path": "CITATION.cff",
       "source_sha256": "8bec5d1653326e75fd8b783c446bdb67b0f301896c1bbb2d9e78c0f85e2dc195",
       "source_lines": 10,
@@ -770,10 +778,10 @@
     },
     {
       "path": "sources/proof.md",
-      "source_sha256": "b2b62aef19d6186b6934ebfe25021a54683c1613d7619b14c025670fda128b1a",
-      "source_lines": 634,
-      "reader_sha256": "17474ed61713ea367dd1bcb1392d89f36d2f56a01b5fad678c19dbe640345581",
-      "reader_lines": 636,
+      "source_sha256": "dfe88ccb0d11f460644b38fbbbee0522139b5110f7e5af02022ecf7e92ca4345",
+      "source_lines": 603,
+      "reader_sha256": "90eed532ab518b6b932280735373f8999e96cf60fab1c688047a8bcbfcec47f6",
+      "reader_lines": 605,
       "summary": "standalone reader metadata export"
     }
   ]
