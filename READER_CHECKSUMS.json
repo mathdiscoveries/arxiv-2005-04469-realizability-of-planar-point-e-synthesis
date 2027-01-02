@@ -754,7 +754,7 @@
     },
     {
       "path": "PlanarAngleClass/receipt.json",
-      "source_sha256": "c5c53a135a9ccbcd945b8f2278977120292228c257d19c2f84737e1a2079ebe3",
+      "source_sha256": "d2d488b6e507be325769e4ca311d018af99a4aa816e7bf2e9e85290714968c98",
       "source_lines": 6809,
       "reader_sha256": "c637fee239f91fae7cdf0b2b84fcd42dfb97e06dbd0a5793c62d746e08345f64",
       "reader_lines": 5861,
@@ -778,9 +778,9 @@
     },
     {
       "path": "sources/proof.md",
-      "source_sha256": "2acb7edcb3ef56f5121187b6abe56d45c0b6eae36d5e2d4c987dd3bb0a54c8eb",
+      "source_sha256": "33048f7d4180dc3a3c47a061948e3a2e28022b55e1247d671dfdab924bf2810c",
       "source_lines": 617,
-      "reader_sha256": "015a8490eebe1989c70dd543b5268a148c2eca54751f51b07d440c55cd0e47f9",
+      "reader_sha256": "2e4414c3f901bbcb31c43b8e138ee9b22add0f8fca50990416862628f0e36c97",
       "reader_lines": 619,
       "summary": "standalone reader metadata export"
     }
